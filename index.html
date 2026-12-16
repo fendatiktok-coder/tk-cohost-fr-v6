@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; media-src 'self' blob:; img-src 'self' data:; worker-src 'self'">
+  <title>OKAVOL · 法国六机位助播台 V6.0</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./console.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title-row">
+            <h1 data-i18n="appTitle">OKAVOL · 法国六机位助播台</h1>
+            <span id="engine-pill" class="engine-pill">V6.0 · 加载中 / Chargement…</span>
+            <span id="version-pill" class="version-pill">话术版本：--</span>
+          </div>
+          <div class="sub" data-i18n="appSub"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-lang-zh" class="lang-btn active">🇨🇳 中文</button>
+        <button id="btn-lang-fr" class="lang-btn">🇫🇷 Français</button>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label" data-i18n="kpiDate">巴黎日期</span>
+        <strong id="kpi-date">--</strong>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label" data-i18n="kpiCampaign">32天赛程</span>
+        <strong id="kpi-campaign">第 1 / 32 天</strong>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label" data-i18n="kpiGoalLabel">单日目标</span>
+        <select id="goal-hours-select" class="goal-select">
+          <option value="12" selected>12h 长播</option>
+          <option value="8">8h 进阶</option>
+          <option value="6">6h 保底</option>
+        </select>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label" data-i18n="kpiDone">今日达标</span>
+        <strong id="kpi-qualified">0 / 6</strong>
+      </div>
+    </div>
+  </header>
+
+  <section class="action-bar">
+    <div class="action-group">
+      <button id="btn-unlock-audio" class="btn btn-amber" data-i18n="btnUnlock">🔓 第 1 步：识别全部 USB 声卡线</button>
+      <button id="btn-start-all" class="btn btn-primary" data-i18n="btnStartAll">▶ 全部开始</button>
+      <button id="btn-stop-all" class="btn btn-ghost" data-i18n="btnStopAll">⏸ 全部暂停</button>
+      <button id="btn-sync-manifest" class="btn btn-outline" data-i18n="btnSyncManifest">🔄 同步最新话术</button>
+      <span id="watchdog-badge" class="watchdog-badge"></span>
+    </div>
+    <div class="action-group">
+      <button class="btn btn-outline" id="btn-snapshot">备份配置和台账</button>
+      <button class="btn btn-outline" id="btn-restore">恢复设置与台账</button>
+      <button class="btn btn-outline" id="importV5">单向导入 V5 设置和台账</button>
+      <button class="btn btn-outline" id="btn-diagnose">导出故障记录</button>
+      <label class="monitor-box">
+        <span data-i18n="monitorLabel">🎧 监听耳机</span>
+        <select id="monitor-sink-select"></select>
+      </label>
+      <button id="btn-wiring-guide" class="btn btn-outline" data-i18n="btnGuide">📖 接线与操作</button>
+      <button id="btn-export-catalog" class="btn btn-outline" data-i18n="btnCatalogCsv">📦 货盘表</button>
+      <button id="btn-export-csv" class="btn btn-success" data-i18n="btnCsv">📥 32天台账</button>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <section id="booths-grid" class="booths-grid"></section>
+  </main>
+
+  
+  <div id="wiring-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 data-i18n="guideTitle">🔌 现场操作</h2>
+          <div class="modal-sub" data-i18n="guideSub"></div>
+        </div>
+        <button id="btn-close-wiring" class="btn btn-ghost">✕</button>
+      </div>
+      <div id="guide-body" class="modal-body guide-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./offline.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./console.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
+

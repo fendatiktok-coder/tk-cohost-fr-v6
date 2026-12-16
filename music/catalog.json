@@ -1,0 +1,92 @@
+[
+  {
+    "id": "cafe-1",
+    "zh": "街角微光",
+    "fr": "Café au coin",
+    "style": "cafe",
+    "src": "./music/cafe-1.mp3",
+    "rmsDb": -18.4453,
+    "duration": 77.42031
+  },
+  {
+    "id": "cafe-2",
+    "zh": "河畔午茶",
+    "fr": "Un thé sur les quais",
+    "style": "cafe",
+    "src": "./music/cafe-2.mp3",
+    "rmsDb": -18.4439,
+    "duration": 89.29091
+  },
+  {
+    "id": "jazz-1",
+    "zh": "屋顶蓝调",
+    "fr": "Heure bleue sur les toits",
+    "style": "jazz",
+    "src": "./music/jazz-1.mp3",
+    "rmsDb": -18.4444,
+    "duration": 86.7
+  },
+  {
+    "id": "jazz-2",
+    "zh": "末班车的灯",
+    "fr": "Lumières du dernier train",
+    "style": "jazz",
+    "src": "./music/jazz-2.mp3",
+    "rmsDb": -18.445,
+    "duration": 90.41356
+  },
+  {
+    "id": "shop-1",
+    "zh": "提篮出发",
+    "fr": "Le panier en balade",
+    "style": "shop",
+    "src": "./music/shop-1.mp3",
+    "rmsDb": -18.446,
+    "duration": 72.47584
+  },
+  {
+    "id": "shop-2",
+    "zh": "周六快闪",
+    "fr": "Samedi en vitrine",
+    "style": "shop",
+    "src": "./music/shop-2.mp3",
+    "rmsDb": -18.4442,
+    "duration": 75.81288
+  },
+  {
+    "id": "piano-1",
+    "zh": "纸窗淡影",
+    "fr": "Ombres légères",
+    "style": "piano",
+    "src": "./music/piano-1.mp3",
+    "rmsDb": -18.4449,
+    "duration": 111.227
+  },
+  {
+    "id": "piano-2",
+    "zh": "一封慢信",
+    "fr": "Lettre du matin",
+    "style": "piano",
+    "src": "./music/piano-2.mp3",
+    "rmsDb": -18.4452,
+    "duration": 134.78822
+  },
+  {
+    "id": "home-1",
+    "zh": "橘皮与蜂蜜",
+    "fr": "Orange et miel",
+    "style": "home",
+    "src": "./music/home-1.mp3",
+    "rmsDb": -18.4445,
+    "duration": 89.36128
+  },
+  {
+    "id": "home-2",
+    "zh": "阳光餐桌",
+    "fr": "Soleil à table",
+    "style": "home",
+    "src": "./music/home-2.mp3",
+    "rmsDb": -18.4451,
+    "duration": 92.12078
+  }
+]
