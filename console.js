@@ -45,7 +45,7 @@
   const list = options => Object.entries(options).map(([k,v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('');
   let api, snapshot, timer, toastTimer, events, generation=0, preflightId=0, checking=false;
   let lang, panel='', detail=0, scope=1, audition=1, trackKey='', refreshing=false;
-  let lastError='';
+  let lastError='', topTrackKey='', openedBy=null;
   const t = (zh, fr) => lang === 'fr' ? fr : zh;
   const name = id => t(`${id} 号机`, `Poste ${id}`);
   const signal = k => ({voice:t('人声','Voix'), music:t('音乐','Musique'), mix:t('混音','Mix')})[k];
@@ -63,12 +63,9 @@
   }
   function announce(message, error=false) {
     clearTimeout(toastTimer);
-    const el = $('v6-feedback');
-    if (!el) return;
-    txt(el,message);
-    el.hidden=false;
-    el.dataset.sev = error ? 'error' : 'ok';
-    toastTimer = setTimeout(() => { el.hidden=true; }, error ? 8000 : 3500);
+    const alerts=[$('v6-feedback'),$('v6-dialog-feedback')].filter(Boolean);
+    for(const el of alerts) { txt(el,message); el.hidden=false; el.dataset.sev=error?'error':'ok'; }
+    toastTimer=setTimeout(()=>alerts.forEach(el=>el.hidden=true),error?8000:3500);
   }
   function fail(ex) {
     console.error('[Studio UI]', ex);
@@ -99,79 +96,88 @@
     el.scrollIntoView({block:'start',behavior:'instant'});
   }
 
-  // Keep the V5 nodes themselves: their listeners, language bindings and current selections survive.
+  // Keep the old toolbar in place. Only the four new maintenance buttons move into a dialog.
   function shell() {
     if ($('v6-desk')) return;
-    const top = by('.action-bar');
-    if (!top || !$('booths-grid')) throw new Error('Missing console container');
-    const keys = ['btn-unlock-audio','btn-start-all','btn-stop-all','btn-sync-manifest','watchdog-badge',
-      'btn-wiring-guide','btn-export-catalog','btn-export-csv'];
-    const nodes = Object.fromEntries(keys.map(k => [k,$(k)]));
-    const monitor = by('.monitor-box');
-    const pending = [...all('button, a.btn, input[type=file], [data-v6-tool]',top)]
-      .filter(n=>!keys.includes(n.id)&&!n.parentElement.closest('[data-v6-tool]'));
-    top.innerHTML = `<div class="v6-primary"></div><div class="v6-nav"></div><div class="v6-route"></div>`;
+    if (!$('booths-grid') || !$('v6-toolbank')) throw new Error('Missing classic console container');
     const shelf = document.createElement('div');
     shelf.id='v6-desk';
-    shelf.innerHTML = `<div id="v6-feedback" hidden role="status"></div>
-      <section id="v6-preflight" class="v6-pane" hidden></section>
-      <section id="v6-mixer" class="v6-pane" hidden></section>
-      <section id="v6-tools" class="v6-pane" hidden>
-        <div id="v6-tools-title"></div><div id="v6-tools-buttons" class="v6-row"></div><div id="v6-cache"></div>
-      </section>
-      <section id="v6-overview"></section>`;
-    $('booths-grid').before(shelf);
-    const place = (dest, ...items) => by(dest).append(...items.filter(Boolean));
-    place('.v6-primary',nodes['btn-start-all'],nodes['btn-stop-all']);
-    place('.v6-route',nodes['btn-unlock-audio'],monitor);
-    place('#v6-tools-buttons',...keys.slice(3).map(k=>nodes[k]), ...pending);
+    shelf.innerHTML=`<div id="v6-feedback" hidden role="status"></div>
+      <dialog id="v6-dialog" aria-labelledby="v6-dialog-title">
+        <div class="modal-card">
+          <div class="modal-body">
+            <p id="v6-dialog-feedback" role="status" hidden></p>
+            <section id="v6-preflight" class="v6-pane" hidden></section>
+            <section id="v6-mixer" class="v6-pane" hidden></section>
+            <section id="v6-tools" class="v6-pane" hidden>
+              <div id="v6-tools-title"></div><div id="v6-tools-buttons" class="v6-row"></div><div id="v6-cache"></div>
+            </section>
+            <section id="v6-detail" class="v6-pane" hidden></section>
+          </div>
+        </div>
+      </dialog>`;
+    document.body.appendChild(shelf);
+    $('v6-tools-buttons').append(...$('v6-toolbank').children);
+    $('v6-toolbank').remove();
   }
+  const panelTitle = title => title===t('开播体检','Vérification avant le direct')?'preflight':title===t('音乐与试听','Musique et écoute')?'mixer':'tools';
   const heading = (title,desc='') =>
-    `<div class="v6-heading"><div><h2>${title}</h2>${desc?`<p>${desc}</p>`:''}</div>` +
+    `<div class="v6-heading"><div><h2 id="v6-heading-${panelTitle(title)}">${title}</h2>${desc?`<p>${desc}</p>`:''}</div>` +
     button('close', icon('close'),`aria-label="${t('收起','Fermer')}"`, 'v6-icon') + '</div>';
   function labelActions() {
-    txt('btn-unlock-audio', t('识别 USB 声卡','Détecter les cartes USB'));
-    txt(by('.monitor-box > span'),t('监听耳机','Casque'));
-    txt('btn-start-all',t('▶︎ 全部开始','▶︎ Tout démarrer'));
-    txt('btn-stop-all',t('Ⅱ 全部暂停','Ⅱ Tout arrêter'));
-    txt(by('[data-i18n="kpiDone"]'),t('口播达标','Objectif voix'));
+    const labels = {
+      'v6-check-btn':t('一键开播体检','Vérifier avant le direct'),
+      'v6-mix-btn':t('音乐与试听','Musique et écoute'),
+      'v6-tools-btn':t('更多设置','Autres réglages'),
+      'bgm-style-select':t('轻音乐 · 所有机位','Ambiance · tous les postes'),
+      'bgm-volume-range':t('轻音乐音量 · 所有机位','Volume musique · tous les postes')
+    };
+    for (const [id,label] of Object.entries(labels)) {
+      prop($(id),'title',label);prop($(id),'aria-label',label);
+    }
+    txt('v6-check-btn',t('✓ 体检','✓ Vérifier'));
     prop($('kpi-qualified'),'title',t('本机台账，不代表平台有效直播时长。','Registre local, pas le temps de direct validé par la plateforme.'));
     prop($('goal-hours-select'),'aria-label',t('每日口播目标','Objectif vocal par jour'));
     prop($('btn-close-wiring'),'aria-label',t('关闭','Fermer'));
-    for (const opt of all('#goal-hours-select option')) txt(opt,`${opt.value} ${t('小时','h')}`);
   }
   function translate() {
-    const tools = t('工具','Outils');
-    by('.v6-nav').innerHTML =
-      button('preflight', icon('check') + t('一键开播体检','Vérifier avant le direct'), 'id="v6-check-btn" aria-controls="v6-preflight"', 'v6-check') +
-      button('mixer',icon('mixer')+t('音乐与试听','Musique et écoute'),'id="v6-mix-btn" aria-controls="v6-mixer"') +
-      button('tools',icon('tools')+tools,'id="v6-tools-btn" aria-controls="v6-tools"');
+    topTrackKey='';
     labelActions();
-    buildOverview();
     buildMixer();
     $('v6-tools-title').innerHTML = heading(t('工具与离线资源','Outils et ressources hors ligne'));
     $('v6-cache').innerHTML = `<div class="v6-cache-row">
       <div><b id="v6-offline-state"></b><progress id="v6-offline-progress"></progress><p id="v6-offline-count"></p></div>
       <div class="v6-row">${button('retryCache',icon('cache')+t('重试缺失','Réessayer les fichiers manquants'),'id="v6-retry"')}
         ${button('redownload', t('重新下载全部','Tout retélécharger'),'id="v6-redownload"','btn-ghost')}</div>
-      </div>`;
+      </div><p id="v6-failed-files"></p>`;
     prop($('v6-offline-progress'),'aria-label',t('缓存进度','Progression du téléchargement'));
     preflightId++; checking=false;
     $('v6-preflight').innerHTML=heading(t('开播体检','Vérification avant le direct'))+'<div id="v6-results"></div>';
     if (panel === 'preflight') check();
-    for (const el of all('[data-v6-extension]')) el.remove();
+    renderDetail();
     show(panel,false);
   }
-  function show(key, scroll=true) {
+  function show(key, focus=true) {
+    if (panel==='mixer' && key!=='mixer') stopPreview();
     panel=key;
-    for (const k of ['preflight','mixer','tools']) {
-      $('v6-'+k).hidden = k!==key;
-      prop(by(`.v6-nav [data-v6="${k}"]`),'aria-expanded',k===key);
+    const dlg=$('v6-dialog');
+    for (const k of ['preflight','mixer','tools','detail']) {
+      $('v6-'+k).hidden=k!==key;
+      for (const btn of all('[data-v6="'+k+'"][aria-haspopup]')) prop(btn,'aria-expanded',k===key && (k!=='detail'||Number(btn.dataset.id)===detail));
     }
-    if (key && scroll) reveal($('v6-'+key));
+    if (!key) {
+      if (dlg.open) dlg.close();
+      dlg.setAttribute('aria-labelledby','v6-dialog-title');
+      return;
+    }
+    dlg.setAttribute('aria-labelledby','v6-heading-'+key);
+    if (!dlg.open) dlg.showModal();
+    if (focus) {
+      const active=$('v6-'+key);
+      active.querySelector('button[data-v6="close"],button[data-v6="fold"]')?.focus({preventScroll:true});
+      dlg.querySelector('.modal-body').scrollTop=0;
+    }
   }
-
-
   function meters(id) {
     return `<span class="v6-levels">${channels.map(k=>`<span class="v6-level v6-${k}"><span>${signal(k)}</span><span class="v6-tube" aria-hidden="true"><i id="v6-${id}-${k}-fill"></i></span><span class="v6-db" id="v6-${id}-${k}">–</span></span>`).join('')}</span>`;
   }
@@ -191,30 +197,35 @@
       }
     }
   }
-  function buildOverview() {
-    const tiles = ids.map(id => `<div class="v6-channel" id="v6-ch-${id}">
-      <button type="button" class="v6-view" data-v6="detail" data-id="${id}" aria-controls="v6-detail" aria-expanded="false">
-        <span class="v6-signal"><b>${n2(id)}</b><span id="v6-status-${id}"></span>${icon('down')}</span>
-        <span class="v6-code"><span id="v6-code-${id}"></span><span id="v6-next-${id}"></span></span>
-        ${meters(id)}
-      </button>
-      <button type="button" class="v6-goto" data-v6="locate" data-id="${id}"><span id="v6-sink-${id}"></span>${icon('jump')}</button>
-      <span id="v6-alarm-${id}" class="v6-alarm" hidden></span>
-    </div>`).join('');
-    $('v6-overview').innerHTML = `<div class="v6-overhead"><h2>${t('机位总览','Vue des postes')} <small>dBFS</small></h2>
-      <div class="v6-sys">
-      <span id="v6-count"></span><span id="v6-network"></span>
-      ${button('tools','',`id="v6-mini-cache" aria-controls="v6-tools"`,'v6-text')}
-      </div></div>
-      <p id="v6-shared-issue" role="status" hidden></p>
-      <div class="v6-bank">${tiles}</div>
-      <div id="v6-detail" class="v6-pane" hidden></div>`;
-    renderDetail();
+  function refreshTopMusic() {
+    const tracks=snapshot.tracks||[];
+    const select=$('bgm-style-select');
+    const key=JSON.stringify([lang,tracks.map(q=>[q.id,q.fr,q.zh])]);
+    if (topTrackKey!==key) {
+      topTrackKey=key;
+      select.replaceChildren(new Option(t('已关（纯净人声）','Coupée (voix pure)'),'off'));
+      for (const tr of tracks) select.add(new Option((lang==='fr'?tr.fr:tr.zh)||tr.fr||tr.zh||tr.id,tr.id));
+    }
+    const first=snapshot.booths[0]?.music||{};
+    const mixed=snapshot.booths.some(b=>b.music.enabled!==first.enabled||(first.enabled&&b.music.trackId!==first.trackId));
+    const unavailable=first.enabled&&!tracks.some(tr=>tr.id===first.trackId);
+    mixedField(select,mixed||unavailable);
+    put(select.id,mixed||unavailable?'':first.enabled?first.trackId:'off');
+    const differing=snapshot.booths.some(b=>b.music?.volume!==first.volume);
+    put('bgm-volume-range',first.volume??64);
+    txt('bgm-volume-val',differing?t('不同','Var.'):first.volume===undefined?'–':first.volume+'%');
+    prop($('bgm-volume-range'),'aria-valuetext',differing?t('各机位不同','Réglages différents'):first.volume+'%');
+    const test=$('v6-bgm-preview');
+    const playing=snapshot.booths.find(b=>b.preview==='music');
+    const running=!!playing||!!pendingPreview?.quick;
+    const label=running?t('停止音乐试听','Arrêter l’essai musique'):t('耳机试听音乐','Écouter la musique au casque');
+    txt('v6-bgm-glyph',running?'■':'▸');
+    prop(test,'aria-pressed',running);prop(test,'aria-label',label);
+    prop(test,'title',label+' · '+name(playing?.id||audition));
   }
+
   function renderDetail() {
     const box = $('v6-detail');
-    box.hidden = !detail;
-    for (const el of all('.v6-view')) prop(el,'aria-expanded',Number(el.dataset.id)===detail);
     if (!detail) { box.replaceChildren(); return; }
     const stats = {
       sink:t('声卡输出','Sortie audio'), network:t('网络','Réseau'),
@@ -224,10 +235,11 @@
       dayrun:t('今日运行 · 含演练','Activité du jour, essais inclus'), fault:t('页面内故障时长 · 含演练','Pannes depuis l’ouverture, essais inclus')
     };
     const data=`data-id="${detail}"`;
-    box.innerHTML = `<div class="v6-heading"><h3>${name(detail)} · <span id="v6-det-status"></span></h3>
+    box.innerHTML = `<div class="v6-heading"><h3 id="v6-heading-detail">${name(detail)} · <span id="v6-det-status"></span></h3>
       ${button('fold',icon('close'),`aria-label="${t('收起','Fermer')}"`,'v6-icon')}</div>
       <p id="v6-det-issue" class="v6-issue" hidden></p>
       <b id="v6-det-product"></b><p id="v6-det-line"></p>
+      <div class="v6-audio-meter">${meters('detail')}</div>
       <dl class="v6-stats">${Object.entries(stats).map(([k,label]) => `<div><dt>${label}</dt><dd id="v6-det-${k}"></dd></div>`).join('')}</dl>
       <p>${t('口播按电脑实际播放进度记录，演练不计入。运行时间不是平台有效直播时长。','Le registre compte la voix lue sur ordinateur, hors simulation. La durée de fonctionnement ne correspond pas au temps de direct validé par la plateforme.')}</p>
       <div class="v6-row">
@@ -259,59 +271,34 @@
     txt('v6-det-fault',clock(b.faultSec));
     txt('v6-det-toggle',b.running?t('暂停这台','Arrêter ce poste'):t('启动这台','Démarrer ce poste'));
     $('v6-det-toggle').disabled=!!$('btn-toggle-'+b.id)?.disabled;
+    updateLevels('detail',b.levels);
   }
   function updateOverview() {
-    const feed = snapshot.booths||[];
-    const running = feed.filter(b=>b.running&&!b.simulation).length;
-    const simulated = feed.filter(b=>b.running&&b.simulation).length;
-    const issues = feed.filter(b=>b.severity==='error').length;
-    const count = [t(`已启动 ${running} / 6`,`${running} / 6 démarrés`)];
-    if (simulated) count.push(t(`演练 ${simulated}`,`Simulation : ${simulated}`));
-    if (issues) count.push(t(`异常 ${issues}`,`À corriger : ${issues}`));
-    txt('v6-count',count.join(' · '));
-    prop($('v6-count'),'data-sev',issues?'error':'idle');
-    txt('v6-network',network());
-    prop($('v6-network'),'data-sev',snapshot.online?'ok':'warn');
     const c=snapshot.cache;
-    txt('v6-mini-cache',`${t('缓存','Cache')} ${cacheSummary(c)}${c?.failed?t(` · 失败 ${c.failed}`,` · ${c.failed} échec(s)`):''} ›`);
-    prop($('v6-mini-cache'),'data-sev',c?.failed?'error':c?.ready?'ok':'idle');
+    const wake=$('watchdog-badge');
+    const cache=cacheSummary(c);
+    const warning=c?.failed?t(`失败 ${c.failed}`,`échecs ${c.failed}`):'';
+    txt('v6-mini-cache',`${snapshot.online?c?.ready?'🟢':'🟡':'⚪'} ${t('缓存','Cache')} ${cache}${warning?' · '+warning:''}`);
+    const msg=[network(),statusCache(c),c?.failed?warning:'',wake.dataset.awake==='true'?t('已请求防休眠','Écran maintenu allumé'):t('请保持电脑唤醒','Empêchez la mise en veille')].filter(Boolean).join(' · ');
+    wake.classList.toggle('warn',!snapshot.online||!c?.ready||!!c?.failed);
+    prop(wake,'title',msg);
+    prop($('v6-tools-btn'),'aria-label',t('打开缓存与系统工具','Ouvrir le cache et les outils')+' · '+cache+' · '+msg);
     if (panel==='tools') {
-      txt('v6-offline-state',statusCache(c));
+      txt('v6-offline-state',network()+' · '+statusCache(c));
       const disk=Number.isFinite(c?.freeBytes) ? `${(c.freeBytes / 2**30).toFixed(2)} ${t('GB','Go')}` : t('未知','inconnu');
-      txt('v6-offline-count',`${cacheSummary(c)} · ${t('下载失败','Échecs')} ${fmt(c?.failed)} · ${t('可用空间','Espace disponible')} ${disk}`);
+      txt('v6-offline-count',`${cache} · ${t('下载失败','Échecs')} ${fmt(c?.failed)} · ${t('可用空间','Espace disponible')} ${disk}`);
       const progress=$('v6-offline-progress');
       if (c?.total>0) { prop(progress,'max',c.total); prop(progress,'value',c.done||0); } else progress.removeAttribute('value');
       for (const id of ['v6-retry','v6-redownload']) $(id).disabled = !!c?.busy || refreshing;
+      if (c?.failed) txt('v6-failed-files',(c.failedPaths||[]).slice(0,8).join(' · '));
+      else txt('v6-failed-files','');
     }
-    const common = feed.length === ids.length && feed[0].issue && feed.every(b=>b.severity==='error'&&b.issue===feed[0].issue) ? feed[0].issue : '';
-    $('v6-shared-issue').hidden = !common;
-    const allUnbound = common && feed.every(b=>b.verified===false && b.status===t('未绑定','Sans sortie'));
-    txt('v6-shared-issue', allUnbound ?
-      t('请先识别 USB 声卡，再给每台手机选择独立输出。','Détectez les cartes USB, puis attribuez une sortie distincte à chaque téléphone.') :
-      common ? t('全部机位：','Tous les postes : ') + common : '');
+    refreshTopMusic();
     for (const id of ids) {
-      const b=booth(id)||{};
-      const tile=$('v6-ch-'+id);
-      const state = b.simulation ? `${t('演练','Test')} · ${fmt(b.status)}` : fmt(b.status);
-      prop(tile,'data-sev',level(b.severity));
-      prop(tile,'data-running',!!b.running);
-      prop(tile,'data-shared',!!common);
-      txt('v6-status-'+id,state);
-      txt('v6-code-'+id,fmt(b.current));
-      txt('v6-next-'+id,b.next ? '→ '+b.next : '');
-      txt('v6-sink-'+id,b.verified===false?t('前往绑定声卡','Attribuer une sortie'):b.sink || t('查看机位','Voir le poste'));
-      const alarm=$('v6-alarm-'+id);
-      const msg = b.severity==='error'&&!common ? b.issue : '';
-      alarm.hidden=!msg;
-      txt(alarm,msg||'');
-      const jump=by('.v6-goto',tile);
-      prop(jump,'title',`${name(id)} · ${b.sink || t('未绑定','Non attribuée')}`);
-      prop(jump,'aria-label',t(`前往 ${name(id)}`,`Afficher le poste ${id}`));
-
-      prop(by('.v6-view',tile),'title',`${name(id)} · ${t('查看详情','Voir le détail')} · ${b.line||state}`);
-      updateLevels(id,b.levels);
-      if (detail===id) updateDetail(b);
-      if (b.id) updateCard(b);
+      const b=booth(id);
+      if (!b) continue;
+      if (detail===id && panel==='detail') updateDetail(b);
+      updateCard(b);
     }
   }
 
@@ -490,67 +477,41 @@
     const id=Number(b.id);
     const card=$('booth-card-'+id);
     if (!card) return;
-    prop(card,'data-v6-sev',level(b.severity));
-    if (!$('v6-local-'+id)) {
-      const cable=by('.cable-box',card);
-      const product=by('.product-picker-box',card);
-      if (!cable || !product) return;
-      const voice=by('.vol-row',cable);
-      if (voice) {
-        txt(by('span',voice),signal('voice'));
-        prop($('vol-'+id),'aria-label',name(id)+' · '+signal('voice'));
-      }
-      prop($('sink-'+id),'aria-label',name(id)+' · '+t('声卡输出','Sortie audio'));
-      prop($('prod-select-'+id),'aria-label',name(id)+' · '+t('主商品','Article principal'));
-      prop($('prod-select2-'+id),'aria-label',name(id)+' · '+t('副商品','Second article'));
-      cable.insertAdjacentHTML('beforeend',`<div data-v6-extension id="v6-local-${id}">
-        <label class="vol-row v6-local-vol"><span>${signal('music')}</span>
-          <input type="range" data-v6-field="volume" data-id="${id}" min="0" max="100" step="1" id="v6-volume-${id}" aria-label="${name(id)} · ${signal('music')}">
-          <span id="v6-volume-out-${id}" class="vol-val"></span></label>
-        <div class="v6-local-song"><span id="v6-local-track-${id}"></span>
-          ${button('mixer',icon('mixer')+t('音乐与试听','Musique et écoute'),`data-id="${id}"`,'v6-text')}</div>
-        </div>`);
-      product.insertAdjacentHTML('beforeend',`<div data-v6-extension id="v6-confirm-${id}" class="v6-confirm" hidden></div>`);
-      by('.card-top',card)?.insertAdjacentHTML('afterend',`<p data-v6-extension class="v6-issue" id="v6-issue-${id}" hidden></p>`);
-    }
-    const alert=$('v6-issue-'+id);
-    if (alert) {
-      alert.hidden=!b.issue;
-      txt(alert,b.issue||'');
-      prop(alert,'data-sev',level(b.severity));
-    }
-    const m=b.music||{};
+    // The old card layout is untouched. Status and three mix streams stay inside existing indicators.
+    const dot=by('.v6-status-dot',card), meter=$('vu-'+id);
+    const mark=b.severity==='error'&&(b.running||b.verified||b.status===t('异常','Incident'))?'error':b.severity==='warn'?'warn':b.running?'ok':'idle';
+    prop(dot,'data-sev',mark);
+    const desc=`${name(id)} · ${b.status}${b.issue?' · '+b.issue:''} · ${t('运行详情','Détails du poste')}`;
+    prop(dot,'aria-label',desc);
+    prop(dot,'title',desc);
+    const values=channels.map(k=>signal(k)+' '+(Number.isFinite(b.levels?.[k])?Math.max(-90,Math.round(b.levels[k])):'–')+' dBFS').join(' · ');
+    prop(meter,'title',t('点击查看三路电平','Cliquez pour les trois niveaux')+' · '+values);
+    prop(meter,'aria-label',name(id)+' · '+t('查看三路电平','Voir les trois niveaux'));
+    prop($('vol-'+id),'aria-label',name(id)+' · '+signal('voice'));
+    prop($('sink-'+id),'aria-label',name(id)+' · '+t('声卡输出','Sortie audio'));
+    prop($('prod-select-'+id),'aria-label',name(id)+' · '+t('主商品','Article principal'));
+    prop($('prod-select2-'+id),'aria-label',name(id)+' · '+t('副商品','Second article'));
     if (Number.isFinite(b.voicePct)) {
       put('vol-'+id,b.voicePct);
       txt('vol-val-'+id,b.voicePct+'%');
     }
-    put('v6-volume-'+id,m.volume??0);
-    txt('v6-volume-out-'+id,`${fmt(m.volume)}%`);
-    const track=snapshot.tracks?.find(s=>String(s.id)===String((b.musicPlaying && b.trackId) || m.trackId));
-    const title=track ? ((lang==='fr'?track.fr:track.zh)||track.fr||track.zh||track.id) : '';
-    const song=b.musicPlaying?t('播放中','Lecture'):m.enabled?t('已开启','Activée'):t('已关','Coupée');
-    txt('v6-local-track-'+id,`${song}${title?' · '+title:''}`);
-    const pending=$('v6-confirm-'+id);
+    const pending=$('unavail-warn-'+id);
+    if (!pending) return;
     const codes=Array.isArray(b.needsConfirm)?b.needsConfirm:[];
-    const key=JSON.stringify([codes,$('prod-select-'+id)?.value,$('prod-select2-'+id)?.value]);
-    if (pending.dataset.key!==key) {
-      pending.dataset.key=key; pending.hidden=!codes.length;
-      // The legacy warning does not identify the slot. Replace it with one explicit prompt per code.
-      const legacy=$('unavail-warn-'+id);
-      if (legacy) legacy.classList.toggle('v6-superseded',!!codes.length);
-      pending.replaceChildren();
-      for (const code of codes) {
-        const secondary=$('prod-select2-'+id)?.value===String(code)&&$('prod-select-'+id)?.value!==String(code);
-        const slot=secondary?t('副商品','Second article'):t('主商品','Article principal');
-        const msg=t(`${slot} ${code} 上架状态不明。请先在手机核实。`,`${slot} ${code} : présence non confirmée. Vérifiez sur le téléphone.`);
-        const line=document.createElement('div');
-        line.textContent=msg+' ';
-        line.insertAdjacentHTML('beforeend',button('confirmProduct',t('确认已手动上架','Déjà ajouté manuellement'),`data-id="${id}" data-code="${esc(code)}"`,'btn-outline btn-sm'));
-        pending.append(line);
-      }
+    const key=JSON.stringify([lang,codes,$('prod-select-'+id)?.value,$('prod-select2-'+id)?.value]);
+    if (pending.dataset.key===key) return;
+    pending.dataset.key=key;
+    pending.classList.toggle('hidden',!codes.length);
+    pending.replaceChildren();
+    for (const code of codes) {
+      const secondary=$('prod-select2-'+id)?.value===String(code)&&$('prod-select-'+id)?.value!==String(code);
+      const slot=secondary?t('副商品','Second article'):t('主商品','Article principal');
+      const line=document.createElement('div');
+      line.textContent=t(`⚠️ ${slot} ${code} 未确认入窗，先核实手机购物袋。`,`⚠️ ${slot} ${code} : vérifiez sa présence dans le panier du téléphone.`)+' ';
+      line.insertAdjacentHTML('beforeend',button('confirmProduct',t('确认已手动上架','Déjà ajouté manuellement'),`data-id="${id}" data-code="${esc(code)}"`,'btn-outline btn-sm'));
+      pending.append(line);
     }
   }
-
 
   function refresh() {
     if (!api) return;
@@ -562,7 +523,7 @@
         lang=l;
         document.documentElement.lang=lang==='zh'?'zh-CN':'fr';
         translate();
-      } else if (!$('v6-local-1')) labelActions();
+      }
       updateOverview();
       if (panel==='mixer') updateMixer();
       lastError='';
@@ -579,12 +540,13 @@
       if (b.preview!=='tone' && (b.preview || previouslyRequested===b.id)) send('preview',b.id,'stop');
     }
   }
-  function leave() {
-    if (panel==='mixer') stopPreview();
-    const old=panel;
+  function leave(returnFocus=true) {
+    const target=openedBy;
+    detail=0;openedBy=null;
     show('',false);
-    if (old) by(`.v6-nav [data-v6="${old}"]`)?.focus({preventScroll:true});
+    if (returnFocus && target?.isConnected) target.focus({preventScroll:true});
   }
+
   async function onClick(e) {
     if (e.target.closest('#btn-stop-all')) { pendingPreview=undefined; refresh(); return; }
     const control=e.target.closest('[data-v6]');
@@ -592,7 +554,8 @@
     const cmd=control.dataset.v6;
     const id=Number(control.dataset.id);
     const current = booth(id);
-    if (cmd==='close') { leave(); return; }
+    if (cmd==='close'||cmd==='fold') { leave(); return; }
+    if (!panel && ['preflight','mixer','detail','tools'].includes(cmd)) openedBy=control;
     if (cmd==='preflight') {
       if (panel==='mixer') stopPreview();
       show('preflight');
@@ -600,6 +563,7 @@
     } else if (cmd==='usbFocus' || cmd==='monitorFocus') {
       const target=$(cmd==='usbFocus'?'btn-unlock-audio':'monitor-sink-select');
       if (target) {
+        leave(false);
         target.focus({preventScroll:true});
         target.classList.remove('v6-highlight');
         void target.offsetWidth;
@@ -610,17 +574,25 @@
       if (panel==='tools' && control.id==='v6-tools-btn') leave();
       else { show('tools'); refresh(); }
     } else if (cmd==='mixer') {
-      if (panel==='mixer'&&!id) { leave(); return; }
       if (id && current) { if (id!==audition) stopPreview(); scope=audition=id; }
       show('mixer');
       refresh();
-    } else if (cmd==='detail'||cmd==='fold') {
-      detail=detail===id||cmd==='fold'?0:id;
-      renderDetail();
-      refresh();
-      if (detail && $('v6-detail').getBoundingClientRect().bottom>innerHeight) reveal($('v6-detail'));
+    } else if (cmd==='quickMusic') {
+      const active=snapshot.booths.some(b=>b.preview==='music');
+      if (active||pendingPreview?.quick) { stopPreview();refresh();return; }
+      if (!snapshot.monitorReady || !booth(audition)?.music?.enabled) {
+        openedBy=control;show('mixer');refresh();
+        announce(t('请选择独立耳机，并给试听机位打开轻音乐。','Sélectionnez un casque dédié et activez la musique sur le poste à écouter.'),true);
+        return;
+      }
+      const ticket={id:audition,quick:true};pendingPreview=ticket;refresh();
+      try { await send('preview',audition,'music'); }
+      finally { if (pendingPreview===ticket) { pendingPreview=undefined;refresh(); } }
+    } else if (cmd==='detail') {
+      if (!current) return;
+      detail=id;renderDetail();show('detail');refresh();
     } else if (cmd==='locate') {
-      if (current) reveal($('booth-card-'+id),true);
+      if (current) {leave(false);reveal($('booth-card-'+id),true);}
     } else if (cmd==='toggle') {
       if (current) $('btn-toggle-'+id)?.click();
     } else if (cmd==='prev'||cmd==='next') {
@@ -670,7 +642,12 @@
     const el=e.target;
     const key=el.dataset.v6Field;
     if (!snapshot || (el.type==='range')!==(e.type==='input')) return;
-    if (key) {
+    if (el.id==='bgm-style-select') {
+      if (el.value==='off') await send('config',0,{enabled:false});
+      else if (el.value) await send('config',0,{enabled:true,trackId:el.value});
+    } else if (el.id==='bgm-volume-range') {
+      await send('config',0,{volume:Number(el.value)});
+    } else if (key) {
       const id=el.dataset.id ? Number(el.dataset.id) : scope;
       let value = el.type==='checkbox' ? el.checked : el.type==='range' ? Number(el.value) : el.value;
       if (key==='voice') await send('voice',id,Number(value));
@@ -692,6 +669,7 @@
 
   function destroy() {
     if (pendingPreview && api) stopPreview();
+    if ($('v6-dialog')?.open) leave(false);
     generation++;
     preflightId++;
     clearInterval(timer); clearTimeout(toastTimer);
@@ -701,7 +679,7 @@
     checking=refreshing=false;
     api=snapshot=lang=undefined;
     panel=lastError='';
-    scope=audition=1; detail=0;
+    scope=audition=1; detail=0; openedBy=null; topTrackKey='';
   }
   function mount(context) {
     destroy();
@@ -719,8 +697,15 @@
     document.addEventListener('click',onClick,options);
     document.addEventListener('input',onInput,options);
     document.addEventListener('change',onInput,options);
+    $('v6-dialog').addEventListener('cancel',e=>{e.preventDefault();leave();},options);
+    $('v6-dialog').addEventListener('click',e=>{
+      const dlg=e.currentTarget,r=dlg.getBoundingClientRect();
+      if (e.target===dlg && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) leave();
+    },options);
     document.addEventListener('keydown',e=>{
-      if (e.key==='Escape' && panel && !e.defaultPrevented && !by('.modal-backdrop:not(.hidden)')) leave();
+      if (e.target.matches('canvas[data-v6="detail"]') && (e.key==='Enter'||e.key===' ')) {
+        e.preventDefault();e.target.click();
+      }
     },options);
     document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refresh(); },options);
     refresh();

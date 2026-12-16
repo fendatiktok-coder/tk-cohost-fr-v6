@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; media-src 'self' blob:; img-src 'self' data:; worker-src 'self'">
   <title>OKAVOL · 法国六机位助播台 V6.0</title>
   <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./console.css" />
+  <link rel="stylesheet" href="./console.css?v=20261216-layout" />
 </head>
 <body>
   <header class="topbar">
@@ -17,11 +17,11 @@
         <span class="brand-dot"></span>
         <div>
           <div class="brand-title-row">
-            <h1 data-i18n="appTitle">OKAVOL · 法国六机位助播台</h1>
-            <span id="engine-pill" class="engine-pill">V6.0 · 加载中 / Chargement…</span>
-            <span id="version-pill" class="version-pill">话术版本：--</span>
+            <h1 data-i18n="appTitle">OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.0</h1>
+            <span id="engine-pill" class="engine-pill">🔵 纯线上高稳版 v6.0 加载中…</span>
+            <span id="version-pill" class="version-pill" title="当前线上话术库打包时间">话术版本：--</span>
           </div>
-          <div class="sub" data-i18n="appSub"></div>
+          <div class="sub" data-i18n="appSub">纯线上 · 浏览器缓存 · 清透人声与自动闪避轻音乐</div>
         </div>
       </div>
     </div>
@@ -59,19 +59,22 @@
       <button id="btn-unlock-audio" class="btn btn-amber" data-i18n="btnUnlock">🔓 第 1 步：识别全部 USB 声卡线</button>
       <button id="btn-start-all" class="btn btn-primary" data-i18n="btnStartAll">▶ 全部开始</button>
       <button id="btn-stop-all" class="btn btn-ghost" data-i18n="btnStopAll">⏸ 全部暂停</button>
-      <button id="btn-sync-manifest" class="btn btn-outline" data-i18n="btnSyncManifest">🔄 同步最新话术</button>
-      <span id="watchdog-badge" class="watchdog-badge"></span>
+      <button id="btn-sync-manifest" class="btn btn-outline" data-i18n="btnSyncManifest" title="在后台获取最新话术；未完成时保留当前版本">🔄 同步最新话术</button>
+      <span id="watchdog-badge" class="watchdog-badge"><button type="button" id="v6-tools-btn" data-v6="tools" aria-controls="v6-dialog" aria-haspopup="dialog"><span id="v6-mini-cache">缓存 / Cache</span></button></span>
+      <button type="button" class="btn btn-outline btn-sm v6-small-check" id="v6-check-btn" data-v6="preflight" aria-controls="v6-dialog" aria-haspopup="dialog">✓ 体检</button>
     </div>
     <div class="action-group">
-      <button class="btn btn-outline" id="btn-snapshot">备份配置和台账</button>
-      <button class="btn btn-outline" id="btn-restore">恢复设置与台账</button>
-      <button class="btn btn-outline" id="importV5">单向导入 V5 设置和台账</button>
-      <button class="btn btn-outline" id="btn-diagnose">导出故障记录</button>
+      <div class="bgm-box">
+        <button type="button" class="v6-bgm-label" id="v6-mix-btn" data-v6="mixer" aria-controls="v6-dialog" aria-haspopup="dialog" data-i18n="bgmLabel">🎵 轻音乐</button>
+        <select id="bgm-style-select"><option value="off" data-i18n="bgmOff">已关（纯净人声）</option></select>
+        <input id="bgm-volume-range" type="range" min="0" max="100" step="1" value="64" aria-label="BGM Volume" />
+        <button type="button" class="bgm-val v6-bgm-play" id="v6-bgm-preview" data-v6="quickMusic" aria-pressed="false"><span id="bgm-volume-val">64%</span><span id="v6-bgm-glyph" aria-hidden="true">▸</span></button>
+      </div>
       <label class="monitor-box">
         <span data-i18n="monitorLabel">🎧 监听耳机</span>
         <select id="monitor-sink-select"></select>
       </label>
-      <button id="btn-wiring-guide" class="btn btn-outline" data-i18n="btnGuide">📖 接线与操作</button>
+      <button id="btn-wiring-guide" class="btn btn-outline" data-i18n="btnGuide">📖 接线与防违规指南</button>
       <button id="btn-export-catalog" class="btn btn-outline" data-i18n="btnCatalogCsv">📦 货盘表</button>
       <button id="btn-export-csv" class="btn btn-success" data-i18n="btnCsv">📥 32天台账</button>
     </div>
@@ -81,7 +84,6 @@
     <section id="booths-grid" class="booths-grid"></section>
   </main>
 
-  
   <div id="wiring-backdrop" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
@@ -96,10 +98,15 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="./offline.js"></script>
+  <div id="v6-toolbank" hidden>
+    <button class="btn btn-outline" id="btn-snapshot">备份配置和台账</button>
+    <button class="btn btn-outline" id="btn-restore">恢复设置与台账</button>
+    <button class="btn btn-outline" id="importV5">单向导入 V5 设置和台账</button>
+    <button class="btn btn-outline" id="btn-diagnose">导出故障记录</button>
+  </div>
+  <script src="./offline.js?v=20261216-layout"></script>
   <script src="./engine.js"></script>
-  <script src="./console.js"></script>
-  <script src="./app.js"></script>
+  <script src="./console.js?v=20261216-layout"></script>
+  <script src="./app.js?v=20261216-layout"></script>
 </body>
 </html>
-

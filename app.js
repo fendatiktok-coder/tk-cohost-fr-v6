@@ -426,21 +426,21 @@ function formatManifestTimeShort(isoStr) {
 }
 const L=(zh,fr)=>appState.uiLang==='fr'?fr:zh;
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL · 法国六机位助播台',appSub:'先停 V5，再识别声卡、核对商品。耳机只反映电脑混音。',
- btnStop:'⏸ 暂停',btnFindCable:'🔊 找线测音',btnGuide:'📖 接线与操作',volLabel:'人声',
- idleMeta:'尚未输出',idleFr:'请选择独立声卡和商品，开始后显示当前法语话术。',idleZh:'离线演练请选择「无声演练」，不会从手机或电脑扬声器出声。',
+ appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.0',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
+ btnStop:'⏸ 播报中',btnFindCable:'🔊 测音（需录像拔线听）',btnGuide:'📖 接线与防违规指南',volLabel:'🔊 音量',
+ idleMeta:'纯线上 v6.0 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
  guideTitle:'现场操作',guideSub:'一次只测试一根线，先录手机回放，再确认开播。',
- engineStatic:'V6.0 · 六路混音',statusOffline:'辅助工具 · 不连接直播公屏',
+ engineStatic:'🔵 纯线上高稳版 v6.0（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
  dualOptFast:'每 10 句',dualOptMed:'每 20 句',dualOptSlow:'每 40 句',
  toastNoPerm:'未获得音频权限。请在浏览器授权后再点识别。',toastUnlocked:'设备列表已更新，请逐台核对声卡。',
  toastSyncing:'正在安全下载新版，继续使用现有资源…',toastSyncFail:'未能更新，请检查网络或可用空间。未覆盖当前话术。'
 });
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL · Régie France',appSub:'Arrêtez la V5. Vérifiez les sorties et les articles. Le casque restitue le mix de l’ordinateur.',
- btnStop:'⏸ Pause',btnFindCable:'🔊 Tester le câble',btnGuide:'📖 Mode d’emploi',volLabel:'Voix',
- idleMeta:'Sans diffusion',idleFr:'Choisissez une sortie et un article. Le texte en cours s’affichera ici.',idleZh:'Pour répéter sans diffuser, choisissez la simulation silencieuse.',
+ appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.0',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
+ btnStop:'⏸ En cours',btnFindCable:'🔊 Tester ce câble',btnGuide:'📖 Guide câblage & conformité',volLabel:'🔊 Vol.',
+ idleMeta:'En ligne v6.0 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
  guideTitle:'Mode d’emploi',guideSub:'Testez un câble à la fois. Vérifiez l’enregistrement sur le téléphone avant le direct.',
- engineStatic:'V6.0 · Mixage 6 pistes',statusOffline:'Outils manuels · sans connexion au chat',
+ engineStatic:'🔵 Mode En Ligne Natif v6.0 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
  dualOptFast:'10 phrases',dualOptMed:'20 phrases',dualOptSlow:'40 phrases',
  toastUnlocked:'Liste actualisée. Vérifiez chaque sortie.',toastSyncing:'Téléchargement en cours. La version actuelle reste disponible.',toastSyncFail:'Mise à jour impossible. Vérifiez la connexion et l’espace disque. Version actuelle conservée.'
 });
@@ -1236,7 +1236,7 @@ function renderBooths() {
         <div class="card-top">
           <div class="card-title-group">
             <div class="card-title-line">
-              <span class="live-dot"></span>
+              <button type="button" class="live-dot v6-status-dot" data-v6="detail" data-id="${b.id}" aria-controls="v6-dialog" aria-haspopup="dialog" aria-label="${L('运行详情','Détails du poste')}"></button>
               <span class="card-title">${t('phonePrefix')} ${escapeHtml(t('phoneLabel', b.id))}</span>
               <span class="role-tag ${b.role === 'backup' ? 'role-backup' : 'role-primary'}">${b.role === 'backup' ? t('roleBackup') : t('rolePrimary')}</span>
               <span id="price-badge-${b.id}" class="price-badge">${escapeHtml(prod.regularPrice || '')}</span>
@@ -1296,7 +1296,7 @@ function renderBooths() {
             <button class="btn btn-sm btn-outline" data-action="find" data-booth="${b.id}">${t('btnFindCable')}</button>
           </div>
           <div class="cable-row">
-            <canvas id="vu-${b.id}" class="vu-canvas" width="180" height="18"></canvas>
+            <canvas id="vu-${b.id}" class="vu-canvas" width="180" height="18" tabindex="0" role="button" data-v6="detail" data-id="${b.id}" aria-controls="v6-dialog" aria-haspopup="dialog" aria-label="${L('查看人声、音乐和混音电平','Voir les niveaux voix, musique et mix')}"></canvas>
             <button class="btn btn-sm btn-outline btn-monitor ${appState.soloMonitorBoothId === b.id ? 'active' : ''}" data-action="monitor" data-booth="${b.id}">${appState.soloMonitorBoothId === b.id ? t('btnListening') : t('btnListen')}</button>
           </div>
           <label class="vol-row">
@@ -1573,7 +1573,8 @@ function renderGuideContent(){
   L('台账只记录电脑端非演练口播进度，不含换气、故障和纯音乐；旧版历史保留原口径，并非 TikTok 直播时长。','Le registre ajoute uniquement la voix diffusée sur ordinateur, hors simulation, pauses, incidents et musique seule. L’historique conserve son ancien calcul. Ce n’est pas la durée TikTok.')
  ];
  $('guide-body').innerHTML='<ol>'+items.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+'</ol><p><a href="./ops-guide.html?lang='+appState.uiLang+'" target="_blank" rel="noopener">'+L('完整中法指南','Guide complet en français et en chinois')+'</a></p>';
- for(const opt of $('goal-hours-select').options)opt.textContent=opt.value+' h';
+ const goals={12:L('12h 长播','12 h'),8:L('8h 进阶','8 h'),6:L('6h 保底','6 h')};
+ for(const opt of $('goal-hours-select').options)opt.textContent=goals[opt.value];
  $('btn-snapshot').textContent=L('备份配置和台账','Sauvegarder les réglages et le registre');
  $('importV5').textContent=L('单向导入 V5 设置和台账','Importer les réglages et le registre V5');
  $('btn-restore').textContent=L('恢复设置与台账','Restaurer les réglages et le registre');
@@ -1682,6 +1683,11 @@ function updateMeters(){
     cx.fillStyle=i>=n?'#e2e8f0':i<14?'#10b981':i<17?'#eab308':'#dc2626';
     cx.fillRect(i*10+1,2,8,14);
    }
+   if (p.playing || a.preview) {
+    const len=k=>Math.min(178,Math.max(0,Math.round((a.levels[k]+72)*2.47)));
+    cx.fillStyle='#60a5fa';cx.fillRect(1,13,len('voice'),2);
+    cx.fillStyle='#a78bfa';cx.fillRect(1,15,len('music'),2);
+   }
   }
   const listen=$('booth-card-'+id)?.querySelector('[data-action="monitor"]');
   if(listen&&listen.classList.contains('active')!==a.monitoring){
@@ -1693,7 +1699,7 @@ function heartbeat(){
  checkParisDayRollover();updateMeters();
  for(const b of appState.booths)updateProgressDom(b.id);
  updateTopKpis();saveLedger32d();
- $('watchdog-badge').textContent=appState.wakeLock?L('已请求防休眠','Écran maintenu allumé'):L('请保持电脑唤醒','Empêchez la mise en veille');
+ $('watchdog-badge').dataset.awake=String(!!appState.wakeLock);
 }
 async function bootstrap(){
  if(!await reserveTab()){
