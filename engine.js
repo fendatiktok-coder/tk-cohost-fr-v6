@@ -598,6 +598,12 @@
       throw e;
     } finally { data?.revoke?.(); }
   }
+  // Decode to an offline context, never to a default hardware output.
+  let prepContext=null;
+  async function prime(url,signal){
+    prepContext??=new OfflineAudioContext(1,1,48000);
+    await fetchVoice({ctx:prepContext,mode:'prep'},url,signal);
+  }
   function runClip(g,url,options={}) {
     cancelClip(g);
     g.progressSec=g.durationSec=g.silenceSec=0;
@@ -618,6 +624,7 @@
       }
       fetchVoice(g,url,ac.signal).then(buf=>{
         if(c.done||!active(g)||g.clip!==c) return finish('cancelled');
+        if(options.beforeStart?.()===false)return finish('parked');
         const src=c.src=g.ctx.createBufferSource();
         src.buffer=buf;
         src.connect(g.input);
@@ -833,7 +840,7 @@
     return boot ||= initialize();
   }
   window.OKAudio=Object.freeze({
-    init,bind,monitor,play,start,stop,stopAll,interrupt,preview,stopPreview,status,
+    init,bind,monitor,play,prime,start,stop,stopAll,interrupt,preview,stopPreview,status,
     monitorSink:()=>bindings.get(MON)?.bound?bindings.get(MON).deviceId:'',
     monitored:()=>headphone?.id ?? null,
     getMusic:id=>({...pick(id).music}),setMusic,setVoice,

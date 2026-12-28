@@ -426,21 +426,21 @@ function formatManifestTimeShort(isoStr) {
 }
 const L=(zh,fr)=>appState.uiLang==='fr'?fr:zh;
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.2.1',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
+ appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.3',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
  btnStop:'⏸ 播报中',btnFindCable:'🔊 测音（需录像拔线听）',btnGuide:'📖 接线与防违规指南',volLabel:'🔊 音量',
- idleMeta:'纯线上 v6.2.1 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
+ idleMeta:'纯线上 v6.3 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
  guideTitle:'现场操作',guideSub:'一次只测试一根线，先录手机回放，再确认开播。',
- engineStatic:'🔵 纯线上高稳版 v6.2.1（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
+ engineStatic:'🔵 纯线上高稳版 v6.3（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
  dualOptFast:'每 10 句',dualOptMed:'每 20 句',dualOptSlow:'每 40 句',
  toastNoPerm:'未获得音频权限。请在浏览器授权后再点识别。',toastUnlocked:'设备列表已更新，请逐台核对声卡。',
  toastSyncing:'正在安全下载新版，继续使用现有资源…',toastSyncFail:'未能更新，请检查网络或可用空间。未覆盖当前话术。'
 });
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.2.1',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
+ appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.3',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
  btnStop:'⏸ En cours',btnFindCable:'🔊 Tester ce câble',btnGuide:'📖 Guide câblage & conformité',volLabel:'🔊 Vol.',
- idleMeta:'En ligne v6.2.1 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
+ idleMeta:'En ligne v6.3 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
  guideTitle:'Mode d’emploi',guideSub:'Testez un câble à la fois. Vérifiez l’enregistrement sur le téléphone avant le direct.',
- engineStatic:'🔵 Mode En Ligne Natif v6.2.1 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
+ engineStatic:'🔵 Mode En Ligne Natif v6.3 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
  dualOptFast:'10 phrases',dualOptMed:'20 phrases',dualOptSlow:'40 phrases',
  toastUnlocked:'Liste actualisée. Vérifiez chaque sortie.',toastSyncing:'Téléchargement en cours. La version actuelle reste disponible.',toastSyncFail:'Mise à jour impossible. Vérifiez la connexion et l’espace disque. Version actuelle conservée.'
 });
@@ -479,14 +479,14 @@ const issues={
 };
 const explain=err=>(issues[err?.message||err]||issues.playback_failed)[appState.uiLang==='fr'?1:0];
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL · Régie audio 6 postes · V6.2.1',engineStatic:'6 sorties USB · Voix de synthèse',
+ appTitle:'OKAVOL · Régie audio 6 postes · V6.3',engineStatic:'6 sorties USB · Voix de synthèse',
  appSub:'Un câble par téléphone · Vérifiez les articles et votre autorisation pour la voix IA préenregistrée',
  btnStop:'⏸ Pause',idleBadge:'Prêt',btnGuide:'Guide de câblage',guideSub:'Contrôlez chaque sortie avec un enregistrement sur le téléphone.',
  idleFr:'Choisissez une sortie USB et un article, puis cliquez sur Démarrer.',idleZh:'Le texte de la voix apparaît ici.',
  dualIntervalLabel:'Alternance',modeDual:'Duo sur table',turntableTip:(code,name)=>'Détail à montrer · '+code+' · '+name
 });
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL · 六路法语助播台 · V6.2.1',engineStatic:'六路 USB · 合成语音',
+ appTitle:'OKAVOL · 六路法语助播台 · V6.3',engineStatic:'六路 USB · 合成语音',
  appSub:'一台手机对应一张声卡 · 核对实物与商品卡 · 确认授权覆盖预录 AI 讲解',
  btnStop:'⏸ 暂停',btnGuide:'接线与使用说明',idleBadge:'准备就绪',guideSub:'逐路核对，通过手机录音确认实际接收效果。',
  idleFr:'选好独立声卡和商品，点击开始口播。',turntableTip:(code,name)=>'请展示商品细节 · '+code+' · '+name
@@ -662,7 +662,7 @@ function showControls(){
  select.title=L('短款最多两轮就提醒，均可手动延长','Série courte · rappel après deux tours au plus, durée prolongeable');
  select.value=String(pace);
  $('crew-note').textContent=L('单品手动 · 提醒不会自动切换','1 produit · Changement manuel');
- $('crew-help').textContent=L('上手指南','Mode d’emploi');
+ $('crew-help').textContent=L('上手指南','Mode d’emploi');tableDesk.labels();
 }
 function setTeamView(on){
  // Pin the product already on camera, even if it is currently slot two.
@@ -681,6 +681,7 @@ function setTeamView(on){
  for(const b of appState.booths){showTiming(b);paintLive(b);}showPriority();
 }
 function holdForSwitch(p,b){
+ if(tableDesk.hold(p,b))return true;
  if(!b.offer||!p.playing||b.displayMode!=='single')return false;
  clearTimeout(p.timer);p.timer=null;countRuntime(p);pauseClock(p);
  p.state='hold';p.seg=null;p.heard=false;
@@ -832,6 +833,7 @@ function switchSlot(b,slot){
 
 // One cursor per booth and SKU. Commit only when the audio reaches its end.
 function programme(p,prod){
+ if(tableDesk.inTable(p.id))return tableDesk.plan(p,prod);
  p.programmes ??= new Map();
  let plan=p.programmes.get(prod.code);
  if(!plan){
@@ -972,10 +974,12 @@ async function playLoop(p,epoch){
   if(!fresh())return;
   p.seg=item;p.state='loading';p.heard=false;p.accounted=0;
   updateTeleprompter(p.id,{badge:L('正在载入','Chargement')},p.spokenCount);
-  const result=await OKAudio.play(p.id,item.audioUrl,{onStart(){
+  const result=await OKAudio.play(p.id,item.audioUrl,{
+   beforeStart:()=>fresh()&&!tableDesk.taking(p.id),
+   onStart(){
    if(!fresh()||p.seg!==item)return;
    p.heard=true;p.state='speech';recovered(p);
-   itemClock(p,b).t.since??=performance.now();showTiming(b);
+   itemClock(p,b).t.since??=performance.now();showTiming(b);tableDesk.render();
    updateTeleprompter(p.id,{...item,badge:appState.uiLang==='fr'?(item.isInterject?'Réponse':'Présentation'):item.badge},p.spokenCount);
   }});
   if(!fresh())return;
@@ -985,15 +989,20 @@ async function playLoop(p,epoch){
    if(!item.isInterject&&!item.pivot){p.segmentsOnProduct++;itemClock(p,b).t.steps++;showTiming(b);showPriority();}
    markPlayed(p,b.product,item);
    p.recentIds.push(item.id);if(p.recentIds.length>24)p.recentIds.shift();
-   if(p.spokenCount%100===0)showTurntableAlert(p.id,b.product.code,L(b.product.productName,b.product.shortFr||b.product.productNameLocal));
+   if(!tableDesk.inTable(p.id)&&p.spokenCount%100===0)showTurntableAlert(p.id,b.product.code,L(b.product.productName,b.product.shortFr||b.product.productNameLocal));
    p.lastLine=item;
    if(holdForSwitch(p,b))return true;
    p.state='gap';
    updateTeleprompter(p.id,{...item,upcoming:true,badge:nextHint(p,b)},p.spokenCount);
    p.seg=null;p.heard=false;
-   schedule(p,p.queue.length?350:item.pauseAfterMs||1100);return true;
+   tableDesk.render();schedule(p,p.queue.length?350:item.pauseAfterMs||1100);return true;
   }
   resetPrompt(p);
+  if(result.reason==='parked'){
+   if(item.isInterject)p.queue.unshift(item);
+   if(!holdForSwitch(p,b)){p.state='gap';schedule(p,100);}
+   return true;
+  }
   if(['route_changed','route_stalled','context_error','unbound','not_running','device_lost'].includes(result.reason)){
    fail(p.id,result.reason);return true;
   }
@@ -1007,8 +1016,8 @@ async function playLoop(p,epoch){
   showToast(L('回应音频未播放，请核对后重试。','Réponse indisponible, vérifiez avant de réessayer.'));
   p.state='gap';schedule(p,650);return;
  }
- const alt=await OKOffline.fallback(b.product,seg.audioUrl).catch(()=>null);
- if(!fresh())return;
+ const alt=await Promise.resolve(tableDesk.inTable(p.id)?tableDesk.alternate(p.id,b.product,seg.audioUrl):OKOffline.fallback(b.product,seg.audioUrl)).catch(()=>null);
+ if(!fresh()||holdForSwitch(p,b))return;
  if(alt&&alt.audioUrl!==seg.audioUrl){
   p.failures++;p.streak++;p.firstFailedAt ||=Date.now();
   note(p.id,'fallback:'+p.lastReason);
@@ -1042,7 +1051,7 @@ function stopBooth(id,fault=''){
  p.playing=false;p.starting=false;p.session++;p.queue=[];p.segmentsOnProduct=0;
  if(p.firstFailedAt){p.faultSeconds+=(Date.now()-p.firstFailedAt)/1000;p.firstFailedAt=0;}
  p.fault=fault;p.streak=0;
- cancelVoice(p);OKAudio.stop(id);updateBoothPlayingUi(id,false);if(booth(id))showTiming(booth(id));
+ cancelVoice(p);OKAudio.stop(id);updateBoothPlayingUi(id,false);if(booth(id))showTiming(booth(id));tableDesk.render();
  const tip=$('tt-alert-'+id);if(tip){clearTimeout(tip._hideTimer);tip.classList.add('hidden');}
  updateProgressDom(id);saveLedger32d();syncWakeLock();
 }
@@ -1051,14 +1060,14 @@ function fail(id,reason){
  const error=reason||'playback_failed';note(id,error);stopBooth(id,error);report(error,id);
 }
 function stopAll(){
- releasedForSound=false;
+ tableDesk.stoppedAll();releasedForSound=false;
  for(const b of appState.booths)stopBooth(b.id);
  OKAudio.stopAll();saveLedger32d();showToast(t('toastAllStop'));
 }
 async function triggerQuickInterject(boothId,situationKey,comment=''){
  const p=ensurePlayer(boothId),booth=appState.booths.find(b=>b.id===boothId);
  if(!valid(booth?.product?.code))throw Error('empty');
- if(booth.offer&&booth.displayMode==='single')throw Error('busy');
+ if(tableDesk.taking(boothId)||booth.offer&&booth.displayMode==='single')throw Error('busy');
 
   const prod = appState.catalogMap.get(booth.product?.code) || booth.product || {};
   const clip=replyClip(boothId,prod,situationKey);
@@ -1124,6 +1133,7 @@ async function refreshAudioOutputs(unlock=false){
   appState.audioOutputs=outputs.filter(x=>x.kind==='audiooutput'&&x.deviceId&&!['default','communications'].includes(x.deviceId));
  }catch{appState.audioOutputs=[];denied=true;}
  populateSinkSelectors();
+ tableDesk.refreshDevices();
  if(unlock)showToast(t(denied?'toastNoPerm':'toastUnlocked'));
 }
 async function applySink(id,sink){
@@ -1740,7 +1750,7 @@ async function preflight(){
  add(0,cache.online?'ok':cache.playable?'warn':'error',L('网络','Connexion'),cache.online?L('浏览器在线。','Navigateur connecté.'):L('网络不可用。请确认缓存可离线使用。','Réseau indisponible. Vérifiez le cache local.'));
  add(0,cache.ready?'ok':cache.failed&&!cache.online?'error':'warn',L('缓存与重新打开','Cache et réouverture'),
   cache.done+'/'+cache.total+' · '+(cache.ready?L('可离线重开。','Réouverture hors ligne prête.'):cache.busy?L('下载中，请保持本页打开。','Téléchargement en cours. Gardez cet onglet ouvert.'):L('工具 → 重试缓存；准备完成前别关闭页面。','Outils → relancez le téléchargement. Ne fermez pas l’onglet.')));
- add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.2.1 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
+ add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.3 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
  if(!storage.healthy()||OKAudio.status(1).storageError)add(0,'warn',L('配置保存','Stockage des réglages'),explain('storage'));
  add(0,monitorReady?'ok':'warn',L('独立耳机','Casque dédié'),monitorReady?L('已验证电脑端监听输出。','Sortie de contrôle vérifiée.'):explain('no_monitor'));
  const seen=new Set();
@@ -1809,6 +1819,7 @@ function refreshShell(){
  V6UI.refresh();
 }
 async function syncLatestManifest(){
+ if(tableDesk.enabled())return;
  const btn=$('btn-sync-manifest');if(btn.disabled)return;
  btn.disabled=true;showToast(t('toastSyncing'));
  try{
@@ -1839,6 +1850,8 @@ function renderGuideContent(){
  document.title=t('appTitle');
  document.documentElement.lang=L('zh-CN','fr');
  const items=[
+  L('双桌模式每桌展示一件商品。分别检查三台手机的商品卡，点准备。等 3/3 后换实物、切换三台手机的商品卡，再点确认。','Deux tables · Un article par table. Vérifiez les trois fiches séparément. Cliquez sur Préparer. À 3/3, changez l’article et les fiches. Vérifiez les images puis confirmez.'),
+  L('观察镜头默认关闭，只检查中央区域的光线、清晰度和信号。不会控制语音。','Le contrôle d’image facultatif vérifie la lumière, la netteté et le signal au centre. Il ne commande jamais la voix.'),
   L('接好声卡后点「兼职简洁版」，每路固定当前商品。回到完整控制台也不会自动恢复双品。','Après le réglage USB, choisissez « Vue équipe ». Chaque poste garde un seul article. Pour réactiver le duo, passez par Réglages.'),
   L('认机位和 OKV 编号，看深色区域的当前讲解。提示是展示建议，不必每句换手势。','Repérez le téléphone et le code OKV. Le bandeau sombre affiche la phrase en cours. Adaptez vos gestes au produit, sans bouger à chaque phrase.'),
   L('推荐主推三轮、短款两轮。30 或 60 分钟只对主推生效。先处理高亮机位。只提醒，不会自动切换。','Trois tours pour le produit principal, deux pour les séries courtes. Les rappels de 30 et 60 min concernent le produit principal. Commencez par le poste surligné. Rien ne change tout seul.'),
@@ -1873,13 +1886,14 @@ function snapshot(){
   current:Object.fromEntries(keys.filter(k=>storage.getItem(k)!=null).map(k=>[k,storage.getItem(k)]))});
 }
 function bindEvents(){
- connectPace();
+ connectPace();tableDesk.connect();
  const hook=(id,fn,event='click')=>$(id).addEventListener(event,e=>{try{Promise.resolve(fn(e)).catch(err=>report(err));}catch(err){report(err);}});
  for(const lang of ['zh','fr'])hook('btn-lang-'+lang,()=>{
   appState.uiLang=lang;storage.setItem('cohost_ui_lang',lang);refreshShell();
  });
  hook('btn-unlock-audio',()=>refreshAudioOutputs(true));
  hook('btn-start-all',()=>{
+  if(tableDesk.enabled())return;
   const physical=appState.booths.some(({id})=>{const a=OKAudio.status(id);return a.bound&&!a.simulation;});
   if(physical&&!requireHandover())return;
   return Promise.allSettled(appState.booths.map(b=>startBooth(b.id)));
@@ -1991,9 +2005,697 @@ function updateMeters(){
 function heartbeat(){
  checkParisDayRollover();updateMeters();
  for(const b of appState.booths){showTiming(b);updateProgressDom(b.id);}showPriority();
- updateTopKpis();saveLedger32d();
+ updateTopKpis();saveLedger32d();tableDesk.render();
  $('watchdog-badge').dataset.awake=String(!!appState.wakeLock);
 }
+;(() => {
+  'use strict';
+  const views = new Map();
+  const words = {
+    title: ['Contrôle d’image', '观察镜头'],
+    hint: ['Cadrez le produit au centre. Analyse locale sans enregistrement. Vérifiez les trois téléphones séparément.', '把商品放在画面中央。仅本地分析，不录像。三个手机画面仍需分别检查。'],
+    picker: ['Choisir la caméra', '选择摄像头'],
+    camera: ['Caméra', '摄像头'],
+    auto: ['Caméra par défaut', '默认摄像头'],
+    start: ['Activer', '开启'],
+    cancel: ['Annuler', '取消'],
+    stop: ['Désactiver', '关闭'],
+    off: ['Désactivée', '已关闭'],
+    on: ['Active', '已开启'],
+    wait: ['En attente', '等待中'],
+    check: ['À vérifier', '请检查'],
+    requesting: ['Autorisez la caméra dans le navigateur.', '请在浏览器中允许使用摄像头。'],
+    starting: ['Connexion à la caméra…', '正在连接摄像头…'],
+    ok: ['Aperçu du centre de l’image.', '观察镜头中央区域预览。'],
+    dark: ['Centre trop sombre. Vérifiez la lumière et l’objectif.', '中央画面过暗，请检查光线或镜头遮挡。'],
+    flat: ['Centre uniforme. Vérifiez le cadrage et l’objectif.', '中央画面缺少细节，请查看商品位置及镜头是否被挡。'],
+    blur: ['Image peu nette. Vérifiez la mise au point sur le produit.', '画面细节模糊，请检查商品对焦。'],
+    lost: ['Signal interrompu. Vérifiez la connexion.', '画面信号中断，请检查连接。'],
+    ended: ['Caméra déconnectée. Rebranchez-la puis réactivez-la.', '摄像头已断开，请重新连接后开启。'],
+    denied: ['Accès refusé. Vérifiez les autorisations de la caméra.', '摄像头访问被拒绝，请检查权限。'],
+    missing: ['Caméra introuvable. Vérifiez le branchement ou changez de caméra.', '找不到摄像头，请检查连接或另选镜头。'],
+    busy: ['Caméra indisponible. Vérifiez si une autre application l’utilise.', '摄像头不可用，请检查是否被其他应用占用。'],
+    unsupported: ['Accès caméra indisponible dans ce navigateur.', '当前浏览器无法使用摄像头。'],
+    failed: ['Aperçu indisponible. Essayez de réactiver la caméra.', '无法预览，请尝试重新开启摄像头。']
+  };
+  const W = 112, H = 70;
+
+  // Only inspect a tiny crop. A plain background is not evidence of an absent item.
+  function inspect(ctx, video, y) {
+    const w = video.videoWidth, h = video.videoHeight;
+    const crop = Math.min(w, h * W / H) * 0.64;
+    const height = crop * H / W;
+    ctx.drawImage(video, (w - crop) / 2, (h - height) / 2, crop, height, 0, 0, W, H);
+    const rgba = ctx.getImageData(0, 0, W, H).data;
+    let sum = 0, squares = 0, edges = 0, detail = 0;
+    for (let i = 0, p = 0; i < y.length; i++, p += 4) {
+      const l = y[i] = (77 * rgba[p] + 150 * rgba[p + 1] + 29 * rgba[p + 2]) >> 8;
+      sum += l;
+      squares += l * l;
+    }
+    const mean = sum / y.length;
+    if (mean < 26) return 'dark';
+    if (squares / y.length - mean * mean < 25) return 'flat';
+    for (let row = 1; row < H - 1; row++) {
+      for (let i = row * W + 1; i < (row + 1) * W - 1; i++) {
+        const l = y[i], dx = l - y[i - 1], dy = l - y[i - W];
+        const lap = 4 * l - y[i - 1] - y[i + 1] - y[i - W] - y[i + W];
+        edges += dx * dx + dy * dy;
+        detail += lap * lap;
+      }
+    }
+    // Retain smooth gradients only. Never infer a frozen feed from a still subject.
+    return detail < 24 * y.length && detail < 0.62 * edges ? 'blur' : 'ok';
+  }
+
+  function mount(el, key, lang) {
+    if (!el || !['A', 'B'].includes(key)) return;
+    const existing = views.get(key);
+    if (existing?.root.parentNode === el) {
+      existing.localize(lang);
+      return;
+    }
+    existing?.destroy();
+    const root = document.createElement('details');
+    root.className = 'oktv';
+    root.dataset.vision = key;
+    root.innerHTML = '<summary><span></span><b></b></summary>' +
+      '<div class="oktv-body"><div class="oktv-controls"><select></select>' +
+      '<button type="button" data-vision-toggle></button></div>' +
+      '<div class="oktv-readout"><canvas hidden aria-hidden="true"></canvas>' +
+      '<span role="status" aria-live="polite" aria-atomic="true"></span></div><small></small></div>';
+    el.append(root);
+    const $ = q => root.querySelector(q);
+    const picker = $('select'), button = $('button'), canvas = $('canvas'), message = $('[role=status]');
+    canvas.width = W;
+    canvas.height = H;
+    const lifecycle = new AbortController(), opts = { signal: lifecycle.signal };
+    let locale, status = 'off', version = 0, sequence = 0, request = false;
+    let stream, video, timer, ctx, selected = '', choices = [];
+    const t = id => words[id][locale];
+    const visible = () => root.isConnected && root.open && !document.hidden && !opts.signal.aborted;
+
+    function paint(next, force = false) {
+      if (!force && next === status) return;
+      status = root.dataset.state = next;
+      const label = next === 'off' ? 'off' : next === 'ok' ? 'on' :
+        next === 'requesting' || next === 'starting' ? 'wait' : 'check';
+      root.dataset.notice = label;
+      $('summary b').textContent = t(label);
+      picker.disabled = !!stream || request;
+      button.textContent = t(request ? 'cancel' : stream ? 'stop' : 'start');
+      button.setAttribute('aria-pressed', String(!!stream));
+      message.textContent = next === 'off' ? '' : t(next);
+      canvas.hidden = !stream || next === 'lost' || next === 'starting';
+    }
+
+    function options() {
+      picker.replaceChildren(new Option(t('auto'), ''));
+      choices.forEach((d, i) => picker.add(new Option(d.label || t('camera') + ' ' + (i + 1), d.deviceId)));
+      if (selected && !choices.some(d => d.deviceId === selected)) {
+        picker.add(new Option(stream ? stream.getVideoTracks()[0]?.label || t('camera') : t('missing'), selected));
+      }
+      picker.value = selected;
+    }
+
+    async function list() {
+      if (!visible() || !navigator.mediaDevices?.enumerateDevices) return;
+      const id = ++sequence;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        if (id !== sequence || !visible()) return;
+        choices = devices.filter(d => d.kind === 'videoinput' && d.deviceId);
+        options();
+      } catch { /* Browsers can withhold device labels until access is granted. */ }
+    }
+
+    function localize(language) {
+      locale = language === 'fr' ? 0 : 1;
+      root.lang = locale ? 'zh-CN' : 'fr';
+      $('summary span').textContent = t('title') + ' · ' + key;
+      $('small').textContent = t('hint');
+      picker.setAttribute('aria-label', t('picker') + ' · ' + key);
+      options();
+      paint(status, true);
+    }
+
+    function release(source) {
+      for (const track of source?.getTracks() || []) {
+        track.onended = null;
+        track.stop();
+      }
+    }
+    function stop(reason = 'off') {
+      ++version;
+      request = false;
+      clearTimeout(timer);
+      release(stream);
+      stream = null;
+      if (video) video.srcObject = null;
+      video = null;
+      ctx?.clearRect(0, 0, W, H);
+      paint(reason);
+    }
+
+    async function start() {
+      if (!visible() || request || stream) return;
+      if (!navigator.mediaDevices?.getUserMedia) return paint('unsupported');
+      const id = ++version;
+      request = true;
+      paint('requesting');
+      const current = () => id === version && visible();
+      try {
+        const constraints = { width: { ideal: 320 }, height: { ideal: 200 }, frameRate: { ideal: 5 } };
+        if (selected) constraints.deviceId = { exact: selected };
+        const source = await navigator.mediaDevices.getUserMedia({ audio: false, video: constraints });
+        if (!current()) { release(source); if (id === version) stop(); return; }
+        stream = source;
+        request = false;
+        const track = stream.getVideoTracks()[0];
+        if (!track || track.readyState === 'ended') return stop('ended');
+        track.onended = () => { if (id === version) { stop('ended'); list(); } };
+        selected = track.getSettings?.().deviceId || selected;
+        video = document.createElement('video');
+        video.muted = true;
+        video.playsInline = true;
+        video.srcObject = stream;
+        ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return stop('failed');
+        paint('starting');
+        for (const view of views.values()) view.list();
+        video.play().catch(() => { if (id === version) stop('failed'); });
+
+        const y = new Uint8Array(W * H);
+        let lastFrame = -1, lastAt = performance.now(), pending = '', since = 0;
+        function sample() {
+          if (id !== version) return;
+          if (!current()) return stop();
+          if (track.readyState === 'ended') return stop('ended');
+          const now = performance.now();
+          let reading = '';
+          try {
+            const count = video.getVideoPlaybackQuality?.().totalVideoFrames;
+            const frame = count || video.currentTime;
+            if (!track.muted && video.readyState >= 2 && video.videoWidth && video.videoHeight && frame !== lastFrame) {
+              reading = inspect(ctx, video, y);
+              lastFrame = frame;
+              lastAt = now;
+            }
+          } catch { /* Recover at the next tick, without retrying in a tight loop. */ }
+          if (now - lastAt >= 12000) return stop('lost');
+          if (now - lastAt >= 4000) {
+            pending = '';
+            paint('lost');
+          } else if (reading) {
+            if (status === 'starting') paint('ok');
+            if (reading !== pending) { pending = reading; since = now; }
+            const delay = reading === 'ok' ? 1000 : reading === 'dark' ? 3500 : 5000;
+            if (now - since >= delay) paint(reading);
+          } else if (now - lastAt >= 1500) pending = '';
+          timer = setTimeout(sample, 500);
+        }
+        timer = setTimeout(sample, 300);
+      } catch (err) {
+        if (id !== version) return;
+        stop(({ NotAllowedError: 'denied', SecurityError: 'denied', NotFoundError: 'missing',
+          OverconstrainedError: 'missing', NotReadableError: 'busy' })[err?.name] || 'failed');
+        list();
+      }
+    }
+
+    root.addEventListener('toggle', () => { if (root.open) list(); else stop(); }, opts);
+    picker.addEventListener('change', () => { selected = picker.value; }, opts);
+    button.addEventListener('click', () => { if (stream || request) stop(); else start(); }, opts);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else list(); }, opts);
+    window.addEventListener('pagehide', () => stop(), opts);
+    navigator.mediaDevices?.addEventListener?.('devicechange', list, opts);
+    localize(lang);
+    views.set(key, { root, localize, list, destroy() {
+      lifecycle.abort();
+      stop();
+      root.remove();
+      views.delete(key);
+    } });
+  }
+
+  window.OKTableView = Object.freeze({ mount, dispose() {
+    for (const view of views.values()) view.destroy();
+  } });
+})();
+
+// Only the operator controls can change a table. The optional camera has no playback hooks.
+const tableDesk=(()=>{
+ const roleIndex={"OKV-01":[["OKV-01_more_4_1","OKV-01_phrases_2_1","OKV-01_1_33_1","OKV-01_1_34_1","OKV-01_1_6_1","OKV-01_1_5_1","OKV-01_1_35_1","OKV-01_1_36_1","OKV-01_1_29_1","OKV-01_1_30_1","OKV-01_1_32_1","OKV-01_1_22_1","OKV-01_1_23_1","OKV-01_1_17_1","OKV-01_more_1_1","OKV-01_1_49_1","OKV-01_1_51_1","OKV-01_1_37_1","OKV-01_1_55_1","OKV-01_1_62_1","OKV-01_1_63_1","OKV-01_1_68_1"],["OKV-01_1_3_1","OKV-01_1_46_1","OKV-01_1_44_1","OKV-01_1_4_1","OKV-01_1_12_1","OKV-01_1_14_1","OKV-01_1_59_1","OKV-01_1_47_1","OKV-01_1_28_1","OKV-01_1_25_1","OKV-01_1_26_1","OKV-01_1_48_1","OKV-01_1_42_1","OKV-01_1_43_1","OKV-01_more_3_1","OKV-01_1_40_1","OKV-01_1_41_1","OKV-01_1_7_1","OKV-01_1_53_1","OKV-01_1_54_1","OKV-01_1_13_1","OKV-01_1_64_1"],["OKV-01_phrases_1_1","OKV-01_1_24_1","OKV-01_1_11_1","OKV-01_1_8_1","OKV-01_1_9_1","OKV-01_1_10_1","OKV-01_1_31_1","OKV-01_more_2_1","OKV-01_1_18_1","OKV-01_1_19_1","OKV-01_1_20_1","OKV-01_1_21_1","OKV-01_1_38_1","OKV-01_1_39_1","OKV-01_1_66_1","OKV-01_1_67_1","OKV-01_1_52_1","OKV-01_1_50_1","OKV-01_1_56_1","OKV-01_1_57_1","OKV-01_1_58_1","OKV-01_1_15_1","OKV-01_1_16_1"]],"OKV-02":[["OKV-02_more_1_1","OKV-02_more_2_1","OKV-02_phrases_2_1"],["OKV-02_1_1_1","OKV-02_1_4_1","OKV-02_1_5_1"],["OKV-02_phrases_1_1","OKV-02_1_2_1","OKV-02_1_3_1"]],"OKV-03":[["OKV-03_plus_1_1","OKV-03_more_2_1","OKV-03_1_5_1"],["OKV-03_more_1_1","OKV-03_1_1_1","OKV-03_1_4_1"],["OKV-03_phrases_1_1","OKV-03_1_3_1","OKV-03_phrases_2_1","OKV-03_1_2_1"]],"OKV-05":[["OKV-05_phrases_2_1","OKV-05_more_2_1","OKV-05_1_5_1"],["OKV-05_more_1_1","OKV-05_1_2_1","OKV-05_1_1_1"],["OKV-05_phrases_1_1","OKV-05_1_3_1","OKV-05_1_4_1"]],"OKV-06":[["OKV-06_1_3_1","OKV-06_plus_1_1","OKV-06_phrases_2_1"],["OKV-06_more_1_1","OKV-06_1_1_1","OKV-06_1_2_1","OKV-06_1_5_1"],["OKV-06_phrases_1_1","OKV-06_more_2_1","OKV-06_1_4_1"]],"OKV-07":[["OKV-07_t4_feat2","OKV-07_more_2_1","OKV-07_1_5_1"],["OKV-07_1_1_1","OKV-07_phrases_2_1","OKV-07_1_2_1"],["OKV-07_phrases_1_1","OKV-07_1_3_1","OKV-07_1_4_1","OKV-07_more_1_1"]],"OKV-08":[["OKV-08_more_1_1","OKV-08_1_3_1","OKV-08_1_5_1"],["OKV-08_1_1_1","OKV-08_1_2_1","OKV-08_1_4_1"],["OKV-08_phrases_1_1","OKV-08_more_2_1","OKV-08_phrases_2_1"]],"OKV-09":[["OKV-09_more_1_1","OKV-09_1_3_1","OKV-09_1_5_1"],["OKV-09_1_1_1","OKV-09_more_2_1","OKV-09_phrases_2_1"],["OKV-09_phrases_1_1","OKV-09_1_2_1","OKV-09_1_4_1","OKV-09_t4_feat2"]],"OKV-10":[["OKV-10_more_1_1","OKV-10_1_3_1","OKV-10_1_5_1"],["OKV-10_1_2_1","OKV-10_1_4_1","OKV-10_phrases_2_1"],["OKV-10_phrases_1_1","OKV-10_more_2_1","OKV-10_1_1_1"]],"OKV-11":[["OKV-11_more_1_1","OKV-11_1_2_1","OKV-11_1_3_1"],["OKV-11_phrases_1_1","OKV-11_phrases_2_1","OKV-11_1_4_1","OKV-11_plus_1_1"],["OKV-11_1_5_1","OKV-11_1_1_1","OKV-11_more_2_1"]],"OKV-12":[["OKV-12_more_1_1","OKV-12_1_5_1","OKV-12_phrases_2_1"],["OKV-12_1_1_1","OKV-12_1_3_1","OKV-12_1_4_1"],["OKV-12_phrases_1_1","OKV-12_1_2_1","OKV-12_more_2_1"]],"OKV-13":[["OKV-13_2_1_2","OKV-13_2_5_2","OKV-13_plus_1_2"],["OKV-13_more_1_2","OKV-13_more_2_2","OKV-13_2_2_2"],["OKV-13_phrases_1_2","OKV-13_2_3_2","OKV-13_2_4_2"]],"OKV-14":[["OKV-14_more_1_2","OKV-14_2_20_2","OKV-14_2_19_2","OKV-14_2_18_2","OKV-14_2_16_2","OKV-14_2_53_2","OKV-14_2_55_2","OKV-14_2_56_2","OKV-14_more_4_2","OKV-14_2_68_2","OKV-14_more_3_2","OKV-14_2_29_2","OKV-14_2_31_2","OKV-14_2_28_2","OKV-14_2_30_2","OKV-14_2_32_2","OKV-14_2_50_2","OKV-14_2_49_2","OKV-14_2_54_2","OKV-14_2_67_2","OKV-14_2_4_2","OKV-14_2_64_2"],["OKV-14_2_33_2","OKV-14_2_11_2","OKV-14_2_38_2","OKV-14_2_6_2","OKV-14_2_5_2","OKV-14_2_39_2","OKV-14_2_41_2","OKV-14_2_43_2","OKV-14_2_44_2","OKV-14_2_46_2","OKV-14_2_42_2","OKV-14_2_35_2","OKV-14_2_37_2","OKV-14_2_36_2","OKV-14_2_34_2","OKV-14_phrases_2_2","OKV-14_2_57_2","OKV-14_2_58_2","OKV-14_2_7_2","OKV-14_2_60_2","OKV-14_2_65_2"],["OKV-14_phrases_1_2","OKV-14_2_13_2","OKV-14_2_9_2","OKV-14_2_12_2","OKV-14_2_14_2","OKV-14_more_2_2","OKV-14_2_15_2","OKV-14_2_22_2","OKV-14_2_24_2","OKV-14_2_25_2","OKV-14_2_26_2","OKV-14_2_27_2","OKV-14_2_21_2","OKV-14_2_17_2","OKV-14_2_48_2","OKV-14_2_47_2","OKV-14_2_52_2","OKV-14_2_51_2","OKV-14_2_10_2","OKV-14_2_59_2","OKV-14_2_61_2"]],"OKV-15":[["OKV-15_more_1_2","OKV-15_2_5_2","OKV-15_2_4_2"],["OKV-15_2_1_2","OKV-15_2_2_2","OKV-15_phrases_2_2"],["OKV-15_phrases_1_2","OKV-15_2_3_2","OKV-15_more_2_2"]],"OKV-16":[["OKV-16_more_1_2","OKV-16_more_2_2","OKV-16_2_5_2"],["OKV-16_2_2_2","OKV-16_2_3_2","OKV-16_2_1_2"],["OKV-16_phrases_1_2","OKV-16_2_4_2","OKV-16_phrases_2_2"]],"OKV-17":[["OKV-17_more_1_2","OKV-17_plus_1_2","OKV-17_phrases_2_2"],["OKV-17_2_1_2","OKV-17_2_3_2","OKV-17_2_2_2"],["OKV-17_phrases_1_2","OKV-17_more_2_2","OKV-17_2_4_2"]],"OKV-18":[["OKV-18_more_1_2","OKV-18_2_2_2","OKV-18_2_5_2"],["OKV-18_2_1_2","OKV-18_more_2_2","OKV-18_phrases_2_2"],["OKV-18_phrases_1_2","OKV-18_2_4_2","OKV-18_2_3_2"]],"OKV-19":[["OKV-19_more_1_2","OKV-19_2_5_2","OKV-19_2_3_2"],["OKV-19_2_1_2","OKV-19_2_2_2","OKV-19_more_2_2"],["OKV-19_phrases_1_2","OKV-19_2_4_2","OKV-19_phrases_2_2"]],"OKV-20":[["OKV-20_more_1_2","OKV-20_2_4_2","OKV-20_2_5_2"],["OKV-20_plus_1_2","OKV-20_more_2_2","OKV-20_phrases_2_2"],["OKV-20_phrases_1_2","OKV-20_2_2_2","OKV-20_2_1_2"]],"OKV-22":[["OKV-22_more_1_2","OKV-22_2_4_2","OKV-22_2_5_2"],["OKV-22_phrases_1_2","OKV-22_more_2_2","OKV-22_2_3_2"],["OKV-22_2_1_2","OKV-22_2_2_2","OKV-22_phrases_2_2"]],"OKV-23":[["OKV-23_more_1_3","OKV-23_3_2_3","OKV-23_3_5_3"],["OKV-23_more_2_3","OKV-23_3_3_3","OKV-23_phrases_2_3"],["OKV-23_phrases_1_3","OKV-23_3_4_3"]],"OKV-24":[["OKV-24_more_1_3","OKV-24_more_2_3","OKV-24_3_4_3"],["OKV-24_3_1_3","OKV-24_3_2_3","OKV-24_phrases_2_3"],["OKV-24_phrases_1_3","OKV-24_3_3_3","OKV-24_plus_1_3"]],"OKV-25":[["OKV-25_more_1_3","OKV-25_3_2_3","OKV-25_3_5_3"],["OKV-25_3_3_3","OKV-25_3_1_3","OKV-25_phrases_2_3"],["OKV-25_phrases_1_3","OKV-25_more_2_3","OKV-25_3_4_3"]],"OKV-26":[["OKV-26_more_1_3","OKV-26_3_2_3","OKV-26_3_3_3","OKV-26_3_4_3"],["OKV-26_t3_feat1","OKV-26_3_5_3","OKV-26_t7_life"],["OKV-26_phrases_1_3","OKV-26_more_2_3","OKV-26_phrases_2_3"]],"OKV-27":[["OKV-27_more_1_3","OKV-27_more_2_3","OKV-27_3_3_3"],["OKV-27_3_1_3","OKV-27_3_5_3","OKV-27_phrases_2_3"],["OKV-27_phrases_1_3","OKV-27_3_2_3","OKV-27_3_4_3"]],"OKV-28":[["OKV-28_more_1_3","OKV-28_3_4_3","OKV-28_3_5_3"],["OKV-28_3_1_3","OKV-28_more_2_3","OKV-28_phrases_2_3"],["OKV-28_phrases_1_3","OKV-28_3_2_3","OKV-28_3_3_3"]],"OKV-30":[["OKV-30_more_1_3","OKV-30_3_58_3","OKV-30_3_37_3","OKV-30_3_5_3","OKV-30_3_62_3","OKV-30_3_63_3","OKV-30_3_53_3","OKV-30_3_52_3","OKV-30_3_54_3","OKV-30_3_55_3","OKV-30_3_56_3","OKV-30_phrases_2_3","OKV-30_3_29_3","OKV-30_3_30_3","OKV-30_3_33_3","OKV-30_3_31_3","OKV-30_3_32_3","OKV-30_more_3_3","OKV-30_3_27_3","OKV-30_3_59_3","OKV-30_3_57_3","OKV-30_3_16_3"],["OKV-30_more_2_3","OKV-30_3_2_3","OKV-30_3_3_3","OKV-30_3_12_3","OKV-30_3_40_3","OKV-30_3_6_3","OKV-30_3_13_3","OKV-30_3_14_3","OKV-30_3_15_3","OKV-30_3_17_3","OKV-30_3_18_3","OKV-30_3_47_3","OKV-30_3_46_3","OKV-30_3_48_3","OKV-30_3_19_3","OKV-30_3_22_3","OKV-30_3_24_3","OKV-30_3_64_3","OKV-30_3_36_3","OKV-30_3_11_3","OKV-30_3_49_3","OKV-30_3_4_3","OKV-30_3_65_3"],["OKV-30_phrases_1_3","OKV-30_3_7_3","OKV-30_3_8_3","OKV-30_3_10_3","OKV-30_3_9_3","OKV-30_3_42_3","OKV-30_3_44_3","OKV-30_3_43_3","OKV-30_3_45_3","OKV-30_3_20_3","OKV-30_3_21_3","OKV-30_3_23_3","OKV-30_3_25_3","OKV-30_3_26_3","OKV-30_3_51_3","OKV-30_3_38_3","OKV-30_3_35_3","OKV-30_3_60_3","OKV-30_3_61_3","OKV-30_plus_1_3","OKV-30_3_39_3","OKV-30_more_4_3","OKV-30_3_68_3"]],"OKV-31":[["OKV-31_more_1_3","OKV-31_more_2_3","OKV-31_3_2_3"],["OKV-31_3_1_3","OKV-31_3_3_3","OKV-31_3_5_3"],["OKV-31_phrases_1_3","OKV-31_3_4_3","OKV-31_phrases_2_3"]],"OKV-33":[["OKV-33_more_1_3","OKV-33_3_3_3","OKV-33_phrases_2_3"],["OKV-33_more_2_3","OKV-33_3_4_3","OKV-33_3_2_3"],["OKV-33_phrases_1_3","OKV-33_3_1_3","OKV-33_3_5_3"]],"OKV-34":[["OKV-34_more_1_4","OKV-34_4_1_4","OKV-34_4_4_4"],["OKV-34_more_2_4","OKV-34_4_3_4","OKV-34_plus_1_4"],["OKV-34_phrases_1_4","OKV-34_4_2_4","OKV-34_phrases_2_4"]],"OKV-35":[["OKV-35_more_1_4","OKV-35_4_5_4","OKV-35_4_2_4"],["OKV-35_4_1_4","OKV-35_4_3_4","OKV-35_phrases_2_4"],["OKV-35_phrases_1_4","OKV-35_more_2_4","OKV-35_4_4_4"]],"OKV-36":[["OKV-36_more_1_4","OKV-36_4_4_4","OKV-36_4_5_4"],["OKV-36_plus_1_4","OKV-36_4_3_4","OKV-36_phrases_2_4"],["OKV-36_phrases_1_4","OKV-36_4_2_4","OKV-36_more_2_4"]],"OKV-37":[["OKV-37_t1_intro","OKV-37_more_2_4","OKV-37_phrases_2_4"],["OKV-37_4_1_4","OKV-37_4_2_4","OKV-37_4_5_4"],["OKV-37_phrases_1_4","OKV-37_4_3_4"]],"OKV-38":[["OKV-38_more_1_4","OKV-38_phrases_2_4","OKV-38_4_3_4"],["OKV-38_4_4_4","OKV-38_4_2_4"],["OKV-38_phrases_1_4","OKV-38_more_2_4","OKV-38_4_5_4"]],"OKV-39":[["OKV-39_more_1_4","OKV-39_4_20_4","OKV-39_4_19_4","OKV-39_4_21_4","OKV-39_4_22_4","OKV-39_4_57_4","OKV-39_4_50_4","OKV-39_4_51_4","OKV-39_4_52_4","OKV-39_4_29_4","OKV-39_4_35_4","OKV-39_4_6_4","OKV-39_4_7_4","OKV-39_4_62_4","OKV-39_4_61_4","OKV-39_4_59_4","OKV-39_4_60_4","OKV-39_4_58_4","OKV-39_4_49_4","OKV-39_4_67_4","OKV-39_4_63_4"],["OKV-39_4_5_4","OKV-39_4_53_4","OKV-39_4_54_4","OKV-39_4_3_4","OKV-39_4_4_4","OKV-39_4_8_4","OKV-39_4_10_4","OKV-39_4_9_4","OKV-39_4_46_4","OKV-39_4_45_4","OKV-39_4_11_4","OKV-39_more_2_4","OKV-39_4_36_4","OKV-39_4_37_4","OKV-39_4_64_4","OKV-39_plus_1_4","OKV-39_4_65_4","OKV-39_4_13_4","OKV-39_4_44_4","OKV-39_4_47_4","OKV-39_4_48_4"],["OKV-39_phrases_1_4","OKV-39_4_17_4","OKV-39_4_16_4","OKV-39_4_18_4","OKV-39_4_27_4","OKV-39_4_26_4","OKV-39_4_28_4","OKV-39_phrases_2_4","OKV-39_4_15_4","OKV-39_4_30_4","OKV-39_4_31_4","OKV-39_4_32_4","OKV-39_4_33_4","OKV-39_4_12_4","OKV-39_4_39_4","OKV-39_4_41_4","OKV-39_4_43_4","OKV-39_more_4_4","OKV-39_more_3_4","OKV-39_4_25_4"]],"OKV-40":[["OKV-40_more_1_4","OKV-40_4_2_4","OKV-40_4_5_4"],["OKV-40_4_1_4","OKV-40_4_3_4","OKV-40_phrases_2_4"],["OKV-40_phrases_1_4","OKV-40_more_2_4","OKV-40_4_4_4"]],"OKV-42":[["OKV-42_phrases_2_4","OKV-42_4_4_4","OKV-42_4_5_4"],["OKV-42_4_2_4","OKV-42_4_1_4","OKV-42_more_2_4"],["OKV-42_phrases_1_4","OKV-42_4_3_4","OKV-42_plus_1_4"]],"OKV-44":[["OKV-44_more_1_4","OKV-44_4_2_4","OKV-44_4_4_4"],["OKV-44_4_1_4","OKV-44_4_5_4","OKV-44_phrases_2_4"],["OKV-44_more_2_4","OKV-44_4_3_4","OKV-44_plus_1_4"]],"OKV-47":[["OKV-47_more_1_5","OKV-47_5_3_5","OKV-47_5_5_5"],["OKV-47_5_1_5","OKV-47_5_2_5","OKV-47_more_2_5"],["OKV-47_phrases_1_5","OKV-47_phrases_2_5","OKV-47_plus_1_5"]],"OKV-48":[["OKV-48_more_1_5","OKV-48_5_5_5"],["OKV-48_5_2_5","OKV-48_phrases_2_5"],["OKV-48_phrases_1_5","OKV-48_more_2_5","OKV-48_5_1_5"]],"OKV-49":[["OKV-49_phrases_2_5","OKV-49_5_3_5","OKV-49_5_5_5"],["OKV-49_more_1_5","OKV-49_5_2_5"],["OKV-49_phrases_1_5","OKV-49_5_1_5","OKV-49_more_2_5"]],"OKV-52":[["OKV-52_more_1_5","OKV-52_5_68_5","OKV-52_5_2_5","OKV-52_5_17_5","OKV-52_5_18_5","OKV-52_5_19_5","OKV-52_5_42_5","OKV-52_5_30_5","OKV-52_5_31_5","OKV-52_5_33_5","OKV-52_5_34_5","OKV-52_5_24_5","OKV-52_5_43_5","OKV-52_5_45_5","OKV-52_5_47_5","OKV-52_5_48_5","OKV-52_5_50_5","OKV-52_5_62_5","OKV-52_5_65_5","OKV-52_5_57_5","OKV-52_5_8_5","OKV-52_5_29_5","OKV-52_5_5_5"],["OKV-52_5_35_5","OKV-52_more_4_5","OKV-52_5_38_5","OKV-52_5_36_5","OKV-52_5_37_5","OKV-52_more_2_5","OKV-52_phrases_2_5","OKV-52_5_39_5","OKV-52_5_40_5","OKV-52_5_20_5","OKV-52_5_13_5","OKV-52_5_14_5","OKV-52_5_15_5","OKV-52_5_16_5","OKV-52_5_51_5","OKV-52_5_53_5","OKV-52_5_4_5","OKV-52_5_26_5","OKV-52_5_28_5","OKV-52_5_61_5","OKV-52_5_60_5","OKV-52_5_11_5","OKV-52_5_12_5"],["OKV-52_phrases_1_5","OKV-52_5_9_5","OKV-52_5_10_5","OKV-52_5_21_5","OKV-52_5_22_5","OKV-52_5_23_5","OKV-52_5_25_5","OKV-52_5_27_5","OKV-52_more_3_5","OKV-52_5_32_5","OKV-52_5_7_5","OKV-52_5_49_5","OKV-52_5_52_5","OKV-52_5_54_5","OKV-52_5_55_5","OKV-52_5_44_5","OKV-52_5_46_5","OKV-52_5_58_5","OKV-52_5_63_5","OKV-52_5_64_5","OKV-52_5_41_5","OKV-52_5_66_5"]],"OKV-53":[["OKV-53_more_1_6","OKV-53_6_10_6","OKV-53_6_12_6","OKV-53_more_2_6","OKV-53_6_15_6","OKV-53_6_11_6","OKV-53_6_35_6","OKV-53_phrases_2_6","OKV-53_6_38_6","OKV-53_6_39_6","OKV-53_6_40_6","OKV-53_6_50_6","OKV-53_6_16_6","OKV-53_6_18_6","OKV-53_6_17_6","OKV-53_6_64_6","OKV-53_6_54_6","OKV-53_6_55_6","OKV-53_6_63_6","OKV-53_6_65_6","OKV-53_6_21_6","OKV-53_6_68_6"],["OKV-53_6_33_6","OKV-53_6_3_6","OKV-53_6_5_6","OKV-53_6_30_6","OKV-53_6_2_6","OKV-53_6_34_6","OKV-53_6_49_6","OKV-53_more_4_6","OKV-53_6_19_6","OKV-53_6_37_6","OKV-53_6_52_6","OKV-53_6_53_6","OKV-53_plus_1_6","OKV-53_6_9_6","OKV-53_6_56_6","OKV-53_6_57_6","OKV-53_6_62_6","OKV-53_6_61_6","OKV-53_6_66_6","OKV-53_6_27_6"],["OKV-53_phrases_1_6","OKV-53_6_6_6","OKV-53_6_13_6","OKV-53_6_42_6","OKV-53_6_47_6","OKV-53_6_4_6","OKV-53_6_41_6","OKV-53_6_8_6","OKV-53_6_36_6","OKV-53_6_44_6","OKV-53_6_45_6","OKV-53_more_3_6","OKV-53_6_46_6","OKV-53_6_7_6","OKV-53_6_67_6","OKV-53_6_60_6","OKV-53_6_24_6","OKV-53_6_22_6","OKV-53_6_23_6","OKV-53_6_26_6"]],"OKV-54":[["OKV-54_more_1_6","OKV-54_6_1_6","OKV-54_6_3_6"],["OKV-54_phrases_1_6","OKV-54_more_2_6","OKV-54_6_5_6"],["OKV-54_6_2_6","OKV-54_phrases_2_6","OKV-54_6_4_6"]]},units={"OKV-01":606,"OKV-02":77,"OKV-03":80,"OKV-05":78,"OKV-06":83,"OKV-07":82,"OKV-08":98,"OKV-09":82,"OKV-10":80,"OKV-11":81,"OKV-12":78,"OKV-13":91,"OKV-14":673,"OKV-15":93,"OKV-16":93,"OKV-17":87,"OKV-18":97,"OKV-19":95,"OKV-20":87,"OKV-22":89,"OKV-23":89,"OKV-24":85,"OKV-25":108,"OKV-26":102,"OKV-27":89,"OKV-28":93,"OKV-30":679,"OKV-31":103,"OKV-33":94,"OKV-34":81,"OKV-35":81,"OKV-36":79,"OKV-37":82,"OKV-38":82,"OKV-39":629,"OKV-40":83,"OKV-42":80,"OKV-44":86,"OKV-47":86,"OKV-48":83,"OKV-49":86,"OKV-52":657,"OKV-53":680,"OKV-54":103};
+ const make=(key,ids)=>({key,ids,code:'',saved:null,offer:null,busy:false,lastMain:'',clock:null});
+ const tables=[make('A',[1,2,3]),make('B',[4,5,6])];
+ let visible=false;
+ const at=id=>tables[id<4?0:1],pad=id=>String(id).padStart(2,'0');
+ const esc=escapeHtml, desc=p=>p?L(p.productName,p.shortFr||p.productNameLocal||p.productName):'';
+ const part=(t,tag)=>$('dt-'+t.key+'-'+tag);
+ function text(el,value){if(el&&el.textContent!==String(value))el.textContent=value;}
+ const role=id=>[L('全景','Plan large'),L('手部特写','Gros plan'),L('俯拍','Vue de dessus')][(id-1)%3];
+ const byRole=(prod,id)=>{
+  const indices=roleIndex[prod?.code]?.[(id-1)%3]||[];
+  return indices.map(key=>prod.takes.find(t=>t.id===key)).filter(x=>x?.audioUrl&&x.audioStatus==='matched'&&!x.audioStaleForUpdatedText);
+ };
+ const inTable=id=>visible&&!!at(id).code;
+ const taking=id=>visible&&at(id).offer?.stage==='draining';
+ const eligible=prod=>valid(prod.code)&&roleIndex[prod.code]?.length===3&&[1,2,3].every(id=>byRole(prod,id).length>=2);
+ const pool=t=>appState.catalog.filter(p=>t.ids.includes(Number(p.boothGroup))&&eligible(p));
+ function next(t){
+  const all=pool(t),main=all.filter(p=>p.takes.length>=60),short=all.filter(p=>p.takes.length<60);
+  const last=t.lastMain||t.code;
+  if(!t.code||byCode(t.code).takes.length<60){
+   return main[(main.findIndex(p=>p.code===last)+1)%main.length]||all.find(p=>p.code!==t.code);
+  }
+  const related=short.filter(p=>p.boothGroup===byCode(t.code).boothGroup);
+  const list=related.length?related:short;
+  const index=list.findIndex(p=>p.code===t.recent?.[byCode(t.code).boothGroup]);
+  return list[(index+1)%list.length]||main.find(p=>p.code!==t.code);
+ }
+ function plan(p,prod){
+  p.programmes??=new Map();
+  let state=p.programmes.get(prod.code);
+  if(!state){
+   state={round:0,pending:[],recent:[]};p.programmes.set(prod.code,state);
+  }
+  if(!state.pending.length){
+   const clips=byRole(prod,p.id);
+   // Keep related passages in their written order inside a scene.
+   const blocks=[];
+   for(let i=0;i<clips.length;i+=4)blocks.push(clips.slice(i,i+4));
+   if(state.round&&blocks.length>1){
+    const last=state.recent.at(-1);
+    for(let j=blocks.length-1;j>0;j--){
+     const k=Math.floor(Math.random()*(j+1));[blocks[k],blocks[j]]=[blocks[j],blocks[k]];
+    }
+    if(blocks[0].some(t=>t.id===last))blocks.push(blocks.shift());
+   }
+   state.pending=blocks.flatMap((group,i)=>group.map(clip=>({...clip,scene:i})));
+   state.round++;
+  }
+  return state;
+ }
+ function clock(t){
+  if(!t.code)return null;
+  const c=t.clock,now=performance.now();
+  const going=t.ids.some(id=>{
+   const p=ensurePlayer(id);
+   return p.playing&&p.itemTime?.since!=null&&p.itemTime.code===t.code&&p.state!=='hold';
+  });
+  if(going)c.since??=now;
+  else if(c.since!=null){c.spent+=now-c.since;c.since=null;}
+  const elapsed=c.spent+(c.since==null?0:now-c.since);
+  const unit=units[t.code]*1000,short=byCode(t.code).takes.length<60;
+  const goal=short?Math.min(2,pace)*unit:pace<=3?pace*unit:pace*60000;
+  if(c.pace!==pace){c.pace=pace;c.override=0;c.dueSince=null;}
+  const left=(c.override||goal)-elapsed;
+  const due=left<=0,soon=left<=(short?35000:90000);
+  if(soon)c.dueSince??=now;else c.dueSince=null;
+  return {elapsed,left,due,soon,going,unit,short};
+ }
+ function laneIssue(id){
+  const s=OKAudio.status(id);
+  if(!s.bound||!s.sinkId||s.sinkId==='@default')return L('请选择独立声卡','Sélectionnez une sortie');
+  if(s.fault)return explain(s.fault);
+  if(s.simulation&&at(id).ids.some(i=>{const out=OKAudio.status(i);return out.bound&&!out.simulation;}))
+   return L('无声模拟，请检查此路','Simulation muette · vérifiez la sortie');
+  if(s.routeScanUnknown&&!s.simulation)return L('重新识别声卡','Vérifiez la sortie');
+  return '';
+ }
+ function problem(t,o,id){
+  const prod=byCode(o.code);
+  if(!prod||o.build!==appState.buildId||prod.pid!==o.pid||!allowed(id,o.code)||byRole(prod,id).length<2)return L('缺少讲解','Série indisponible');
+  if(o.failed.has(id))return L('音频未就绪','Audio à recharger');
+  if(o.bound&&o.bound[id]!==OKAudio.status(id).sinkId)return L('声卡已更换，请取消后重新核对','Sortie modifiée · annulez puis vérifiez');
+  if(o.live?.has(id)&&(!ensurePlayer(id).playing||!OKAudio.status(id).running))return L('请恢复或取消','Relancez ou annulez');
+  return laneIssue(id);
+ }
+ function settled(id){
+  const p=ensurePlayer(id);
+  return !p.playing||p.state==='hold';
+ }
+ function canConfirm(t,o){
+  return t.offer===o&&o?.stage==='draining'&&t.ids.every(id=>settled(id)&&o.checked.has(id)&&!problem(t,o,id));
+ }
+ function hold(p,b){
+  if(!taking(p.id)||!p.playing)return false;
+  clearTimeout(p.timer);p.timer=null;countRuntime(p);pauseClock(p);
+  p.seg=null;p.heard=false;p.state='hold';p.accounted=0;
+  updateTeleprompter(p.id,{badge:L('收句完成','Phrase terminée')},p.spokenCount);
+  render();return true;
+ }
+ function cancel(t,resume=true){
+  const o=t.offer;if(!o)return;
+  t.offer=null;o.abort?.abort();
+  if(resume)for(const id of t.ids){
+   const p=ensurePlayer(id);
+   if(p.playing&&p.state==='hold'){
+    p.state='gap';p.countedAt=performance.now();schedule(p,120);
+   }
+  }
+  render();
+ }
+ function propose(t,code){
+  const item=byCode(code);
+  if(t.busy||!item||t.offer&&t.offer.stage!=='select'||t.code===code||!eligible(item))return;
+  if(t.offer?.code===code)return;
+  t.offer={code,pid:item.pid,build:appState.buildId,stage:'select',checked:new Set(),failed:new Set()};
+  for(const id of t.ids)$('dt-card-'+id).checked=false;
+  render();
+ }
+ async function prepare(t){
+  const o=t.offer;
+  if(!o||o.stage!=='select'||t.busy||t.ids.some(id=>!o.checked.has(id)))return;
+  o.stage='checking';o.failed.clear();o.abort=new AbortController();
+  o.bound=Object.fromEntries(t.ids.map(i=>[i,OKAudio.status(i).sinkId]));render();
+  const signal=o.abort.signal;
+  try{
+   await OKAudio.checkRoutes();
+   if(t.offer!==o||signal.aborted)return;
+   if(t.ids.some(id=>problem(t,o,id))){o.stage='select';o.bound=null;return;}
+   const item=byCode(o.code);
+   // Pre-decode each actual opening before asking any running line to wait.
+   await Promise.all(t.ids.map(async id=>{
+    const p=ensurePlayer(id);
+    const clip=(t.code&&p.programmes?.get(o.code)?.pending[0])||byRole(item,id)[0];
+    try{await OKAudio.prime(clip.audioUrl,signal);}catch{if(!signal.aborted)o.failed.add(id);}
+   }));
+   if(t.offer!==o||signal.aborted)return;
+   if(t.ids.some(id=>problem(t,o,id))){o.stage='select';o.bound=null;return;}
+   o.live=new Set(t.ids.filter(id=>ensurePlayer(id).playing));
+   o.stage='draining';
+   for(const id of t.ids){
+    const p=ensurePlayer(id);
+    if(p.playing&&!p.starting&&['gap','retry','hold'].includes(p.state))hold(p,booth(id));
+   }
+  }catch{if(t.offer===o){o.stage='select';o.bound=null;o.failed=new Set(t.ids);}}
+  finally{if(t.offer===o)render();}
+ }
+ function clearQuestions(id){
+  appState.customerCards[id]=[];renderCustomerFeedDom(id);
+  const input=$('chat-input-'+id);if(input)input.value='';
+  const q=$('dt-question-'+id);if(q)q.value='';
+  text($('dt-answer-'+id),'');showAnswerPreview(id);
+ }
+ function confirmChange(t){
+  const o=t.offer;
+  if(!o||!canConfirm(t,o))return;
+  const item=byCode(o.code), rows=t.ids.map(id=>[booth(id),ensurePlayer(id)]);
+  // No await in the commit. Invalidate the whole old table before scheduling any new clip.
+  if(!t.saved)t.saved=rows.map(([b,p])=>({
+   fields:{primaryCode:b.primaryCode,secondaryCode:b.secondaryCode,activeSlot:b.activeSlot,
+    displayMode:b.displayMode,rotationEnabled:b.rotationEnabled,product:b.product},
+   plans:p.programmes,time:p.itemTime,last:p.lastLine,segments:p.segmentsOnProduct
+  }));
+  for(const [b,p] of rows){
+   pauseClock(p);cancelVoice(p);p.queue=[];p.itemTime=null;p.lastLine=null;p.segmentsOnProduct=0;p.countedAt=performance.now();
+   if(!t.code)p.programmes=new Map();
+   b.offer=null;b.product=item;b.primaryCode=o.code;b.secondaryCode='';b.activeSlot=1;b.displayMode='single';b.rotationEnabled=false;
+  }
+  t.code=o.code;t.offer=null;t.clock={spent:0,since:null};
+  if(item.takes.length>=60)t.lastMain=t.code;
+  else{t.recent??={};t.recent[item.boothGroup]=t.code;}
+  for(const [b,p] of rows){
+   clearQuestions(b.id);updateBoothProductHeaderDom(b.id);
+   if(p.playing&&!p.starting)schedule(p,80);
+  }
+  OKOffline.select(appState.booths);render();
+ }
+ function stop(t){
+  t.ticket=(t.ticket||0)+1;t.busy=false;cancel(t,false);
+  for(const id of t.ids)stopBooth(id);
+  render();
+ }
+ function stoppedAll(){
+  if(!visible)return;
+  for(const t of tables){t.ticket=(t.ticket||0)+1;t.busy=false;cancel(t,false);}
+ }
+ async function start(t){
+  if(!t.code||t.offer||t.busy||t.ids.some(id=>laneIssue(id)))return;
+  if(t.ids.some(id=>!OKAudio.status(id).simulation)&&!requireHandover())return;
+  t.ticket=(t.ticket||0)+1;const key=t.ticket;
+  t.busy=true;render();
+  try{await Promise.allSettled(t.ids.filter(id=>!ensurePlayer(id).playing).map(startBooth));}
+  finally{if(t.ticket===key){t.busy=false;render();}}
+ }
+ function exit(){
+  if(!visible)return;
+  if(tables.some(t=>t.code&&t.ids.some(id=>ensurePlayer(id).playing))&&
+     !confirm(L('是否停止已联动的机位并恢复原排品？','Arrêter les postes groupés et retrouver les sélections individuelles ?')))return;
+  for(const t of tables){
+   if(!t.saved){cancel(t);continue;}
+   stop(t);
+   t.ids.forEach((id,i)=>{
+    const b=booth(id),p=ensurePlayer(id),s=t.saved[i];
+    Object.assign(b,s.fields);
+    p.programmes=s.plans;p.itemTime=s.time;p.lastLine=s.last;p.segmentsOnProduct=s.segments;
+    p.queue=[];clearQuestions(id);updateBoothProductHeaderDom(id);
+   });
+   Object.assign(t,make(t.key,t.ids),{recent:{}});
+  }
+  visible=false;
+  window.OKTableView?.dispose();
+  document.body.classList.remove('two-tables');
+  $('table-board').replaceChildren();
+  $('toggle-tables').setAttribute('aria-pressed','false');
+  showControls();refreshShell();OKOffline.select(appState.booths);heartbeat();
+ }
+ function open(){
+  if(visible)return;
+  if(appState.booths.some(b=>b.offer)||$('btn-sync-manifest').disabled)return showToast(L('请先处理当前换品或同步任务。','Terminez le changement ou la synchronisation en cours.'));
+  visible=true;labels();
+  document.body.classList.add('two-tables');$('toggle-tables').setAttribute('aria-pressed','true');
+  $('table-board').innerHTML=tables.map(layout).join('');
+  for(const t of tables){
+   for(const id of t.ids)fillOutput(id);
+   if(t.ids.every(id=>!ensurePlayer(id).playing))propose(t,next(t)?.code);
+   try{window.OKTableView?.mount(part(t,'camera'),t.key,appState.uiLang);}catch{}
+  }
+  render();
+ }
+ function fillOutput(id){
+  const sel=$('dt-sink-'+id);if(!sel)return;
+  const s=OKAudio.status(id);
+  sel.replaceChildren(...getDeviceRows(s.sinkId,false).map(([key,label])=>new Option(label,key)));
+  sel.value=s.bound?s.sinkId:'';
+ }
+
+function alternate(id,prod,failed){
+  const line=byRole(prod,id).find(t=>t.audioUrl!==failed);
+  return line?OKOffline.fallback({...prod,takes:byRole(prod,id)},failed,true):null;
+ }
+ function layout(t){
+  const id=tag=>'dt-'+t.key+'-'+tag;
+  const btn=(a,title,cls='')=>'<button type="button" class="dt-btn '+cls+'" data-do="'+a+'" id="'+id(a)+'">'+title+'</button>';
+  const options=appState.catalog.filter(eligible).sort((a,b)=>Number(t.ids.includes(b.boothGroup))-Number(t.ids.includes(a.boothGroup)));
+  return `<article class="dt-panel" data-table="${t.key}">
+   <header class="dt-header"><h2><span>${t.key}</span>${L('桌','Table '+t.key)}</h2>
+    <span class="dt-watch" id="${id('watch')}"></span>
+    ${btn('start',L('启动本桌','Démarrer la table'),'dt-go')}
+    ${btn('stop',L('停止本桌','Arrêter la table'),'dt-stop')}</header>
+   <div class="dt-product"><strong id="${id('title')}"></strong><small id="${id('pid')}"></small></div>
+   <div class="dt-focus"><b id="${id('now')}"></b><span id="${id('then')}"></span></div>
+   <div class="dt-rhythm" id="${id('pace')}"><span id="${id('note')}"></span>${btn('extend',L('+ 1 轮','+ 1 tour'))}</div>
+   <div class="dt-choice">
+    <select id="${id('pick')}" aria-label="${L('选择商品','Choisir un article')} ${t.key}">
+     <option value="">${L('选择下一款','Choisir un autre article')}</option>
+     ${options.map(p=>`<option value="${esc(p.code)}">${esc(p.code+' · '+desc(p))}</option>`).join('')}
+    </select>${btn('next',L('下一款','Suivant'),'dt-go')}
+   </div>
+   <div class="dt-offer" id="${id('offer')}" hidden>
+    <b id="${id('proposal')}"></b>
+    <small id="${id('number')}"></small>
+    <div id="${id('progress')}" role="status"></div>
+    <div class="dt-checks">
+    ${t.ids.map(i=>`<label><input type="checkbox" id="dt-card-${i}" data-lane="${i}">${pad(i)} <span id="dt-card-msg-${i}"></span></label>`).join('')}
+    </div>
+    <div class="dt-controls">${btn('prepare',L('准备换品','Préparer'),'dt-go')}${btn('confirm',L('确认切换','Confirmer'),'dt-go')}${btn('cancel',L('取消','Annuler'))}</div>
+   </div>
+   <div class="dt-lines">${t.ids.map(i=>`<section class="dt-line" id="dt-row-${i}">
+    <div class="dt-strip"><b>${pad(i)} · ${role(i)}</b>
+     <span id="dt-status-${i}"></span>
+     <button class="dt-btn" type="button" id="dt-play-${i}" data-do="lane" data-lane="${i}"></button></div>
+    <div id="dt-speech-${i}" class="dt-speech" lang="fr"></div>
+    <details id="dt-extra-${i}"><summary>${L('问答和声卡','Questions et sortie')}</summary>
+     <div class="dt-options">
+      <select id="dt-sink-${i}" aria-label="USB ${pad(i)}"></select>
+      <div class="dt-controls"><input type="text" id="dt-question-${i}" data-lane="${i}" placeholder="${L('输入法语评论','Question en français')}" maxlength="300">
+       <button class="dt-btn" id="dt-reply-${i}" type="button" data-do="answer" data-lane="${i}">${L('播放回应','Répondre')}</button></div>
+      <div class="dt-answer" id="dt-answer-${i}"></div>
+     </div></details>
+   </section>`).join('')}</div>
+   <div id="${id('camera')}"></div>
+  </article>`;
+ }
+ function showRow(t,id){
+  const p=ensurePlayer(id),s=OKAudio.status(id),o=t.offer,row=$('dt-row-'+id);
+  const error=laneIssue(id)||(p.fault?explain(p.fault):'');
+  if(!error&&row.dataset.issue==='yes'&&!$('dt-question-'+id).value)$('dt-extra-'+id).open=false;
+  if(error&&row.dataset.issue!=='yes'){$('dt-extra-'+id).open=true;fillOutput(id);}
+  row.dataset.issue=error?'yes':'no';
+  row.dataset.running=p.playing?'yes':'no';
+  const still=p.state==='hold',msg=error||(!p.playing?L('已停','En pause'):still?L('已到齐','Prêt'):
+    p.state==='retry'?L('正在重试','Nouvel essai'):p.state==='gap'?L('句间','Respiration'):p.heard?L('播放中','En cours'):L('加载中','Chargement'));
+  text($('dt-status-'+id),(s.simulation?L('无声 · ','Simulation · '):'')+msg);
+  const btn=$('dt-play-'+id);
+  text(btn,p.playing?L('暂停','Pause'):L('恢复','Reprendre'));
+  btn.disabled=!p.playing&&(!t.code||!!laneIssue(id)||t.busy||!!o&&o.stage!=='select'&&!o.live?.has(id));
+  $('dt-sink-'+id).disabled=p.playing;
+  $('dt-reply-'+id).disabled=!p.playing||taking(id)||!t.code||!$('dt-question-'+id).value.trim();
+  const info=$('dt-speech-'+id);
+  const line=p.heard&&p.seg?p.seg.text:still?L('等待同桌确认','En attente de la table'):
+   p.playing&&p.state==='gap'&&p.lastLine?.code===booth(id).product?.code?L('上一句 · ','Phrase précédente · ')+p.lastLine.text:
+   !t.code?L('原机位 · ','Poste individuel · ')+(booth(id).product?.code||''):
+   L('本路讲解 ','Série · ')+byRole(byCode(t.code),id).length+L(' 条',' phrases');
+  text(info,line);info.dataset.live=p.heard?'yes':'no';info.title=line;
+  if(o){
+   const check=$('dt-card-'+id),issue=problem(t,o,id);
+   check.disabled=o.stage!=='select';
+   check.checked=o.checked.has(id);
+   text($('dt-card-msg-'+id),issue||(o.stage==='draining'?(settled(id)?L('就绪','Prêt'):L('收句中','En cours')):L('商品卡可用','Fiche disponible')));
+   check.parentElement.dataset.error=issue?'yes':'no';
+  }
+ }
+ function displayTips(prod,tm){
+  if(!prod||!tm)return ['',''];
+  const examples={
+   'OKV-01':[L('展示包装上的星形图案','Laissez voir les étoiles sur le sachet'),L('让包装上的重量清晰可见','Gardez le poids du sachet lisible')],
+   'OKV-14':[L('保留品名和系列名称','Laissez lire Soin Blancheur et Triple Action'),L('留出标注容量的位置','Laissez la contenance visible')],
+   'OKV-30':[L('让瓶身轮廓清楚','Laissez voir les contours du flacon'),L('避免标签上有反光','Évitez les reflets sur l’étiquette')],
+   'OKV-39':[L('保留 Centella 字样','Laissez lire la mention Centella'),L('展示包装标注的贴片数量','Gardez le nombre de patchs visible')],
+   'OKV-52':[L('让整张纸的边角都在画面里','Gardez les coins de la feuille dans le cadre'),L('展示纸张尺寸标记','Laissez lire les dimensions sur la pochette')],
+   'OKV-53':[L('展示袜子颜色和闪片','Laissez voir la couleur et les paillettes'),L('保留图案和尺寸信息','Gardez le motif et la pointure visibles')]
+  };
+  const tips=[L('商品居中，名称清晰','Gardez l’article centré et son nom lisible'),
+    ...(examples[prod.code]||[L('让实物细节清晰可见','Laissez voir le détail du produit'),L('让观众看清商品规格','Gardez le format lisible')]),
+    L('按自己的节奏保持实物可见','Montrez l’ensemble à votre rythme')];
+  const pos=Math.floor(tm.elapsed/(tm.short?45000:120000))%tips.length;
+  return [tips[pos],tips[(pos+1)%tips.length]];
+ }
+ function render(){
+  if(!visible||!part(tables[1],'title'))return;
+  const times=tables.map(t=>clock(t));
+  const first=tables.filter((t,i)=>times[i]?.going&&times[i]?.soon&&!t.offer)
+   .sort((a,b)=>a.clock.dueSince-b.clock.dueSince)[0];
+  for(const [i,t] of tables.entries()){
+   const o=t.offer,prod=byCode(t.code),tm=times[i],has=t.ids.some(id=>ensurePlayer(id).playing);
+   const moving=o?.stage==='draining',ready=moving&&canConfirm(t,o);
+   const count=moving?t.ids.filter(settled).length:0;
+   const title=prod?t.code+' · '+desc(prod):has?L('原机位正在独立播放','Postes individuels en cours'):L('选择本桌首款商品','Choisissez le premier article');
+   text(part(t,'title'),title);
+   text(part(t,'pid'),prod?'PID '+prod.pid:L('一件实物 · 三台手机','Un seul article · trois téléphones'));
+   text(part(t,'watch'),tm?fmtHms(Math.floor(tm.elapsed/1000)):t.ids.map(pad).join(' · '));
+   const go=part(t,'start'),halt=part(t,'stop');
+   go.hidden=has;halt.hidden=!has;
+   go.disabled=!prod||!!o||t.busy||t.ids.some(id=>laneIssue(id));
+   const [currentCue,nextCue]=displayTips(prod,tm);
+   text(part(t,'now'),ready?L('现在 · 更换实物','En cours · Placez le nouvel article'):
+    moving?L('现在 · 保持原商品在镜头中','En cours · Gardez le premier article en place'):
+    !prod?L('现在 · 核对三台手机的商品卡','En cours · Vérifiez les trois fiches'):
+    L('现在 · ','En cours · ')+currentCue);
+   text(part(t,'then'),ready?L('随后 · 三台手机切卡，检查画面，再确认','Puis · Changez les trois fiches, vérifiez les images et confirmez'):
+    moving?L('随后 · 等三路收句完再动实物','Puis · Attendez 3/3 avant de changer l’article'):
+    !prod?L('随后 · 摆好实物，再启动本桌','Puis · Présentez l’article et démarrez la table'):
+    L('随后 · ','Puis · ')+nextCue);
+   const suggested=next(t);
+   const priority=first===t;
+   const note=part(t,'pace');note.hidden=!tm||!!o;note.dataset.priority=priority?'yes':'no';
+   part(t,'extend').hidden=!tm?.due||!!o||!priority;
+   if(tm)part(t,'extend').title=L('延长 ','Prolonger de ')+fmtHms(Math.round(tm.unit/1000)).slice(-5);
+   if(tm)text(part(t,'note'),priority?
+    (tm.due?L('考虑换品 · ','Changer ? · '):L('准备下一款 · ','À préparer · '))+(suggested?.code||'')+' '+desc(suggested):
+    tm.due?L('继续本款','Continuez à votre rythme'):
+    L('换品提醒还有 ','Rappel dans ')+fmtHms(Math.ceil(tm.left/1000)).replace(/^00:/,'')+' · '+L('手动换品','Changement manuel'));
+   part(t,'next').disabled=!!o||!suggested||t.busy;
+   const pick=part(t,'pick');pick.disabled=!!o&&o.stage!=='select'||t.busy;
+   if(pick.value!==(o?.code||''))pick.value=o?.code||'';
+   for(const opt of pick.options)if(opt.value)opt.disabled=opt.value===t.code;
+   part(t,'offer').hidden=!o;
+   if(o){
+    const p=byCode(o.code);
+    text(part(t,'proposal'),L('待换 · ','À préparer · ')+o.code+' · '+desc(p));
+    text(part(t,'number'),'PID '+o.pid);
+    const bad=t.ids.filter(id=>problem(t,o,id));
+    text(part(t,'progress'),moving?
+     L('收句进度 · ','Fin de phrase · ')+count+'/3'+(ready?L(' · 现在换实物和三个商品卡',' · Changez l’article et les trois fiches'):bad.length?L(' · 请检查 ',' · Vérifiez ')+bad.map(pad).join(', '):''):
+     o.stage==='checking'?L('核对三路音频…','Vérification des trois pistes…'):
+     L('逐台检查商品卡并勾选。','Vérifiez la fiche sur chaque téléphone avant de cocher.')+(has?L(' 暂时保留原商品。',' Gardez l’article actuel en place.'):''));
+    part(t,'prepare').hidden=moving;
+    part(t,'prepare').disabled=o.stage!=='select'||o.checked.size!==3||t.ids.some(id=>laneIssue(id)||ensurePlayer(id).starting);
+    part(t,'confirm').hidden=!moving;part(t,'confirm').disabled=!ready;
+   }
+   for(const id of t.ids)showRow(t,id);
+  }
+ }
+ function preview(id){
+  const prod=booth(id).product,raw=$('dt-question-'+id).value.trim();
+  const answer=raw&&prod?replyClip(id,prod,answerKey(prod,raw)):null;
+  text($('dt-answer-'+id),answer?L('待播 · ','Réponse prévue · ')+L(answer.zh,answer.text):'');
+  showRow(at(id),id);
+ }
+ async function handle(e){
+  const t=tables.find(t=>t.key===e.target.closest('[data-table]')?.dataset.table);
+  if(!t||!visible)return;
+  const el=e.target.closest('button[data-do],input[id^=dt-],select[id^=dt-]');
+  if(!el||e.type==='click'&&!el.dataset.do)return;
+  const id=Number(el.dataset.lane||el.id.split('-').pop());
+  try{
+   if(e.type==='input'&&el.id.startsWith('dt-question-'))return preview(id);
+   if(e.type==='change'){
+    if(el.id===part(t,'pick').id)propose(t,el.value);
+    if(el.id.startsWith('dt-card-')&&t.offer?.stage==='select'){
+     if(el.checked)t.offer.checked.add(id);else t.offer.checked.delete(id);
+    }
+    if(el.id.startsWith('dt-sink-')){await applySink(id,el.value);fillOutput(id);}
+   }else if(e.type==='click'&&el.dataset.do){
+    switch(el.dataset.do){
+     case 'next':if(!t.offer)propose(t,next(t)?.code);break;
+     case 'prepare':await prepare(t);break;
+     case 'cancel':cancel(t);break;
+     case 'confirm':confirmChange(t);break;
+     case 'start':await start(t);break;
+     case 'stop':stop(t);break;
+     case 'extend':{
+      const c=clock(t);if(c?.due&&!t.offer)t.clock.override=c.elapsed+c.unit;
+      break;
+     }
+     case 'lane':if(ensurePlayer(id).playing)stopBooth(id);else if(t.code)await startBooth(id);break;
+     case 'answer':{
+      const input=$('dt-question-'+id),q=input.value.trim();
+      if(!q||!t.code||!ensurePlayer(id).playing||taking(id))break;
+      await triggerQuickInterject(id,answerKey(booth(id).product,q),q);
+      if(input.value.trim()===q)input.value='';
+      preview(id);break;
+     }
+    }
+   }else return;
+  }catch(error){report(error,Number.isInteger(id)?id:0);}
+  finally{if(visible&&e.type!=='input')render();}
+ }
+ function connect(){
+  $('toggle-tables').addEventListener('click',()=>visible?exit():open());
+  for(const name of ['change','input','click'])$('table-board').addEventListener(name,handle);
+  $('reminder-minutes').addEventListener('change',render);
+  window.addEventListener('pagehide',()=>window.OKTableView?.dispose());
+ }
+ function labels(){
+  if(visible){
+   const pick=$('reminder-minutes');
+   pick.options[0].textContent=L('主推 · 约 10 分钟','Découverte · ≈ 10 min');
+   pick.options[1].textContent=L('主推 · 约 21 分钟','Standard · ≈ 21 min');
+   pick.options[2].textContent=L('推荐 · 30–34 分钟','Conseillé · 30–34 min');
+   pick.title=L('主推时长按桌计算。短款约 3 分钟，试款约 1 分半。','Rappel par table. Série courte ≈ 3 min, découverte ≈ 1 min 30.');
+  }
+  text($('toggle-tables'),visible?L('返回原控制台','Quitter les tables'):L('双桌模式','Deux tables'));
+ }
+ function refreshDevices(){
+  if(visible)for(const t of tables)for(const id of t.ids)if(document.activeElement!==$('dt-sink-'+id))fillOutput(id);
+ }
+ return {connect,labels,inTable,taking,hold,render,plan,alternate,stoppedAll,refreshDevices,
+  enabled:()=>visible,clips:(id,p)=>byRole(p,id)};
+})();
+
 async function bootstrap(){
  if(!await reserveTab()){
   $('engine-pill').textContent=L('另一标签页已打开本台，请回到原页面。','Une autre régie est ouverte. Revenez au premier onglet.');
