@@ -30,6 +30,12 @@ h2{display:flex;align-items:center;gap:10px;line-height:1.3;font-size:20px}
 .num{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;font-size:16px;background:var(--green);color:white}
 article p,aside p+p{margin-top:10px}
 article b{color:var(--green)}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid var(--line);margin:12px 0 18px;break-inside:avoid}
+th,td{padding:8px 4px;text-align:center;border:1px solid var(--line);line-height:1.35}
+thead{color:white;background:var(--green)}
+td time{display:block;color:var(--green);font-weight:bold;font-variant-numeric:tabular-nums}
+td{font-size:clamp(13px,2vw,16px)}
+@media print{table{margin:1.5mm 0}th,td{padding:1mm;font-size:9pt}thead{color:#111;background:white}td time{display:inline;margin-right:2mm}}
 aside{background:#fff3df;border-left:4px solid #bc8008;padding:15px 20px;color:#55380e}
 footer{margin-top:18px;font-size:14px;color:var(--sub)}
 footer p{margin-top:10px}
@@ -48,9 +54,9 @@ footer p{margin-top:10px}
     <button id="print"><span lang="fr">Imprimer</span><span lang="zh-CN">打印</span></button>
   </nav>
 </header>
-<h1><span lang="fr">Un poste par téléphone</span><span lang="zh-CN">一台手机，一个机位</span></h1>
-<p class="lead" lang="fr">Table <b>A</b> pour les postes <b>01 à 03</b>, table <b>B</b> pour les postes <b>04 à 06</b>. Chaque téléphone peut présenter un article différent. Le numéro sert à repérer le téléphone. Vous choisissez l’angle de vue et la régie diffuse la voix.</p>
-<p class="lead" lang="zh-CN"><b>A 桌用 01–03，B 桌用 04–06。</b>先试一桌就选 A。同桌三台手机可以各讲各的商品。编号用来认手机，拍摄角度自己定。你负责展示，网页负责放声音。</p>
+<h1><span lang="fr">Table A · Trois téléphones, six heures</span><span lang="zh-CN">A 桌 · 一个人看三台，播六小时</span></h1>
+<p class="lead" lang="fr">Repérez les téléphones 01, 02 et 03. Vous montrez les produits, le PC diffuse les voix. Ne cadrez qu’un produit par téléphone.</p>
+<p class="lead" lang="zh-CN">给三台手机标上 01、02、03。你负责展示，电脑负责放声音。每个镜头只拍自己这款。</p>
 <div class="grid">
   <article>
     <h2><span class="num">1</span><span lang="fr">Reliez chaque téléphone au PC</span><span lang="zh-CN">每台手机接一张声卡</span></h2>
@@ -67,35 +73,57 @@ footer p{margin-top:10px}
     <p lang="zh-CN">外放没声音，可以在录像保存后拔下转接头再听，听完插回去。其他机位逐个测。短音跑到别的手机，就检查选的声卡和接线。</p>
   </article>
   <article>
-    <h2><span class="num">3</span><span lang="fr">Choisissez un article par poste</span><span lang="zh-CN">逐台选商品，试播两句</span></h2>
-    <p lang="fr">Par défaut, les articles diffèrent. Cliquez sur <b>Choisir</b> sur le poste voulu. La liste indique les articles déjà utilisés ailleurs. Cadrez uniquement le bon produit et vérifiez le nom et le format sur la fiche de ce téléphone.</p>
-    <p lang="fr">Filmez et cliquez sur <b>Démarrer</b> pour ce poste ou sur <b>Démarrer la table</b> pour les trois. Réécoutez deux phrases sur chaque téléphone. La voix, l’image et la fiche doivent correspondre.</p>
-    <p lang="zh-CN">默认各机位选的商品不同。点对应机位的<b>选商品</b>，列表会标出其他机位正在用的款。把实物放到这台手机前，别拍进旁边的商品。核对这台手机的商品卡，品名和规格都要对上。</p>
-    <p lang="zh-CN">用手机录像。单独试一台就点<b>启动</b>，三台都准备好了就点<b>启动本桌</b>。每台回听两句，确认讲的、拍的和商品卡是同一款。</p>
+    <h2><span class="num">3</span><span lang="fr">Réunissez les cinq produits</span><span lang="zh-CN">先核对五款实物</span></h2>
+    <p lang="fr"><b>Devant les téléphones</b><br>01 · Nutella B-ready 220 g<br>02 · Sensodyne Soin Blancheur Triple Action 75 ml<br>03 · Nutella en pot de 1 kg</p>
+    <p lang="fr"><b>En réserve, hors champ</b><br>Nutella Biscuits, 12 biscuits, 166 g<br>Sensodyne Sensibilité et Caries 75 ml</p>
+    <p lang="fr">Un produit manque ou le format diffère ? Choisissez <b>Mode libre</b>.</p>
+    <p lang="zh-CN"><b>分别放到手机前</b><br>01 · Nutella B-ready 威化棒 220 克<br>02 · 舒适达亮白款 75 毫升<br>03 · Nutella 榛子酱 1 公斤</p>
+    <p lang="zh-CN"><b>另两款放在镜头外备用</b><br>Nutella Biscuits 饼干 12 片装 166 克<br>舒适达 Sensibilité et Caries 防蛀款 75 毫升</p>
+    <p lang="zh-CN">少一款或规格对不上，就选<b>自由选品</b>。</p>
   </article>
   <article>
-    <h2><span class="num">4</span><span lang="fr">Changez un seul article</span><span lang="zh-CN">只换一台，其他照常讲</span></h2>
-    <p lang="fr"><b>Prévoir la suite</b> permet de choisir un article à l’avance, sans couper la voix. Le moment venu, cliquez sur <b>Passer à la suite</b>.</p>
-    <p lang="zh-CN">想提前选好下一款，就点<b>预选下一款</b>，不会打断播放。准备好后再点<b>换这款</b>。</p>
-    <p lang="fr">Pour changer le produit du 02, cliquez sur <b>Changer</b> au poste 02 et choisissez le suivant. Laissez le premier en place jusqu’à la fin de la phrase du 02. Le 01 et le 03 continuent.</p>
-    <p lang="fr">Remplacez le produit devant le 02 et la fiche sur ce téléphone. Cliquez sur <b>Reprendre</b>. Si vous changez d’avis, vérifiez que le produit et la fiche d’origine sont en place avant de cliquer sur <b>Annuler</b>.</p>
-    <p lang="zh-CN">比如要换 02，点 02 的<b>换商品</b>，选下一款。先别拿走原商品，等 02 说完这句话停下来。01 和 03 会继续讲。</p>
-    <p lang="zh-CN">换好 02 镜头前的实物和这台手机的商品卡，再点<b>已换好，继续讲</b>。临时不换了，确认原商品和原商品卡都在，再点<b>取消</b>。</p>
+    <h2><span class="num">4</span><span lang="fr">Préparez les voix et testez</span><span lang="zh-CN">安排好顺序，再试播</span></h2>
+    <p lang="fr">Si les cinq références correspondent, cliquez sur <b>Préparer 6 h</b> avant de démarrer. Ce bouton prépare les changements sans lancer les voix ni le direct.</p>
+    <p lang="fr">Attendez la fin du chargement du cache. Vérifiez la fiche sur chaque téléphone. Filmez sur les trois, puis cliquez sur <b>Démarrer la table</b>. Réécoutez deux phrases par téléphone. Le produit, la fiche et la voix doivent correspondre.</p>
+    <p lang="zh-CN">五款品名、规格都对上了，启动前先点<b>准备 6 小时</b>。这一步只排好顺序，不会放声音，也不会开直播。</p>
+    <p lang="zh-CN">等缓存完成，核对每台手机的商品卡。三台一起录像，点<b>启动本桌</b>。每台回听两句，确认拍的、挂的、讲的都是同一款。</p>
   </article>
 </div>
+<h2><span lang="fr">Quatre séries de changements, un téléphone à la fois</span><span lang="zh-CN">六小时换四轮，每次只动一台</span></h2>
+<p class="lead" lang="fr">Suivez le temps écoulé sur la table A. Après 1 h 05, seul le 01 passe aux Biscuits. Remettez le B-ready en réserve pour le 03.</p>
+<p class="lead" lang="zh-CN">看 A 桌累计时间。比如播到 1 小时 05 分，只把 01 换成饼干，撤下的威化棒放回备用区，等 03 用。</p>
+<table>
+  <thead><tr><th scope="col"><span lang="fr">Poste 01</span><span lang="zh-CN">手机 01</span></th><th scope="col"><span lang="fr">Poste 02</span><span lang="zh-CN">手机 02</span></th><th scope="col"><span lang="fr">Poste 03</span><span lang="zh-CN">手机 03</span></th></tr></thead>
+  <tbody>
+    <tr>
+      <td><time datetime="PT1H5M">1:05</time><span lang="fr">Biscuits</span><span lang="zh-CN">饼干</span></td>
+      <td><time datetime="PT1H10M">1:10</time><span lang="fr">Sensibilité et Caries</span><span lang="zh-CN">防蛀款</span></td>
+      <td><time datetime="PT1H15M">1:15</time><span lang="fr">B-ready</span><span lang="zh-CN">威化棒</span></td>
+    </tr>
+    <tr>
+      <td><time datetime="PT2H15M">2:15</time><span lang="fr">Soin Blancheur</span><span lang="zh-CN">亮白款</span></td>
+      <td><time datetime="PT2H20M">2:20</time><span lang="fr">Nutella 1 kg</span><span lang="zh-CN">榛子酱</span></td>
+      <td><time datetime="PT2H25M">2:25</time><span lang="fr">Biscuits</span><span lang="zh-CN">饼干</span></td>
+    </tr>
+    <tr>
+      <td><time datetime="PT3H30M">3:30</time><span lang="fr">Sensibilité et Caries</span><span lang="zh-CN">防蛀款</span></td>
+      <td><time datetime="PT3H35M">3:35</time><span lang="fr">B-ready</span><span lang="zh-CN">威化棒</span></td>
+      <td><time datetime="PT3H40M">3:40</time><span lang="fr">Soin Blancheur</span><span lang="zh-CN">亮白款</span></td>
+    </tr>
+    <tr>
+      <td><time datetime="PT4H45M">4:45</time><span lang="fr">Nutella 1 kg</span><span lang="zh-CN">榛子酱</span></td>
+      <td><time datetime="PT4H50M">4:50</time><span lang="fr">Biscuits</span><span lang="zh-CN">饼干</span></td>
+      <td><time datetime="PT4H55M">4:55</time><span lang="fr">Sensibilité et Caries</span><span lang="zh-CN">防蛀款</span></td>
+    </tr>
+  </tbody>
+</table>
 <aside>
-  <p lang="fr">Au démarrage, laissez les voix se préparer. La lecture commence séparément sur chaque poste. Avant une longue session, laissez le cache se remplir et écoutez deux phrases sur chaque téléphone.</p>
-  <p lang="zh-CN">点启动后，每台会先准备几段录音，准备好就自己播放。长时间使用前先等缓存完成，每台手机录像回听两句。</p>
-  <p lang="fr"><b>Une seule personne pour trois téléphones.</b> Commencez avec les articles que vous avez sous la main. Vérifiez les références, le poids ou la contenance et les fiches sur chaque téléphone. Le filtre <b>1 h et plus</b> affiche les articles avec une longue série. Une boîte de Noël peut avoir un autre poids. Vérifiez le format avant de choisir.</p>
-  <p lang="fr">Avec <b>Rappels alternés</b>, regardez un seul poste à la fois. Sur six heures, le réglage par défaut donne cinq rappels, dans l’ordre 01, 02, 03, 01, 02 pour la table A si tous les postes restent actifs. Pour trois rappels, choisissez <b>Toutes les 1 h 30</b>. Pour deux, choisissez <b>Toutes les 2 h</b>.</p>
-  <p lang="fr">Pas d’autre échantillon ? Cliquez sur <b>Garder cet article</b> ou laissez le rappel disparaître. La série de phrases recommence à la fin. Sa durée est indiquée sur chaque carte. Pour gérer un poste à part, choisissez <b>Minuteur</b>, <b>Par série</b> ou <b>Sans rappel</b>. Rien ne change le produit à votre place.</p>
-  <p lang="zh-CN"><b>一个人看三台。</b>先看桌上有哪几款，再逐台核对实物、规格和手机里的商品卡。点<b>一小时以上</b>可以只看长讲解商品。节日包装和常规包装的规格可能不同，要按手上的实物选。</p>
-  <p lang="zh-CN">三台都播放时，默认整桌每小时只提醒看一台。A 桌依次是 01、02、03、01、02，六小时最多五次。样品少就改成每 90 分钟提醒一次，六小时三次。每两小时提醒一次，六小时两次。</p>
-  <p lang="zh-CN">不想换就点<b>这款继续</b>，不管它也会继续讲。卡片上的“一轮约”是含正常停顿的录音时长，讲完会循环。也能给单台选<b>本机定时</b>、<b>按轮提醒</b>或<b>只手动</b>。换品要自己点，六小时到了也不会自动停播。</p>
-  <p lang="fr">Le lendemain, utilisez le même navigateur et le même poste. La lecture reprend après la dernière phrase terminée pour cet article. « Déjà diffusé » indique que la série a déjà été jouée. Si l’enregistrement change ou si les données du navigateur sont effacées, la série repart du début.</p>
-  <p lang="zh-CN">第二天用同一台电脑、同一个浏览器和原机位，选回同款点启动，就从上次完整讲完的那一段后面接着讲。提示“已讲过一轮”时，之后就会听到以前讲过的内容。清除浏览器数据或更换整套录音后，会从头开始。</p>
-  <p lang="fr"><b>Pour arrêter.</b> Utilisez <b>Arrêter la table</b> pour les trois voix ou le bouton rouge pour couper le son de toute la page. Pour terminer le direct, arrêtez la diffusion sur chaque téléphone.</p>
-  <p lang="zh-CN"><b>想停下来，</b>点<b>停止本桌</b>就能停这三路。要停整页播音，点红色按钮。结束直播还要在每台手机上操作。</p>
+  <p lang="fr"><b>Au rappel</b>, cliquez sur <b>Passer à la suite</b> sur le poste indiqué. Attendez la fin de la phrase. Changez le produit et sa fiche sur ce téléphone. Cliquez sur <b>Reprendre</b>. Remettez le produit précédent en réserve. Les deux autres voix continuent.</p>
+  <p lang="zh-CN"><b>收到提醒时</b>，只在提示的机位点<b>换这款</b>。等这句讲完停下来，换实物、换这台手机的商品卡，再点<b>已换好，继续讲</b>。换下的放回备用区。另两台照常讲。</p>
+  <p lang="fr"><b>En mode libre</b>, utilisez <b>Choisir</b> puis <b>Prévoir la suite</b> sur chaque poste. Par défaut, le rappel dépend du temps de lecture restant sur ce poste.</p>
+  <p lang="zh-CN"><b>自由选品时</b>，每台单独点<b>选商品</b>，也能<b>预选下一款</b>。默认看各机位还剩多久的录音，分别提醒。</p>
+  <p lang="fr">Aucun changement ni arrêt automatique. Les enregistrements peuvent se répéter en fin de série, sur un autre poste ou le lendemain. Au bout de six heures, cliquez sur <b>Arrêter la table</b> pour couper les voix, puis terminez le direct sur chaque téléphone.</p>
+  <p lang="zh-CN">到点只提醒，不会自动换品或停播。录音播完会循环，不同机位或第二天也可能听到同一段。六小时结束时点<b>停止本桌</b>停掉声音，再到每台手机上结束直播。</p>
 </aside>
 <footer>
   <p lang="fr">Pour retrouver la console d’origine, cliquez sur <b>Régie classique</b>. Les barres indiquent le son émis par le PC. Vérifiez aussi les enregistrements des téléphones.</p>
