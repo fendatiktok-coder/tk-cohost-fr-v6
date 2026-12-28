@@ -426,21 +426,21 @@ function formatManifestTimeShort(isoStr) {
 }
 const L=(zh,fr)=>appState.uiLang==='fr'?fr:zh;
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.4',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
+ appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.5',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
  btnStop:'⏸ 播报中',btnFindCable:'🔊 测音（需录像拔线听）',btnGuide:'📖 接线与防违规指南',volLabel:'🔊 音量',
- idleMeta:'纯线上 v6.4 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
+ idleMeta:'纯线上 v6.5 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
  guideTitle:'现场操作',guideSub:'一次只测试一根线，先录手机回放，再确认开播。',
- engineStatic:'🔵 纯线上高稳版 v6.4（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
+ engineStatic:'🔵 纯线上高稳版 v6.5（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
  dualOptFast:'每 10 句',dualOptMed:'每 20 句',dualOptSlow:'每 40 句',
  toastNoPerm:'未获得音频权限。请在浏览器授权后再点识别。',toastUnlocked:'设备列表已更新，请逐台核对声卡。',
  toastSyncing:'正在安全下载新版，继续使用现有资源…',toastSyncFail:'未能更新，请检查网络或可用空间。未覆盖当前话术。'
 });
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.4',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
+ appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.5',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
  btnStop:'⏸ En cours',btnFindCable:'🔊 Tester ce câble',btnGuide:'📖 Guide câblage & conformité',volLabel:'🔊 Vol.',
- idleMeta:'En ligne v6.4 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
+ idleMeta:'En ligne v6.5 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
  guideTitle:'Mode d’emploi',guideSub:'Testez un câble à la fois. Vérifiez l’enregistrement sur le téléphone avant le direct.',
- engineStatic:'🔵 Mode En Ligne Natif v6.4 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
+ engineStatic:'🔵 Mode En Ligne Natif v6.5 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
  dualOptFast:'10 phrases',dualOptMed:'20 phrases',dualOptSlow:'40 phrases',
  toastUnlocked:'Liste actualisée. Vérifiez chaque sortie.',toastSyncing:'Téléchargement en cours. La version actuelle reste disponible.',toastSyncFail:'Mise à jour impossible. Vérifiez la connexion et l’espace disque. Version actuelle conservée.'
 });
@@ -479,14 +479,14 @@ const issues={
 };
 const explain=err=>(issues[err?.message||err]||issues.playback_failed)[appState.uiLang==='fr'?1:0];
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL · Régie audio 6 postes · V6.4',engineStatic:'6 sorties USB · Voix de synthèse',
+ appTitle:'OKAVOL · Régie audio 6 postes · V6.5',engineStatic:'6 sorties USB · Voix de synthèse',
  appSub:'Un câble par téléphone · Vérifiez les articles et votre autorisation pour la voix IA préenregistrée',
  btnStop:'⏸ Pause',idleBadge:'Prêt',btnGuide:'Guide de câblage',guideSub:'Contrôlez chaque sortie avec un enregistrement sur le téléphone.',
  idleFr:'Choisissez une sortie USB et un article, puis cliquez sur Démarrer.',idleZh:'Le texte de la voix apparaît ici.',
  dualIntervalLabel:'Alternance',modeDual:'Duo sur table',turntableTip:(code,name)=>'Détail à montrer · '+code+' · '+name
 });
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL · 六路法语助播台 · V6.4',engineStatic:'六路 USB · 合成语音',
+ appTitle:'OKAVOL · 六路法语助播台 · V6.5',engineStatic:'六路 USB · 合成语音',
  appSub:'一台手机对应一张声卡 · 核对实物与商品卡 · 确认授权覆盖预录 AI 讲解',
  btnStop:'⏸ 暂停',btnGuide:'接线与使用说明',idleBadge:'准备就绪',guideSub:'逐路核对，通过手机录音确认实际接收效果。',
  idleFr:'选好独立声卡和商品，点击开始口播。',turntableTip:(code,name)=>'请展示商品细节 · '+code+' · '+name
@@ -887,7 +887,7 @@ function pickNextStaticSegment(b,p){
  }
  const plan=programme(p,prod),clip=plan.pending[0],next=plan.pending[1];
  const question=clip.text.trim().endsWith('?');
- const pauseAfterMs=question?3400:(!next||clip.scene!==next.scene?2600:1550);
+ const pauseAfterMs=tableDesk.inTable(p.id)?clip.gapMs:question?3400:(!next||clip.scene!==next.scene?2600:1550);
  return {...clip,isInterject:false,pauseAfterMs};
 }
 const cueNames={
@@ -1750,7 +1750,7 @@ async function preflight(){
  add(0,cache.online?'ok':cache.playable?'warn':'error',L('网络','Connexion'),cache.online?L('浏览器在线。','Navigateur connecté.'):L('网络不可用。请确认缓存可离线使用。','Réseau indisponible. Vérifiez le cache local.'));
  add(0,cache.ready?'ok':cache.failed&&!cache.online?'error':'warn',L('缓存与重新打开','Cache et réouverture'),
   cache.done+'/'+cache.total+' · '+(cache.ready?L('可离线重开。','Réouverture hors ligne prête.'):cache.busy?L('下载中，请保持本页打开。','Téléchargement en cours. Gardez cet onglet ouvert.'):L('工具 → 重试缓存；准备完成前别关闭页面。','Outils → relancez le téléchargement. Ne fermez pas l’onglet.')));
- add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.4 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
+ add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.5 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
  if(!storage.healthy()||OKAudio.status(1).storageError)add(0,'warn',L('配置保存','Stockage des réglages'),explain('storage'));
  add(0,monitorReady?'ok':'warn',L('独立耳机','Casque dédié'),monitorReady?L('已验证电脑端监听输出。','Sortie de contrôle vérifiée.'):explain('no_monitor'));
  const seen=new Set();
@@ -1853,8 +1853,7 @@ function renderGuideContent(){
  const items=[
   L('打开就是双桌。用 A 桌时只接 01 至 03。识别声卡，逐台测音，点商品名选品，核对实物和三张卡后启动本桌。','La régie s’ouvre sur les deux tables. Pour la table A, branchez uniquement 01 à 03. Détectez et testez les sorties. Choisissez un article et vérifiez les trois fiches avant de démarrer.'),
   L('换商品时选好下一款，等到 3/3 再换实物和三张卡。点「已换好，继续讲」。取消时先放回原商品。','Pour changer, choisissez un article et attendez 3/3. Changez le produit et les trois fiches puis cliquez sur « Reprendre avec cet article ». Pour annuler, remettez d’abord le produit initial.'),
-  L('主推默认 55 分钟，可改分钟数或选只手动。短款约 3 分钟。到点只提醒，语音循环。','Le rappel principal est réglé sur 55 min. Modifiez la durée ou choisissez « Sans rappel ». Une série courte dure environ 3 min. Les voix continuent en boucle.'),
-  L('观察镜头默认关闭，只检查中央区域的光线、清晰度和信号。不会控制语音。','Le contrôle d’image facultatif vérifie la lumière, la netteté et le signal au centre. Il ne commande jamais la voix.'),
+  L('快讲完一轮时提醒。可以改分钟数或关闭提醒，语音继续循环。','Un rappel vous prévient avant la fin du tour. Les voix continuent en boucle. Vous pouvez aussi choisir un délai ou désactiver le rappel.'),
   L('接好声卡后点「兼职简洁版」，每路固定当前商品。回到完整控制台也不会自动恢复双品。','Après le réglage USB, choisissez « Vue équipe ». Chaque poste garde un seul article. Pour réactiver le duo, passez par Réglages.'),
   L('认机位和 OKV 编号，看深色区域的当前讲解。提示是展示建议，不必每句换手势。','Repérez le téléphone et le code OKV. Le bandeau sombre affiche la phrase en cours. Adaptez vos gestes au produit, sans bouger à chaque phrase.'),
   L('推荐主推三轮、短款两轮。30 或 60 分钟只对主推生效。先处理高亮机位。只提醒，不会自动切换。','Trois tours pour le produit principal, deux pour les séries courtes. Les rappels de 30 et 60 min concernent le produit principal. Commencez par le poste surligné. Rien ne change tout seul.'),
@@ -1868,7 +1867,7 @@ function renderGuideContent(){
   L('电脑接电、关闭自动睡眠、保持本页可见。开播体检后再开始。全部暂停也会关闭试听和监听。','Branchez l’ordinateur, empêchez la veille, gardez l’onglet visible et lancez la vérification avant le direct. L’arrêt général coupe aussi les écoutes.'),
   L('台账只记录电脑端非演练口播进度，不含换气、故障和纯音乐；旧版历史保留原口径，并非 TikTok 直播时长。','Le registre ajoute uniquement la voix diffusée sur ordinateur, hors simulation, pauses, incidents et musique seule. L’historique conserve son ancien calcul. Ce n’est pas la durée TikTok.')
  ];
- const visibleItems=tableDesk.enabled()?[...items.slice(0,4),items[8],items[10]]:items.slice(3);
+ const visibleItems=tableDesk.enabled()?[...items.slice(0,4),items[7],items[9]]:items.slice(3);
  $('guide-body').innerHTML='<ol>'+visibleItems.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+'</ol><p><a href="./ops-guide.html?lang='+appState.uiLang+'" target="_blank" rel="noopener">'+L('完整中法指南','Guide complet en français et en chinois')+'</a></p>';
  const goals={12:L('12h 长播','12 h'),8:L('8h 进阶','8 h'),6:L('6h 保底','6 h')};
  for(const opt of $('goal-hours-select').options)opt.textContent=goals[opt.value];
@@ -2012,244 +2011,8 @@ function heartbeat(){
  updateTopKpis();saveLedger32d();tableDesk.render();
  $('watchdog-badge').dataset.awake=String(!!appState.wakeLock);
 }
-;(() => {
-  'use strict';
-  const views = new Map();
-  const words = {
-    title: ['Contrôle d’image', '观察镜头'],
-    hint: ['Cadrez le produit au centre. Analyse locale sans enregistrement. Vérifiez les trois téléphones séparément.', '把商品放在画面中央。仅本地分析，不录像。三个手机画面仍需分别检查。'],
-    picker: ['Choisir la caméra', '选择摄像头'],
-    camera: ['Caméra', '摄像头'],
-    auto: ['Caméra par défaut', '默认摄像头'],
-    start: ['Activer', '开启'],
-    cancel: ['Annuler', '取消'],
-    stop: ['Désactiver', '关闭'],
-    off: ['Désactivée', '已关闭'],
-    on: ['Active', '已开启'],
-    wait: ['En attente', '等待中'],
-    check: ['À vérifier', '请检查'],
-    requesting: ['Autorisez la caméra dans le navigateur.', '请在浏览器中允许使用摄像头。'],
-    starting: ['Connexion à la caméra…', '正在连接摄像头…'],
-    ok: ['Aperçu du centre de l’image.', '观察镜头中央区域预览。'],
-    dark: ['Centre trop sombre. Vérifiez la lumière et l’objectif.', '中央画面过暗，请检查光线或镜头遮挡。'],
-    flat: ['Centre uniforme. Vérifiez le cadrage et l’objectif.', '中央画面缺少细节，请查看商品位置及镜头是否被挡。'],
-    blur: ['Image peu nette. Vérifiez la mise au point sur le produit.', '画面细节模糊，请检查商品对焦。'],
-    lost: ['Signal interrompu. Vérifiez la connexion.', '画面信号中断，请检查连接。'],
-    ended: ['Caméra déconnectée. Rebranchez-la puis réactivez-la.', '摄像头已断开，请重新连接后开启。'],
-    denied: ['Accès refusé. Vérifiez les autorisations de la caméra.', '摄像头访问被拒绝，请检查权限。'],
-    missing: ['Caméra introuvable. Vérifiez le branchement ou changez de caméra.', '找不到摄像头，请检查连接或另选镜头。'],
-    busy: ['Caméra indisponible. Vérifiez si une autre application l’utilise.', '摄像头不可用，请检查是否被其他应用占用。'],
-    unsupported: ['Accès caméra indisponible dans ce navigateur.', '当前浏览器无法使用摄像头。'],
-    failed: ['Aperçu indisponible. Essayez de réactiver la caméra.', '无法预览，请尝试重新开启摄像头。']
-  };
-  const W = 112, H = 70;
-
-  // Only inspect a tiny crop. A plain background is not evidence of an absent item.
-  function inspect(ctx, video, y) {
-    const w = video.videoWidth, h = video.videoHeight;
-    const crop = Math.min(w, h * W / H) * 0.64;
-    const height = crop * H / W;
-    ctx.drawImage(video, (w - crop) / 2, (h - height) / 2, crop, height, 0, 0, W, H);
-    const rgba = ctx.getImageData(0, 0, W, H).data;
-    let sum = 0, squares = 0, edges = 0, detail = 0;
-    for (let i = 0, p = 0; i < y.length; i++, p += 4) {
-      const l = y[i] = (77 * rgba[p] + 150 * rgba[p + 1] + 29 * rgba[p + 2]) >> 8;
-      sum += l;
-      squares += l * l;
-    }
-    const mean = sum / y.length;
-    if (mean < 26) return 'dark';
-    if (squares / y.length - mean * mean < 25) return 'flat';
-    for (let row = 1; row < H - 1; row++) {
-      for (let i = row * W + 1; i < (row + 1) * W - 1; i++) {
-        const l = y[i], dx = l - y[i - 1], dy = l - y[i - W];
-        const lap = 4 * l - y[i - 1] - y[i + 1] - y[i - W] - y[i + W];
-        edges += dx * dx + dy * dy;
-        detail += lap * lap;
-      }
-    }
-    // Retain smooth gradients only. Never infer a frozen feed from a still subject.
-    return detail < 24 * y.length && detail < 0.62 * edges ? 'blur' : 'ok';
-  }
-
-  function mount(el, key, lang) {
-    if (!el || !['A', 'B'].includes(key)) return;
-    const existing = views.get(key);
-    if (existing?.root.parentNode === el) {
-      existing.localize(lang);
-      return;
-    }
-    existing?.destroy();
-    const root = document.createElement('details');
-    root.className = 'oktv';
-    root.dataset.vision = key;
-    root.innerHTML = '<summary><span></span><b></b></summary>' +
-      '<div class="oktv-body"><div class="oktv-controls"><select></select>' +
-      '<button type="button" data-vision-toggle></button></div>' +
-      '<div class="oktv-readout"><canvas hidden aria-hidden="true"></canvas>' +
-      '<span role="status" aria-live="polite" aria-atomic="true"></span></div><small></small></div>';
-    el.append(root);
-    const $ = q => root.querySelector(q);
-    const picker = $('select'), button = $('button'), canvas = $('canvas'), message = $('[role=status]');
-    canvas.width = W;
-    canvas.height = H;
-    const lifecycle = new AbortController(), opts = { signal: lifecycle.signal };
-    let locale, status = 'off', version = 0, sequence = 0, request = false;
-    let stream, video, timer, ctx, selected = '', choices = [];
-    const t = id => words[id][locale];
-    const visible = () => root.isConnected && root.open && !document.hidden && !opts.signal.aborted;
-
-    function paint(next, force = false) {
-      if (!force && next === status) return;
-      status = root.dataset.state = next;
-      const label = next === 'off' ? 'off' : next === 'ok' ? 'on' :
-        next === 'requesting' || next === 'starting' ? 'wait' : 'check';
-      root.dataset.notice = label;
-      $('summary b').textContent = t(label);
-      picker.disabled = !!stream || request;
-      button.textContent = t(request ? 'cancel' : stream ? 'stop' : 'start');
-      button.setAttribute('aria-pressed', String(!!stream));
-      message.textContent = next === 'off' ? '' : t(next);
-      canvas.hidden = !stream || next === 'lost' || next === 'starting';
-    }
-
-    function options() {
-      picker.replaceChildren(new Option(t('auto'), ''));
-      choices.forEach((d, i) => picker.add(new Option(d.label || t('camera') + ' ' + (i + 1), d.deviceId)));
-      if (selected && !choices.some(d => d.deviceId === selected)) {
-        picker.add(new Option(stream ? stream.getVideoTracks()[0]?.label || t('camera') : t('missing'), selected));
-      }
-      picker.value = selected;
-    }
-
-    async function list() {
-      if (!visible() || !navigator.mediaDevices?.enumerateDevices) return;
-      const id = ++sequence;
-      try {
-        const devices = await navigator.mediaDevices.enumerateDevices();
-        if (id !== sequence || !visible()) return;
-        choices = devices.filter(d => d.kind === 'videoinput' && d.deviceId);
-        options();
-      } catch { /* Browsers can withhold device labels until access is granted. */ }
-    }
-
-    function localize(language) {
-      locale = language === 'fr' ? 0 : 1;
-      root.lang = locale ? 'zh-CN' : 'fr';
-      $('summary span').textContent = t('title') + ' · ' + key;
-      $('small').textContent = t('hint');
-      picker.setAttribute('aria-label', t('picker') + ' · ' + key);
-      options();
-      paint(status, true);
-    }
-
-    function release(source) {
-      for (const track of source?.getTracks() || []) {
-        track.onended = null;
-        track.stop();
-      }
-    }
-    function stop(reason = 'off') {
-      ++version;
-      request = false;
-      clearTimeout(timer);
-      release(stream);
-      stream = null;
-      if (video) video.srcObject = null;
-      video = null;
-      ctx?.clearRect(0, 0, W, H);
-      paint(reason);
-    }
-
-    async function start() {
-      if (!visible() || request || stream) return;
-      if (!navigator.mediaDevices?.getUserMedia) return paint('unsupported');
-      const id = ++version;
-      request = true;
-      paint('requesting');
-      const current = () => id === version && visible();
-      try {
-        const constraints = { width: { ideal: 320 }, height: { ideal: 200 }, frameRate: { ideal: 5 } };
-        if (selected) constraints.deviceId = { exact: selected };
-        const source = await navigator.mediaDevices.getUserMedia({ audio: false, video: constraints });
-        if (!current()) { release(source); if (id === version) stop(); return; }
-        stream = source;
-        request = false;
-        const track = stream.getVideoTracks()[0];
-        if (!track || track.readyState === 'ended') return stop('ended');
-        track.onended = () => { if (id === version) { stop('ended'); list(); } };
-        selected = track.getSettings?.().deviceId || selected;
-        video = document.createElement('video');
-        video.muted = true;
-        video.playsInline = true;
-        video.srcObject = stream;
-        ctx = canvas.getContext('2d', { willReadFrequently: true });
-        if (!ctx) return stop('failed');
-        paint('starting');
-        for (const view of views.values()) view.list();
-        video.play().catch(() => { if (id === version) stop('failed'); });
-
-        const y = new Uint8Array(W * H);
-        let lastFrame = -1, lastAt = performance.now(), pending = '', since = 0;
-        function sample() {
-          if (id !== version) return;
-          if (!current()) return stop();
-          if (track.readyState === 'ended') return stop('ended');
-          const now = performance.now();
-          let reading = '';
-          try {
-            const count = video.getVideoPlaybackQuality?.().totalVideoFrames;
-            const frame = count || video.currentTime;
-            if (!track.muted && video.readyState >= 2 && video.videoWidth && video.videoHeight && frame !== lastFrame) {
-              reading = inspect(ctx, video, y);
-              lastFrame = frame;
-              lastAt = now;
-            }
-          } catch { /* Recover at the next tick, without retrying in a tight loop. */ }
-          if (now - lastAt >= 12000) return stop('lost');
-          if (now - lastAt >= 4000) {
-            pending = '';
-            paint('lost');
-          } else if (reading) {
-            if (status === 'starting') paint('ok');
-            if (reading !== pending) { pending = reading; since = now; }
-            const delay = reading === 'ok' ? 1000 : reading === 'dark' ? 3500 : 5000;
-            if (now - since >= delay) paint(reading);
-          } else if (now - lastAt >= 1500) pending = '';
-          timer = setTimeout(sample, 500);
-        }
-        timer = setTimeout(sample, 300);
-      } catch (err) {
-        if (id !== version) return;
-        stop(({ NotAllowedError: 'denied', SecurityError: 'denied', NotFoundError: 'missing',
-          OverconstrainedError: 'missing', NotReadableError: 'busy' })[err?.name] || 'failed');
-        list();
-      }
-    }
-
-    root.addEventListener('toggle', () => { if (root.open) list(); else stop(); }, opts);
-    picker.addEventListener('change', () => { selected = picker.value; }, opts);
-    button.addEventListener('click', () => { if (stream || request) stop(); else start(); }, opts);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else list(); }, opts);
-    window.addEventListener('pagehide', () => stop(), opts);
-    navigator.mediaDevices?.addEventListener?.('devicechange', list, opts);
-    localize(lang);
-    views.set(key, { root, localize, list, destroy() {
-      lifecycle.abort();
-      stop();
-      root.remove();
-      views.delete(key);
-    } });
-  }
-
-  window.OKTableView = Object.freeze({ mount, dispose() {
-    for (const view of views.values()) view.destroy();
-  } });
-})();
-
-// Only the operator controls can change a table. The optional camera has no playback hooks.
 const tableDesk=(()=>{
- const roleIndex={"OKV-01":[["OKV-01_more_4_1","OKV-01_phrases_2_1","OKV-01_1_33_1","OKV-01_1_34_1","OKV-01_1_6_1","OKV-01_1_5_1","OKV-01_1_35_1","OKV-01_1_36_1","OKV-01_1_29_1","OKV-01_1_30_1","OKV-01_1_32_1","OKV-01_1_22_1","OKV-01_1_23_1","OKV-01_1_17_1","OKV-01_more_1_1","OKV-01_1_49_1","OKV-01_1_51_1","OKV-01_1_37_1","OKV-01_1_55_1","OKV-01_1_62_1","OKV-01_1_63_1","OKV-01_1_68_1"],["OKV-01_1_3_1","OKV-01_1_46_1","OKV-01_1_44_1","OKV-01_1_4_1","OKV-01_1_12_1","OKV-01_1_14_1","OKV-01_1_59_1","OKV-01_1_47_1","OKV-01_1_28_1","OKV-01_1_25_1","OKV-01_1_26_1","OKV-01_1_48_1","OKV-01_1_42_1","OKV-01_1_43_1","OKV-01_more_3_1","OKV-01_1_40_1","OKV-01_1_41_1","OKV-01_1_7_1","OKV-01_1_53_1","OKV-01_1_54_1","OKV-01_1_13_1","OKV-01_1_64_1"],["OKV-01_phrases_1_1","OKV-01_1_24_1","OKV-01_1_11_1","OKV-01_1_8_1","OKV-01_1_9_1","OKV-01_1_10_1","OKV-01_1_31_1","OKV-01_more_2_1","OKV-01_1_18_1","OKV-01_1_19_1","OKV-01_1_20_1","OKV-01_1_21_1","OKV-01_1_38_1","OKV-01_1_39_1","OKV-01_1_66_1","OKV-01_1_67_1","OKV-01_1_52_1","OKV-01_1_50_1","OKV-01_1_56_1","OKV-01_1_57_1","OKV-01_1_58_1","OKV-01_1_15_1","OKV-01_1_16_1"]],"OKV-02":[["OKV-02_more_1_1","OKV-02_more_2_1","OKV-02_phrases_2_1"],["OKV-02_1_1_1","OKV-02_1_4_1","OKV-02_1_5_1"],["OKV-02_phrases_1_1","OKV-02_1_2_1","OKV-02_1_3_1"]],"OKV-03":[["OKV-03_plus_1_1","OKV-03_more_2_1","OKV-03_1_5_1"],["OKV-03_more_1_1","OKV-03_1_1_1","OKV-03_1_4_1"],["OKV-03_phrases_1_1","OKV-03_1_3_1","OKV-03_phrases_2_1","OKV-03_1_2_1"]],"OKV-05":[["OKV-05_phrases_2_1","OKV-05_more_2_1","OKV-05_1_5_1"],["OKV-05_more_1_1","OKV-05_1_2_1","OKV-05_1_1_1"],["OKV-05_phrases_1_1","OKV-05_1_3_1","OKV-05_1_4_1"]],"OKV-06":[["OKV-06_1_3_1","OKV-06_plus_1_1","OKV-06_phrases_2_1"],["OKV-06_more_1_1","OKV-06_1_1_1","OKV-06_1_2_1","OKV-06_1_5_1"],["OKV-06_phrases_1_1","OKV-06_more_2_1","OKV-06_1_4_1"]],"OKV-07":[["OKV-07_t4_feat2","OKV-07_more_2_1","OKV-07_1_5_1"],["OKV-07_1_1_1","OKV-07_phrases_2_1","OKV-07_1_2_1"],["OKV-07_phrases_1_1","OKV-07_1_3_1","OKV-07_1_4_1","OKV-07_more_1_1"]],"OKV-08":[["OKV-08_more_1_1","OKV-08_1_3_1","OKV-08_1_5_1"],["OKV-08_1_1_1","OKV-08_1_2_1","OKV-08_1_4_1"],["OKV-08_phrases_1_1","OKV-08_more_2_1","OKV-08_phrases_2_1"]],"OKV-09":[["OKV-09_more_1_1","OKV-09_1_3_1","OKV-09_1_5_1"],["OKV-09_1_1_1","OKV-09_more_2_1","OKV-09_phrases_2_1"],["OKV-09_phrases_1_1","OKV-09_1_2_1","OKV-09_1_4_1","OKV-09_t4_feat2"]],"OKV-10":[["OKV-10_more_1_1","OKV-10_1_3_1","OKV-10_1_5_1"],["OKV-10_1_2_1","OKV-10_1_4_1","OKV-10_phrases_2_1"],["OKV-10_phrases_1_1","OKV-10_more_2_1","OKV-10_1_1_1"]],"OKV-11":[["OKV-11_more_1_1","OKV-11_1_2_1","OKV-11_1_3_1"],["OKV-11_phrases_1_1","OKV-11_phrases_2_1","OKV-11_1_4_1","OKV-11_plus_1_1"],["OKV-11_1_5_1","OKV-11_1_1_1","OKV-11_more_2_1"]],"OKV-12":[["OKV-12_more_1_1","OKV-12_1_5_1","OKV-12_phrases_2_1"],["OKV-12_1_1_1","OKV-12_1_3_1","OKV-12_1_4_1"],["OKV-12_phrases_1_1","OKV-12_1_2_1","OKV-12_more_2_1"]],"OKV-13":[["OKV-13_2_1_2","OKV-13_2_5_2","OKV-13_plus_1_2"],["OKV-13_more_1_2","OKV-13_more_2_2","OKV-13_2_2_2"],["OKV-13_phrases_1_2","OKV-13_2_3_2","OKV-13_2_4_2"]],"OKV-14":[["OKV-14_more_1_2","OKV-14_2_20_2","OKV-14_2_19_2","OKV-14_2_18_2","OKV-14_2_16_2","OKV-14_2_53_2","OKV-14_2_55_2","OKV-14_2_56_2","OKV-14_more_4_2","OKV-14_2_68_2","OKV-14_more_3_2","OKV-14_2_29_2","OKV-14_2_31_2","OKV-14_2_28_2","OKV-14_2_30_2","OKV-14_2_32_2","OKV-14_2_50_2","OKV-14_2_49_2","OKV-14_2_54_2","OKV-14_2_67_2","OKV-14_2_4_2","OKV-14_2_64_2"],["OKV-14_2_33_2","OKV-14_2_11_2","OKV-14_2_38_2","OKV-14_2_6_2","OKV-14_2_5_2","OKV-14_2_39_2","OKV-14_2_41_2","OKV-14_2_43_2","OKV-14_2_44_2","OKV-14_2_46_2","OKV-14_2_42_2","OKV-14_2_35_2","OKV-14_2_37_2","OKV-14_2_36_2","OKV-14_2_34_2","OKV-14_phrases_2_2","OKV-14_2_57_2","OKV-14_2_58_2","OKV-14_2_7_2","OKV-14_2_60_2","OKV-14_2_65_2"],["OKV-14_phrases_1_2","OKV-14_2_13_2","OKV-14_2_9_2","OKV-14_2_12_2","OKV-14_2_14_2","OKV-14_more_2_2","OKV-14_2_15_2","OKV-14_2_22_2","OKV-14_2_24_2","OKV-14_2_25_2","OKV-14_2_26_2","OKV-14_2_27_2","OKV-14_2_21_2","OKV-14_2_17_2","OKV-14_2_48_2","OKV-14_2_47_2","OKV-14_2_52_2","OKV-14_2_51_2","OKV-14_2_10_2","OKV-14_2_59_2","OKV-14_2_61_2"]],"OKV-15":[["OKV-15_more_1_2","OKV-15_2_5_2","OKV-15_2_4_2"],["OKV-15_2_1_2","OKV-15_2_2_2","OKV-15_phrases_2_2"],["OKV-15_phrases_1_2","OKV-15_2_3_2","OKV-15_more_2_2"]],"OKV-16":[["OKV-16_more_1_2","OKV-16_more_2_2","OKV-16_2_5_2"],["OKV-16_2_2_2","OKV-16_2_3_2","OKV-16_2_1_2"],["OKV-16_phrases_1_2","OKV-16_2_4_2","OKV-16_phrases_2_2"]],"OKV-17":[["OKV-17_more_1_2","OKV-17_plus_1_2","OKV-17_phrases_2_2"],["OKV-17_2_1_2","OKV-17_2_3_2","OKV-17_2_2_2"],["OKV-17_phrases_1_2","OKV-17_more_2_2","OKV-17_2_4_2"]],"OKV-18":[["OKV-18_more_1_2","OKV-18_2_2_2","OKV-18_2_5_2"],["OKV-18_2_1_2","OKV-18_more_2_2","OKV-18_phrases_2_2"],["OKV-18_phrases_1_2","OKV-18_2_4_2","OKV-18_2_3_2"]],"OKV-19":[["OKV-19_more_1_2","OKV-19_2_5_2","OKV-19_2_3_2"],["OKV-19_2_1_2","OKV-19_2_2_2","OKV-19_more_2_2"],["OKV-19_phrases_1_2","OKV-19_2_4_2","OKV-19_phrases_2_2"]],"OKV-20":[["OKV-20_more_1_2","OKV-20_2_4_2","OKV-20_2_5_2"],["OKV-20_plus_1_2","OKV-20_more_2_2","OKV-20_phrases_2_2"],["OKV-20_phrases_1_2","OKV-20_2_2_2","OKV-20_2_1_2"]],"OKV-22":[["OKV-22_more_1_2","OKV-22_2_4_2","OKV-22_2_5_2"],["OKV-22_phrases_1_2","OKV-22_more_2_2","OKV-22_2_3_2"],["OKV-22_2_1_2","OKV-22_2_2_2","OKV-22_phrases_2_2"]],"OKV-23":[["OKV-23_more_1_3","OKV-23_3_2_3","OKV-23_3_5_3"],["OKV-23_more_2_3","OKV-23_3_3_3","OKV-23_phrases_2_3"],["OKV-23_phrases_1_3","OKV-23_3_4_3"]],"OKV-24":[["OKV-24_more_1_3","OKV-24_more_2_3","OKV-24_3_4_3"],["OKV-24_3_1_3","OKV-24_3_2_3","OKV-24_phrases_2_3"],["OKV-24_phrases_1_3","OKV-24_3_3_3","OKV-24_plus_1_3"]],"OKV-25":[["OKV-25_more_1_3","OKV-25_3_2_3","OKV-25_3_5_3"],["OKV-25_3_3_3","OKV-25_3_1_3","OKV-25_phrases_2_3"],["OKV-25_phrases_1_3","OKV-25_more_2_3","OKV-25_3_4_3"]],"OKV-26":[["OKV-26_more_1_3","OKV-26_3_2_3","OKV-26_3_3_3","OKV-26_3_4_3"],["OKV-26_t3_feat1","OKV-26_3_5_3","OKV-26_t7_life"],["OKV-26_phrases_1_3","OKV-26_more_2_3","OKV-26_phrases_2_3"]],"OKV-27":[["OKV-27_more_1_3","OKV-27_more_2_3","OKV-27_3_3_3"],["OKV-27_3_1_3","OKV-27_3_5_3","OKV-27_phrases_2_3"],["OKV-27_phrases_1_3","OKV-27_3_2_3","OKV-27_3_4_3"]],"OKV-28":[["OKV-28_more_1_3","OKV-28_3_4_3","OKV-28_3_5_3"],["OKV-28_3_1_3","OKV-28_more_2_3","OKV-28_phrases_2_3"],["OKV-28_phrases_1_3","OKV-28_3_2_3","OKV-28_3_3_3"]],"OKV-30":[["OKV-30_more_1_3","OKV-30_3_58_3","OKV-30_3_37_3","OKV-30_3_5_3","OKV-30_3_62_3","OKV-30_3_63_3","OKV-30_3_53_3","OKV-30_3_52_3","OKV-30_3_54_3","OKV-30_3_55_3","OKV-30_3_56_3","OKV-30_phrases_2_3","OKV-30_3_29_3","OKV-30_3_30_3","OKV-30_3_33_3","OKV-30_3_31_3","OKV-30_3_32_3","OKV-30_more_3_3","OKV-30_3_27_3","OKV-30_3_59_3","OKV-30_3_57_3","OKV-30_3_16_3"],["OKV-30_more_2_3","OKV-30_3_2_3","OKV-30_3_3_3","OKV-30_3_12_3","OKV-30_3_40_3","OKV-30_3_6_3","OKV-30_3_13_3","OKV-30_3_14_3","OKV-30_3_15_3","OKV-30_3_17_3","OKV-30_3_18_3","OKV-30_3_47_3","OKV-30_3_46_3","OKV-30_3_48_3","OKV-30_3_19_3","OKV-30_3_22_3","OKV-30_3_24_3","OKV-30_3_64_3","OKV-30_3_36_3","OKV-30_3_11_3","OKV-30_3_49_3","OKV-30_3_4_3","OKV-30_3_65_3"],["OKV-30_phrases_1_3","OKV-30_3_7_3","OKV-30_3_8_3","OKV-30_3_10_3","OKV-30_3_9_3","OKV-30_3_42_3","OKV-30_3_44_3","OKV-30_3_43_3","OKV-30_3_45_3","OKV-30_3_20_3","OKV-30_3_21_3","OKV-30_3_23_3","OKV-30_3_25_3","OKV-30_3_26_3","OKV-30_3_51_3","OKV-30_3_38_3","OKV-30_3_35_3","OKV-30_3_60_3","OKV-30_3_61_3","OKV-30_plus_1_3","OKV-30_3_39_3","OKV-30_more_4_3","OKV-30_3_68_3"]],"OKV-31":[["OKV-31_more_1_3","OKV-31_more_2_3","OKV-31_3_2_3"],["OKV-31_3_1_3","OKV-31_3_3_3","OKV-31_3_5_3"],["OKV-31_phrases_1_3","OKV-31_3_4_3","OKV-31_phrases_2_3"]],"OKV-33":[["OKV-33_more_1_3","OKV-33_3_3_3","OKV-33_phrases_2_3"],["OKV-33_more_2_3","OKV-33_3_4_3","OKV-33_3_2_3"],["OKV-33_phrases_1_3","OKV-33_3_1_3","OKV-33_3_5_3"]],"OKV-34":[["OKV-34_more_1_4","OKV-34_4_1_4","OKV-34_4_4_4"],["OKV-34_more_2_4","OKV-34_4_3_4","OKV-34_plus_1_4"],["OKV-34_phrases_1_4","OKV-34_4_2_4","OKV-34_phrases_2_4"]],"OKV-35":[["OKV-35_more_1_4","OKV-35_4_5_4","OKV-35_4_2_4"],["OKV-35_4_1_4","OKV-35_4_3_4","OKV-35_phrases_2_4"],["OKV-35_phrases_1_4","OKV-35_more_2_4","OKV-35_4_4_4"]],"OKV-36":[["OKV-36_more_1_4","OKV-36_4_4_4","OKV-36_4_5_4"],["OKV-36_plus_1_4","OKV-36_4_3_4","OKV-36_phrases_2_4"],["OKV-36_phrases_1_4","OKV-36_4_2_4","OKV-36_more_2_4"]],"OKV-37":[["OKV-37_t1_intro","OKV-37_more_2_4","OKV-37_phrases_2_4"],["OKV-37_4_1_4","OKV-37_4_2_4","OKV-37_4_5_4"],["OKV-37_phrases_1_4","OKV-37_4_3_4"]],"OKV-38":[["OKV-38_more_1_4","OKV-38_phrases_2_4","OKV-38_4_3_4"],["OKV-38_4_4_4","OKV-38_4_2_4"],["OKV-38_phrases_1_4","OKV-38_more_2_4","OKV-38_4_5_4"]],"OKV-39":[["OKV-39_more_1_4","OKV-39_4_20_4","OKV-39_4_19_4","OKV-39_4_21_4","OKV-39_4_22_4","OKV-39_4_57_4","OKV-39_4_50_4","OKV-39_4_51_4","OKV-39_4_52_4","OKV-39_4_29_4","OKV-39_4_35_4","OKV-39_4_6_4","OKV-39_4_7_4","OKV-39_4_62_4","OKV-39_4_61_4","OKV-39_4_59_4","OKV-39_4_60_4","OKV-39_4_58_4","OKV-39_4_49_4","OKV-39_4_67_4","OKV-39_4_63_4"],["OKV-39_4_5_4","OKV-39_4_53_4","OKV-39_4_54_4","OKV-39_4_3_4","OKV-39_4_4_4","OKV-39_4_8_4","OKV-39_4_10_4","OKV-39_4_9_4","OKV-39_4_46_4","OKV-39_4_45_4","OKV-39_4_11_4","OKV-39_more_2_4","OKV-39_4_36_4","OKV-39_4_37_4","OKV-39_4_64_4","OKV-39_plus_1_4","OKV-39_4_65_4","OKV-39_4_13_4","OKV-39_4_44_4","OKV-39_4_47_4","OKV-39_4_48_4"],["OKV-39_phrases_1_4","OKV-39_4_17_4","OKV-39_4_16_4","OKV-39_4_18_4","OKV-39_4_27_4","OKV-39_4_26_4","OKV-39_4_28_4","OKV-39_phrases_2_4","OKV-39_4_15_4","OKV-39_4_30_4","OKV-39_4_31_4","OKV-39_4_32_4","OKV-39_4_33_4","OKV-39_4_12_4","OKV-39_4_39_4","OKV-39_4_41_4","OKV-39_4_43_4","OKV-39_more_4_4","OKV-39_more_3_4","OKV-39_4_25_4"]],"OKV-40":[["OKV-40_more_1_4","OKV-40_4_2_4","OKV-40_4_5_4"],["OKV-40_4_1_4","OKV-40_4_3_4","OKV-40_phrases_2_4"],["OKV-40_phrases_1_4","OKV-40_more_2_4","OKV-40_4_4_4"]],"OKV-42":[["OKV-42_phrases_2_4","OKV-42_4_4_4","OKV-42_4_5_4"],["OKV-42_4_2_4","OKV-42_4_1_4","OKV-42_more_2_4"],["OKV-42_phrases_1_4","OKV-42_4_3_4","OKV-42_plus_1_4"]],"OKV-44":[["OKV-44_more_1_4","OKV-44_4_2_4","OKV-44_4_4_4"],["OKV-44_4_1_4","OKV-44_4_5_4","OKV-44_phrases_2_4"],["OKV-44_more_2_4","OKV-44_4_3_4","OKV-44_plus_1_4"]],"OKV-47":[["OKV-47_more_1_5","OKV-47_5_3_5","OKV-47_5_5_5"],["OKV-47_5_1_5","OKV-47_5_2_5","OKV-47_more_2_5"],["OKV-47_phrases_1_5","OKV-47_phrases_2_5","OKV-47_plus_1_5"]],"OKV-48":[["OKV-48_more_1_5","OKV-48_5_5_5"],["OKV-48_5_2_5","OKV-48_phrases_2_5"],["OKV-48_phrases_1_5","OKV-48_more_2_5","OKV-48_5_1_5"]],"OKV-49":[["OKV-49_phrases_2_5","OKV-49_5_3_5","OKV-49_5_5_5"],["OKV-49_more_1_5","OKV-49_5_2_5"],["OKV-49_phrases_1_5","OKV-49_5_1_5","OKV-49_more_2_5"]],"OKV-52":[["OKV-52_more_1_5","OKV-52_5_68_5","OKV-52_5_2_5","OKV-52_5_17_5","OKV-52_5_18_5","OKV-52_5_19_5","OKV-52_5_42_5","OKV-52_5_30_5","OKV-52_5_31_5","OKV-52_5_33_5","OKV-52_5_34_5","OKV-52_5_24_5","OKV-52_5_43_5","OKV-52_5_45_5","OKV-52_5_47_5","OKV-52_5_48_5","OKV-52_5_50_5","OKV-52_5_62_5","OKV-52_5_65_5","OKV-52_5_57_5","OKV-52_5_8_5","OKV-52_5_29_5","OKV-52_5_5_5"],["OKV-52_5_35_5","OKV-52_more_4_5","OKV-52_5_38_5","OKV-52_5_36_5","OKV-52_5_37_5","OKV-52_more_2_5","OKV-52_phrases_2_5","OKV-52_5_39_5","OKV-52_5_40_5","OKV-52_5_20_5","OKV-52_5_13_5","OKV-52_5_14_5","OKV-52_5_15_5","OKV-52_5_16_5","OKV-52_5_51_5","OKV-52_5_53_5","OKV-52_5_4_5","OKV-52_5_26_5","OKV-52_5_28_5","OKV-52_5_61_5","OKV-52_5_60_5","OKV-52_5_11_5","OKV-52_5_12_5"],["OKV-52_phrases_1_5","OKV-52_5_9_5","OKV-52_5_10_5","OKV-52_5_21_5","OKV-52_5_22_5","OKV-52_5_23_5","OKV-52_5_25_5","OKV-52_5_27_5","OKV-52_more_3_5","OKV-52_5_32_5","OKV-52_5_7_5","OKV-52_5_49_5","OKV-52_5_52_5","OKV-52_5_54_5","OKV-52_5_55_5","OKV-52_5_44_5","OKV-52_5_46_5","OKV-52_5_58_5","OKV-52_5_63_5","OKV-52_5_64_5","OKV-52_5_41_5","OKV-52_5_66_5"]],"OKV-53":[["OKV-53_more_1_6","OKV-53_6_10_6","OKV-53_6_12_6","OKV-53_more_2_6","OKV-53_6_15_6","OKV-53_6_11_6","OKV-53_6_35_6","OKV-53_phrases_2_6","OKV-53_6_38_6","OKV-53_6_39_6","OKV-53_6_40_6","OKV-53_6_50_6","OKV-53_6_16_6","OKV-53_6_18_6","OKV-53_6_17_6","OKV-53_6_64_6","OKV-53_6_54_6","OKV-53_6_55_6","OKV-53_6_63_6","OKV-53_6_65_6","OKV-53_6_21_6","OKV-53_6_68_6"],["OKV-53_6_33_6","OKV-53_6_3_6","OKV-53_6_5_6","OKV-53_6_30_6","OKV-53_6_2_6","OKV-53_6_34_6","OKV-53_6_49_6","OKV-53_more_4_6","OKV-53_6_19_6","OKV-53_6_37_6","OKV-53_6_52_6","OKV-53_6_53_6","OKV-53_plus_1_6","OKV-53_6_9_6","OKV-53_6_56_6","OKV-53_6_57_6","OKV-53_6_62_6","OKV-53_6_61_6","OKV-53_6_66_6","OKV-53_6_27_6"],["OKV-53_phrases_1_6","OKV-53_6_6_6","OKV-53_6_13_6","OKV-53_6_42_6","OKV-53_6_47_6","OKV-53_6_4_6","OKV-53_6_41_6","OKV-53_6_8_6","OKV-53_6_36_6","OKV-53_6_44_6","OKV-53_6_45_6","OKV-53_more_3_6","OKV-53_6_46_6","OKV-53_6_7_6","OKV-53_6_67_6","OKV-53_6_60_6","OKV-53_6_24_6","OKV-53_6_22_6","OKV-53_6_23_6","OKV-53_6_26_6"]],"OKV-54":[["OKV-54_more_1_6","OKV-54_6_1_6","OKV-54_6_3_6"],["OKV-54_phrases_1_6","OKV-54_more_2_6","OKV-54_6_5_6"],["OKV-54_6_2_6","OKV-54_phrases_2_6","OKV-54_6_4_6"]]},units={"OKV-01":606,"OKV-02":77,"OKV-03":80,"OKV-05":78,"OKV-06":83,"OKV-07":82,"OKV-08":98,"OKV-09":82,"OKV-10":80,"OKV-11":81,"OKV-12":78,"OKV-13":91,"OKV-14":673,"OKV-15":93,"OKV-16":93,"OKV-17":87,"OKV-18":97,"OKV-19":95,"OKV-20":87,"OKV-22":89,"OKV-23":89,"OKV-24":85,"OKV-25":108,"OKV-26":102,"OKV-27":89,"OKV-28":93,"OKV-30":679,"OKV-31":103,"OKV-33":94,"OKV-34":81,"OKV-35":81,"OKV-36":79,"OKV-37":82,"OKV-38":82,"OKV-39":629,"OKV-40":83,"OKV-42":80,"OKV-44":86,"OKV-47":86,"OKV-48":83,"OKV-49":86,"OKV-52":657,"OKV-53":680,"OKV-54":103};
+ const roleIndex={"OKV-01":[["OKV-01_more_4_1","OKV-01_1_3_1","OKV-01_1_46_1","OKV-01_1_5_1","OKV-01_1_6_1","OKV-01_1_29_1","OKV-01_1_30_1","OKV-01_1_32_1","OKV-01_1_31_1","OKV-01_1_40_1","OKV-01_1_38_1","OKV-01_1_39_1","OKV-01_1_68_1","OKV-01_1_12_1","OKV-01_1_35_1","OKV-01_1_24_1","OKV-01_1_8_1","OKV-01_1_9_1","OKV-01_1_55_1","OKV-01_1_33_1","OKV-01_1_28_1","OKV-01_1_14_1","OKV-01_1_15_1","OKV-01_1_16_1","OKV-01_1_7_1","OKV-01_1_37_1","OKV-01_1_25_1","OKV-01_1_26_1","OKV-01_1_36_1","OKV-01_1_53_1","OKV-01_1_54_1","OKV-01_1_22_1","OKV-01_1_23_1","OKV-01_1_47_1","OKV-01_1_49_1","OKV-01_1_10_1","OKV-01_1_11_1","OKV-01_more_1_1","OKV-01_phrases_1_1","OKV-01_1_62_1","OKV-01_1_63_1","OKV-01_1_56_1","OKV-01_1_57_1","OKV-01_1_17_1","OKV-01_1_18_1","OKV-01_1_19_1","OKV-01_1_34_1","OKV-01_more_3_1","OKV-01_1_42_1","OKV-01_1_43_1","OKV-01_1_20_1","OKV-01_1_21_1","OKV-01_phrases_2_1","OKV-01_1_66_1","OKV-01_1_67_1","OKV-01_1_58_1","OKV-01_1_59_1","OKV-01_1_50_1"],["OKV-01_1_28_1","OKV-01_1_14_1","OKV-01_1_15_1","OKV-01_1_16_1","OKV-01_1_7_1","OKV-01_1_37_1","OKV-01_1_25_1","OKV-01_1_26_1","OKV-01_1_36_1","OKV-01_1_53_1","OKV-01_1_54_1","OKV-01_1_22_1","OKV-01_1_23_1","OKV-01_1_47_1","OKV-01_1_49_1","OKV-01_1_10_1","OKV-01_1_11_1","OKV-01_more_1_1","OKV-01_phrases_1_1","OKV-01_1_62_1","OKV-01_1_63_1","OKV-01_1_56_1","OKV-01_1_57_1","OKV-01_1_17_1","OKV-01_1_18_1","OKV-01_1_19_1","OKV-01_1_34_1","OKV-01_more_3_1","OKV-01_1_42_1","OKV-01_1_43_1","OKV-01_1_20_1","OKV-01_1_21_1","OKV-01_phrases_2_1","OKV-01_1_66_1","OKV-01_1_67_1","OKV-01_1_58_1","OKV-01_1_59_1","OKV-01_1_50_1","OKV-01_more_4_1","OKV-01_1_3_1","OKV-01_1_46_1","OKV-01_1_5_1","OKV-01_1_6_1","OKV-01_1_29_1","OKV-01_1_30_1","OKV-01_1_32_1","OKV-01_1_31_1","OKV-01_1_40_1","OKV-01_1_38_1","OKV-01_1_39_1","OKV-01_1_68_1","OKV-01_1_12_1","OKV-01_1_35_1","OKV-01_1_24_1","OKV-01_1_8_1","OKV-01_1_9_1","OKV-01_1_55_1","OKV-01_1_33_1"],["OKV-01_phrases_1_1","OKV-01_1_62_1","OKV-01_1_63_1","OKV-01_1_56_1","OKV-01_1_57_1","OKV-01_1_17_1","OKV-01_1_18_1","OKV-01_1_19_1","OKV-01_1_34_1","OKV-01_more_3_1","OKV-01_1_42_1","OKV-01_1_43_1","OKV-01_1_20_1","OKV-01_1_21_1","OKV-01_phrases_2_1","OKV-01_1_66_1","OKV-01_1_67_1","OKV-01_1_58_1","OKV-01_1_59_1","OKV-01_1_50_1","OKV-01_more_4_1","OKV-01_1_3_1","OKV-01_1_46_1","OKV-01_1_5_1","OKV-01_1_6_1","OKV-01_1_29_1","OKV-01_1_30_1","OKV-01_1_32_1","OKV-01_1_31_1","OKV-01_1_40_1","OKV-01_1_38_1","OKV-01_1_39_1","OKV-01_1_68_1","OKV-01_1_12_1","OKV-01_1_35_1","OKV-01_1_24_1","OKV-01_1_8_1","OKV-01_1_9_1","OKV-01_1_55_1","OKV-01_1_33_1","OKV-01_1_28_1","OKV-01_1_14_1","OKV-01_1_15_1","OKV-01_1_16_1","OKV-01_1_7_1","OKV-01_1_37_1","OKV-01_1_25_1","OKV-01_1_26_1","OKV-01_1_36_1","OKV-01_1_53_1","OKV-01_1_54_1","OKV-01_1_22_1","OKV-01_1_23_1","OKV-01_1_47_1","OKV-01_1_49_1","OKV-01_1_10_1","OKV-01_1_11_1","OKV-01_more_1_1"]],"OKV-02":[["OKV-02_more_1_1","OKV-02_more_2_1","OKV-02_phrases_2_1","OKV-02_1_1_1","OKV-02_1_4_1","OKV-02_1_5_1","OKV-02_phrases_1_1","OKV-02_1_2_1","OKV-02_1_3_1"],["OKV-02_1_1_1","OKV-02_1_4_1","OKV-02_1_5_1","OKV-02_phrases_1_1","OKV-02_1_2_1","OKV-02_1_3_1","OKV-02_more_1_1","OKV-02_more_2_1","OKV-02_phrases_2_1"],["OKV-02_phrases_1_1","OKV-02_1_2_1","OKV-02_1_3_1","OKV-02_more_1_1","OKV-02_more_2_1","OKV-02_phrases_2_1","OKV-02_1_1_1","OKV-02_1_4_1","OKV-02_1_5_1"]],"OKV-03":[["OKV-03_plus_1_1","OKV-03_more_2_1","OKV-03_1_5_1","OKV-03_more_1_1","OKV-03_1_1_1","OKV-03_1_4_1","OKV-03_phrases_1_1","OKV-03_1_3_1","OKV-03_phrases_2_1","OKV-03_1_2_1"],["OKV-03_more_1_1","OKV-03_1_1_1","OKV-03_1_4_1","OKV-03_phrases_1_1","OKV-03_1_3_1","OKV-03_phrases_2_1","OKV-03_1_2_1","OKV-03_plus_1_1","OKV-03_more_2_1","OKV-03_1_5_1"],["OKV-03_phrases_1_1","OKV-03_1_3_1","OKV-03_phrases_2_1","OKV-03_1_2_1","OKV-03_plus_1_1","OKV-03_more_2_1","OKV-03_1_5_1","OKV-03_more_1_1","OKV-03_1_1_1","OKV-03_1_4_1"]],"OKV-05":[["OKV-05_phrases_2_1","OKV-05_more_2_1","OKV-05_1_5_1","OKV-05_more_1_1","OKV-05_1_2_1","OKV-05_1_1_1","OKV-05_phrases_1_1","OKV-05_1_3_1","OKV-05_1_4_1"],["OKV-05_more_1_1","OKV-05_1_2_1","OKV-05_1_1_1","OKV-05_phrases_1_1","OKV-05_1_3_1","OKV-05_1_4_1","OKV-05_phrases_2_1","OKV-05_more_2_1","OKV-05_1_5_1"],["OKV-05_phrases_1_1","OKV-05_1_3_1","OKV-05_1_4_1","OKV-05_phrases_2_1","OKV-05_more_2_1","OKV-05_1_5_1","OKV-05_more_1_1","OKV-05_1_2_1","OKV-05_1_1_1"]],"OKV-06":[["OKV-06_1_3_1","OKV-06_plus_1_1","OKV-06_phrases_2_1","OKV-06_more_1_1","OKV-06_1_1_1","OKV-06_1_2_1","OKV-06_1_5_1","OKV-06_phrases_1_1","OKV-06_more_2_1","OKV-06_1_4_1"],["OKV-06_more_1_1","OKV-06_1_1_1","OKV-06_1_2_1","OKV-06_1_5_1","OKV-06_phrases_1_1","OKV-06_more_2_1","OKV-06_1_4_1","OKV-06_1_3_1","OKV-06_plus_1_1","OKV-06_phrases_2_1"],["OKV-06_phrases_1_1","OKV-06_more_2_1","OKV-06_1_4_1","OKV-06_1_3_1","OKV-06_plus_1_1","OKV-06_phrases_2_1","OKV-06_more_1_1","OKV-06_1_1_1","OKV-06_1_2_1","OKV-06_1_5_1"]],"OKV-07":[["OKV-07_t4_feat2","OKV-07_more_2_1","OKV-07_1_5_1","OKV-07_1_1_1","OKV-07_phrases_2_1","OKV-07_1_2_1","OKV-07_phrases_1_1","OKV-07_1_3_1","OKV-07_1_4_1","OKV-07_more_1_1"],["OKV-07_1_1_1","OKV-07_phrases_2_1","OKV-07_1_2_1","OKV-07_phrases_1_1","OKV-07_1_3_1","OKV-07_1_4_1","OKV-07_more_1_1","OKV-07_t4_feat2","OKV-07_more_2_1","OKV-07_1_5_1"],["OKV-07_phrases_1_1","OKV-07_1_3_1","OKV-07_1_4_1","OKV-07_more_1_1","OKV-07_t4_feat2","OKV-07_more_2_1","OKV-07_1_5_1","OKV-07_1_1_1","OKV-07_phrases_2_1","OKV-07_1_2_1"]],"OKV-08":[["OKV-08_more_1_1","OKV-08_1_3_1","OKV-08_1_5_1","OKV-08_1_1_1","OKV-08_1_2_1","OKV-08_1_4_1","OKV-08_phrases_1_1","OKV-08_more_2_1","OKV-08_phrases_2_1"],["OKV-08_1_1_1","OKV-08_1_2_1","OKV-08_1_4_1","OKV-08_phrases_1_1","OKV-08_more_2_1","OKV-08_phrases_2_1","OKV-08_more_1_1","OKV-08_1_3_1","OKV-08_1_5_1"],["OKV-08_phrases_1_1","OKV-08_more_2_1","OKV-08_phrases_2_1","OKV-08_more_1_1","OKV-08_1_3_1","OKV-08_1_5_1","OKV-08_1_1_1","OKV-08_1_2_1","OKV-08_1_4_1"]],"OKV-09":[["OKV-09_more_1_1","OKV-09_1_3_1","OKV-09_1_5_1","OKV-09_1_1_1","OKV-09_more_2_1","OKV-09_phrases_2_1","OKV-09_phrases_1_1","OKV-09_1_2_1","OKV-09_1_4_1","OKV-09_t4_feat2"],["OKV-09_1_1_1","OKV-09_more_2_1","OKV-09_phrases_2_1","OKV-09_phrases_1_1","OKV-09_1_2_1","OKV-09_1_4_1","OKV-09_t4_feat2","OKV-09_more_1_1","OKV-09_1_3_1","OKV-09_1_5_1"],["OKV-09_phrases_1_1","OKV-09_1_2_1","OKV-09_1_4_1","OKV-09_t4_feat2","OKV-09_more_1_1","OKV-09_1_3_1","OKV-09_1_5_1","OKV-09_1_1_1","OKV-09_more_2_1","OKV-09_phrases_2_1"]],"OKV-10":[["OKV-10_more_1_1","OKV-10_1_3_1","OKV-10_1_5_1","OKV-10_1_2_1","OKV-10_1_4_1","OKV-10_phrases_2_1","OKV-10_phrases_1_1","OKV-10_more_2_1","OKV-10_1_1_1"],["OKV-10_1_2_1","OKV-10_1_4_1","OKV-10_phrases_2_1","OKV-10_phrases_1_1","OKV-10_more_2_1","OKV-10_1_1_1","OKV-10_more_1_1","OKV-10_1_3_1","OKV-10_1_5_1"],["OKV-10_phrases_1_1","OKV-10_more_2_1","OKV-10_1_1_1","OKV-10_more_1_1","OKV-10_1_3_1","OKV-10_1_5_1","OKV-10_1_2_1","OKV-10_1_4_1","OKV-10_phrases_2_1"]],"OKV-11":[["OKV-11_more_1_1","OKV-11_1_2_1","OKV-11_1_3_1","OKV-11_phrases_1_1","OKV-11_phrases_2_1","OKV-11_1_4_1","OKV-11_plus_1_1","OKV-11_1_5_1","OKV-11_1_1_1","OKV-11_more_2_1"],["OKV-11_phrases_1_1","OKV-11_phrases_2_1","OKV-11_1_4_1","OKV-11_plus_1_1","OKV-11_1_5_1","OKV-11_1_1_1","OKV-11_more_2_1","OKV-11_more_1_1","OKV-11_1_2_1","OKV-11_1_3_1"],["OKV-11_1_5_1","OKV-11_1_1_1","OKV-11_more_2_1","OKV-11_more_1_1","OKV-11_1_2_1","OKV-11_1_3_1","OKV-11_phrases_1_1","OKV-11_phrases_2_1","OKV-11_1_4_1","OKV-11_plus_1_1"]],"OKV-12":[["OKV-12_more_1_1","OKV-12_1_5_1","OKV-12_phrases_2_1","OKV-12_1_1_1","OKV-12_1_3_1","OKV-12_1_4_1","OKV-12_phrases_1_1","OKV-12_1_2_1","OKV-12_more_2_1"],["OKV-12_1_1_1","OKV-12_1_3_1","OKV-12_1_4_1","OKV-12_phrases_1_1","OKV-12_1_2_1","OKV-12_more_2_1","OKV-12_more_1_1","OKV-12_1_5_1","OKV-12_phrases_2_1"],["OKV-12_phrases_1_1","OKV-12_1_2_1","OKV-12_more_2_1","OKV-12_more_1_1","OKV-12_1_5_1","OKV-12_phrases_2_1","OKV-12_1_1_1","OKV-12_1_3_1","OKV-12_1_4_1"]],"OKV-13":[["OKV-13_2_1_2","OKV-13_2_5_2","OKV-13_plus_1_2","OKV-13_more_1_2","OKV-13_more_2_2","OKV-13_2_2_2","OKV-13_phrases_1_2","OKV-13_2_3_2","OKV-13_2_4_2"],["OKV-13_more_1_2","OKV-13_more_2_2","OKV-13_2_2_2","OKV-13_phrases_1_2","OKV-13_2_3_2","OKV-13_2_4_2","OKV-13_2_1_2","OKV-13_2_5_2","OKV-13_plus_1_2"],["OKV-13_phrases_1_2","OKV-13_2_3_2","OKV-13_2_4_2","OKV-13_2_1_2","OKV-13_2_5_2","OKV-13_plus_1_2","OKV-13_more_1_2","OKV-13_more_2_2","OKV-13_2_2_2"]],"OKV-14":[["OKV-14_more_1_2","OKV-14_2_19_2","OKV-14_2_18_2","OKV-14_2_4_2","OKV-14_2_5_2","OKV-14_2_39_2","OKV-14_2_29_2","OKV-14_2_31_2","OKV-14_2_27_2","OKV-14_2_58_2","OKV-14_2_12_2","OKV-14_2_53_2","OKV-14_2_16_2","OKV-14_2_56_2","OKV-14_2_68_2","OKV-14_2_37_2","OKV-14_2_38_2","OKV-14_2_33_2","OKV-14_2_11_2","OKV-14_2_48_2","OKV-14_2_49_2","OKV-14_2_28_2","OKV-14_2_32_2","OKV-14_2_67_2","OKV-14_2_41_2","OKV-14_2_42_2","OKV-14_2_52_2","OKV-14_2_51_2","OKV-14_2_14_2","OKV-14_2_6_2","OKV-14_2_43_2","OKV-14_2_25_2","OKV-14_2_26_2","OKV-14_2_21_2","OKV-14_2_65_2","OKV-14_phrases_1_2","OKV-14_2_34_2","OKV-14_2_64_2","OKV-14_2_20_2","OKV-14_2_17_2","OKV-14_2_50_2","OKV-14_2_22_2","OKV-14_more_3_2","OKV-14_phrases_2_2","OKV-14_2_9_2","OKV-14_2_46_2","OKV-14_2_47_2","OKV-14_2_55_2","OKV-14_more_4_2","OKV-14_2_61_2","OKV-14_2_59_2","OKV-14_2_35_2","OKV-14_2_36_2"],["OKV-14_2_33_2","OKV-14_2_11_2","OKV-14_2_48_2","OKV-14_2_49_2","OKV-14_2_28_2","OKV-14_2_32_2","OKV-14_2_67_2","OKV-14_2_41_2","OKV-14_2_42_2","OKV-14_2_52_2","OKV-14_2_51_2","OKV-14_2_14_2","OKV-14_2_6_2","OKV-14_2_43_2","OKV-14_2_25_2","OKV-14_2_26_2","OKV-14_2_21_2","OKV-14_2_65_2","OKV-14_phrases_1_2","OKV-14_2_34_2","OKV-14_2_64_2","OKV-14_2_20_2","OKV-14_2_17_2","OKV-14_2_50_2","OKV-14_2_22_2","OKV-14_more_3_2","OKV-14_phrases_2_2","OKV-14_2_9_2","OKV-14_2_46_2","OKV-14_2_47_2","OKV-14_2_55_2","OKV-14_more_4_2","OKV-14_2_61_2","OKV-14_2_59_2","OKV-14_2_35_2","OKV-14_2_36_2","OKV-14_more_1_2","OKV-14_2_19_2","OKV-14_2_18_2","OKV-14_2_4_2","OKV-14_2_5_2","OKV-14_2_39_2","OKV-14_2_29_2","OKV-14_2_31_2","OKV-14_2_27_2","OKV-14_2_58_2","OKV-14_2_12_2","OKV-14_2_53_2","OKV-14_2_16_2","OKV-14_2_56_2","OKV-14_2_68_2","OKV-14_2_37_2","OKV-14_2_38_2"],["OKV-14_phrases_1_2","OKV-14_2_34_2","OKV-14_2_64_2","OKV-14_2_20_2","OKV-14_2_17_2","OKV-14_2_50_2","OKV-14_2_22_2","OKV-14_more_3_2","OKV-14_phrases_2_2","OKV-14_2_9_2","OKV-14_2_46_2","OKV-14_2_47_2","OKV-14_2_55_2","OKV-14_more_4_2","OKV-14_2_61_2","OKV-14_2_59_2","OKV-14_2_35_2","OKV-14_2_36_2","OKV-14_more_1_2","OKV-14_2_19_2","OKV-14_2_18_2","OKV-14_2_4_2","OKV-14_2_5_2","OKV-14_2_39_2","OKV-14_2_29_2","OKV-14_2_31_2","OKV-14_2_27_2","OKV-14_2_58_2","OKV-14_2_12_2","OKV-14_2_53_2","OKV-14_2_16_2","OKV-14_2_56_2","OKV-14_2_68_2","OKV-14_2_37_2","OKV-14_2_38_2","OKV-14_2_33_2","OKV-14_2_11_2","OKV-14_2_48_2","OKV-14_2_49_2","OKV-14_2_28_2","OKV-14_2_32_2","OKV-14_2_67_2","OKV-14_2_41_2","OKV-14_2_42_2","OKV-14_2_52_2","OKV-14_2_51_2","OKV-14_2_14_2","OKV-14_2_6_2","OKV-14_2_43_2","OKV-14_2_25_2","OKV-14_2_26_2","OKV-14_2_21_2","OKV-14_2_65_2"]],"OKV-15":[["OKV-15_more_1_2","OKV-15_2_5_2","OKV-15_2_4_2","OKV-15_2_1_2","OKV-15_2_2_2","OKV-15_phrases_2_2","OKV-15_phrases_1_2","OKV-15_2_3_2","OKV-15_more_2_2"],["OKV-15_2_1_2","OKV-15_2_2_2","OKV-15_phrases_2_2","OKV-15_phrases_1_2","OKV-15_2_3_2","OKV-15_more_2_2","OKV-15_more_1_2","OKV-15_2_5_2","OKV-15_2_4_2"],["OKV-15_phrases_1_2","OKV-15_2_3_2","OKV-15_more_2_2","OKV-15_more_1_2","OKV-15_2_5_2","OKV-15_2_4_2","OKV-15_2_1_2","OKV-15_2_2_2","OKV-15_phrases_2_2"]],"OKV-16":[["OKV-16_more_1_2","OKV-16_more_2_2","OKV-16_2_5_2","OKV-16_2_2_2","OKV-16_2_3_2","OKV-16_2_1_2","OKV-16_phrases_1_2","OKV-16_2_4_2","OKV-16_phrases_2_2"],["OKV-16_2_2_2","OKV-16_2_3_2","OKV-16_2_1_2","OKV-16_phrases_1_2","OKV-16_2_4_2","OKV-16_phrases_2_2","OKV-16_more_1_2","OKV-16_more_2_2","OKV-16_2_5_2"],["OKV-16_phrases_1_2","OKV-16_2_4_2","OKV-16_phrases_2_2","OKV-16_more_1_2","OKV-16_more_2_2","OKV-16_2_5_2","OKV-16_2_2_2","OKV-16_2_3_2","OKV-16_2_1_2"]],"OKV-17":[["OKV-17_more_1_2","OKV-17_plus_1_2","OKV-17_phrases_2_2","OKV-17_2_1_2","OKV-17_2_3_2","OKV-17_2_2_2","OKV-17_phrases_1_2","OKV-17_more_2_2","OKV-17_2_4_2"],["OKV-17_2_1_2","OKV-17_2_3_2","OKV-17_2_2_2","OKV-17_phrases_1_2","OKV-17_more_2_2","OKV-17_2_4_2","OKV-17_more_1_2","OKV-17_plus_1_2","OKV-17_phrases_2_2"],["OKV-17_phrases_1_2","OKV-17_more_2_2","OKV-17_2_4_2","OKV-17_more_1_2","OKV-17_plus_1_2","OKV-17_phrases_2_2","OKV-17_2_1_2","OKV-17_2_3_2","OKV-17_2_2_2"]],"OKV-18":[["OKV-18_more_1_2","OKV-18_2_2_2","OKV-18_2_5_2","OKV-18_2_1_2","OKV-18_more_2_2","OKV-18_phrases_2_2","OKV-18_phrases_1_2","OKV-18_2_4_2","OKV-18_2_3_2"],["OKV-18_2_1_2","OKV-18_more_2_2","OKV-18_phrases_2_2","OKV-18_phrases_1_2","OKV-18_2_4_2","OKV-18_2_3_2","OKV-18_more_1_2","OKV-18_2_2_2","OKV-18_2_5_2"],["OKV-18_phrases_1_2","OKV-18_2_4_2","OKV-18_2_3_2","OKV-18_more_1_2","OKV-18_2_2_2","OKV-18_2_5_2","OKV-18_2_1_2","OKV-18_more_2_2","OKV-18_phrases_2_2"]],"OKV-19":[["OKV-19_more_1_2","OKV-19_2_5_2","OKV-19_2_3_2","OKV-19_2_1_2","OKV-19_2_2_2","OKV-19_more_2_2","OKV-19_phrases_1_2","OKV-19_2_4_2","OKV-19_phrases_2_2"],["OKV-19_2_1_2","OKV-19_2_2_2","OKV-19_more_2_2","OKV-19_phrases_1_2","OKV-19_2_4_2","OKV-19_phrases_2_2","OKV-19_more_1_2","OKV-19_2_5_2","OKV-19_2_3_2"],["OKV-19_phrases_1_2","OKV-19_2_4_2","OKV-19_phrases_2_2","OKV-19_more_1_2","OKV-19_2_5_2","OKV-19_2_3_2","OKV-19_2_1_2","OKV-19_2_2_2","OKV-19_more_2_2"]],"OKV-20":[["OKV-20_more_1_2","OKV-20_2_4_2","OKV-20_2_5_2","OKV-20_plus_1_2","OKV-20_more_2_2","OKV-20_phrases_2_2","OKV-20_phrases_1_2","OKV-20_2_2_2","OKV-20_2_1_2"],["OKV-20_plus_1_2","OKV-20_more_2_2","OKV-20_phrases_2_2","OKV-20_phrases_1_2","OKV-20_2_2_2","OKV-20_2_1_2","OKV-20_more_1_2","OKV-20_2_4_2","OKV-20_2_5_2"],["OKV-20_phrases_1_2","OKV-20_2_2_2","OKV-20_2_1_2","OKV-20_more_1_2","OKV-20_2_4_2","OKV-20_2_5_2","OKV-20_plus_1_2","OKV-20_more_2_2","OKV-20_phrases_2_2"]],"OKV-22":[["OKV-22_more_1_2","OKV-22_2_4_2","OKV-22_2_5_2","OKV-22_phrases_1_2","OKV-22_more_2_2","OKV-22_2_3_2","OKV-22_2_1_2","OKV-22_2_2_2","OKV-22_phrases_2_2"],["OKV-22_phrases_1_2","OKV-22_more_2_2","OKV-22_2_3_2","OKV-22_2_1_2","OKV-22_2_2_2","OKV-22_phrases_2_2","OKV-22_more_1_2","OKV-22_2_4_2","OKV-22_2_5_2"],["OKV-22_2_1_2","OKV-22_2_2_2","OKV-22_phrases_2_2","OKV-22_more_1_2","OKV-22_2_4_2","OKV-22_2_5_2","OKV-22_phrases_1_2","OKV-22_more_2_2","OKV-22_2_3_2"]],"OKV-23":[["OKV-23_more_1_3","OKV-23_3_2_3","OKV-23_3_5_3","OKV-23_more_2_3","OKV-23_3_3_3","OKV-23_phrases_2_3","OKV-23_phrases_1_3","OKV-23_3_4_3"],["OKV-23_more_2_3","OKV-23_3_3_3","OKV-23_phrases_2_3","OKV-23_phrases_1_3","OKV-23_3_4_3","OKV-23_more_1_3","OKV-23_3_2_3","OKV-23_3_5_3"],["OKV-23_phrases_1_3","OKV-23_3_4_3","OKV-23_more_1_3","OKV-23_3_2_3","OKV-23_3_5_3","OKV-23_more_2_3","OKV-23_3_3_3","OKV-23_phrases_2_3"]],"OKV-24":[["OKV-24_more_1_3","OKV-24_more_2_3","OKV-24_3_4_3","OKV-24_3_1_3","OKV-24_3_2_3","OKV-24_phrases_2_3","OKV-24_phrases_1_3","OKV-24_3_3_3","OKV-24_plus_1_3"],["OKV-24_3_1_3","OKV-24_3_2_3","OKV-24_phrases_2_3","OKV-24_phrases_1_3","OKV-24_3_3_3","OKV-24_plus_1_3","OKV-24_more_1_3","OKV-24_more_2_3","OKV-24_3_4_3"],["OKV-24_phrases_1_3","OKV-24_3_3_3","OKV-24_plus_1_3","OKV-24_more_1_3","OKV-24_more_2_3","OKV-24_3_4_3","OKV-24_3_1_3","OKV-24_3_2_3","OKV-24_phrases_2_3"]],"OKV-25":[["OKV-25_more_1_3","OKV-25_3_2_3","OKV-25_3_5_3","OKV-25_3_3_3","OKV-25_3_1_3","OKV-25_phrases_2_3","OKV-25_phrases_1_3","OKV-25_more_2_3","OKV-25_3_4_3"],["OKV-25_3_3_3","OKV-25_3_1_3","OKV-25_phrases_2_3","OKV-25_phrases_1_3","OKV-25_more_2_3","OKV-25_3_4_3","OKV-25_more_1_3","OKV-25_3_2_3","OKV-25_3_5_3"],["OKV-25_phrases_1_3","OKV-25_more_2_3","OKV-25_3_4_3","OKV-25_more_1_3","OKV-25_3_2_3","OKV-25_3_5_3","OKV-25_3_3_3","OKV-25_3_1_3","OKV-25_phrases_2_3"]],"OKV-26":[["OKV-26_more_1_3","OKV-26_3_2_3","OKV-26_3_3_3","OKV-26_3_4_3","OKV-26_t3_feat1","OKV-26_3_5_3","OKV-26_t7_life","OKV-26_phrases_1_3","OKV-26_more_2_3","OKV-26_phrases_2_3"],["OKV-26_t3_feat1","OKV-26_3_5_3","OKV-26_t7_life","OKV-26_phrases_1_3","OKV-26_more_2_3","OKV-26_phrases_2_3","OKV-26_more_1_3","OKV-26_3_2_3","OKV-26_3_3_3","OKV-26_3_4_3"],["OKV-26_phrases_1_3","OKV-26_more_2_3","OKV-26_phrases_2_3","OKV-26_more_1_3","OKV-26_3_2_3","OKV-26_3_3_3","OKV-26_3_4_3","OKV-26_t3_feat1","OKV-26_3_5_3","OKV-26_t7_life"]],"OKV-27":[["OKV-27_more_1_3","OKV-27_more_2_3","OKV-27_3_3_3","OKV-27_3_1_3","OKV-27_3_5_3","OKV-27_phrases_2_3","OKV-27_phrases_1_3","OKV-27_3_2_3","OKV-27_3_4_3"],["OKV-27_3_1_3","OKV-27_3_5_3","OKV-27_phrases_2_3","OKV-27_phrases_1_3","OKV-27_3_2_3","OKV-27_3_4_3","OKV-27_more_1_3","OKV-27_more_2_3","OKV-27_3_3_3"],["OKV-27_phrases_1_3","OKV-27_3_2_3","OKV-27_3_4_3","OKV-27_more_1_3","OKV-27_more_2_3","OKV-27_3_3_3","OKV-27_3_1_3","OKV-27_3_5_3","OKV-27_phrases_2_3"]],"OKV-28":[["OKV-28_more_1_3","OKV-28_3_4_3","OKV-28_3_5_3","OKV-28_3_1_3","OKV-28_more_2_3","OKV-28_phrases_2_3","OKV-28_phrases_1_3","OKV-28_3_2_3","OKV-28_3_3_3"],["OKV-28_3_1_3","OKV-28_more_2_3","OKV-28_phrases_2_3","OKV-28_phrases_1_3","OKV-28_3_2_3","OKV-28_3_3_3","OKV-28_more_1_3","OKV-28_3_4_3","OKV-28_3_5_3"],["OKV-28_phrases_1_3","OKV-28_3_2_3","OKV-28_3_3_3","OKV-28_more_1_3","OKV-28_3_4_3","OKV-28_3_5_3","OKV-28_3_1_3","OKV-28_more_2_3","OKV-28_phrases_2_3"]],"OKV-30":[["OKV-30_more_1_3","OKV-30_3_58_3","OKV-30_3_37_3","OKV-30_3_11_3","OKV-30_3_19_3","OKV-30_3_22_3","OKV-30_3_24_3","OKV-30_3_20_3","OKV-30_3_21_3","OKV-30_3_33_3","OKV-30_3_32_3","OKV-30_3_30_3","OKV-30_3_49_3","OKV-30_3_4_3","OKV-30_3_53_3","OKV-30_3_52_3","OKV-30_3_62_3","OKV-30_3_16_3","OKV-30_3_29_3","OKV-30_more_2_3","OKV-30_3_12_3","OKV-30_3_14_3","OKV-30_3_15_3","OKV-30_3_47_3","OKV-30_3_46_3","OKV-30_3_18_3","OKV-30_3_42_3","OKV-30_3_44_3","OKV-30_3_7_3","OKV-30_3_8_3","OKV-30_3_9_3","OKV-30_more_3_3","OKV-30_3_35_3","OKV-30_3_60_3","OKV-30_3_63_3","OKV-30_3_64_3","OKV-30_3_26_3","OKV-30_phrases_1_3","OKV-30_3_57_3","OKV-30_3_59_3","OKV-30_3_38_3","OKV-30_3_51_3","OKV-30_3_48_3","OKV-30_more_4_3","OKV-30_3_13_3","OKV-30_3_23_3","OKV-30_3_54_3","OKV-30_3_55_3","OKV-30_3_56_3","OKV-30_3_10_3","OKV-30_3_36_3","OKV-30_3_5_3","OKV-30_3_31_3","OKV-30_3_68_3","OKV-30_3_25_3"],["OKV-30_more_2_3","OKV-30_3_12_3","OKV-30_3_14_3","OKV-30_3_15_3","OKV-30_3_47_3","OKV-30_3_46_3","OKV-30_3_18_3","OKV-30_3_42_3","OKV-30_3_44_3","OKV-30_3_7_3","OKV-30_3_8_3","OKV-30_3_9_3","OKV-30_more_3_3","OKV-30_3_35_3","OKV-30_3_60_3","OKV-30_3_63_3","OKV-30_3_64_3","OKV-30_3_26_3","OKV-30_phrases_1_3","OKV-30_3_57_3","OKV-30_3_59_3","OKV-30_3_38_3","OKV-30_3_51_3","OKV-30_3_48_3","OKV-30_more_4_3","OKV-30_3_13_3","OKV-30_3_23_3","OKV-30_3_54_3","OKV-30_3_55_3","OKV-30_3_56_3","OKV-30_3_10_3","OKV-30_3_36_3","OKV-30_3_5_3","OKV-30_3_31_3","OKV-30_3_68_3","OKV-30_3_25_3","OKV-30_more_1_3","OKV-30_3_58_3","OKV-30_3_37_3","OKV-30_3_11_3","OKV-30_3_19_3","OKV-30_3_22_3","OKV-30_3_24_3","OKV-30_3_20_3","OKV-30_3_21_3","OKV-30_3_33_3","OKV-30_3_32_3","OKV-30_3_30_3","OKV-30_3_49_3","OKV-30_3_4_3","OKV-30_3_53_3","OKV-30_3_52_3","OKV-30_3_62_3","OKV-30_3_16_3","OKV-30_3_29_3"],["OKV-30_phrases_1_3","OKV-30_3_57_3","OKV-30_3_59_3","OKV-30_3_38_3","OKV-30_3_51_3","OKV-30_3_48_3","OKV-30_more_4_3","OKV-30_3_13_3","OKV-30_3_23_3","OKV-30_3_54_3","OKV-30_3_55_3","OKV-30_3_56_3","OKV-30_3_10_3","OKV-30_3_36_3","OKV-30_3_5_3","OKV-30_3_31_3","OKV-30_3_68_3","OKV-30_3_25_3","OKV-30_more_1_3","OKV-30_3_58_3","OKV-30_3_37_3","OKV-30_3_11_3","OKV-30_3_19_3","OKV-30_3_22_3","OKV-30_3_24_3","OKV-30_3_20_3","OKV-30_3_21_3","OKV-30_3_33_3","OKV-30_3_32_3","OKV-30_3_30_3","OKV-30_3_49_3","OKV-30_3_4_3","OKV-30_3_53_3","OKV-30_3_52_3","OKV-30_3_62_3","OKV-30_3_16_3","OKV-30_3_29_3","OKV-30_more_2_3","OKV-30_3_12_3","OKV-30_3_14_3","OKV-30_3_15_3","OKV-30_3_47_3","OKV-30_3_46_3","OKV-30_3_18_3","OKV-30_3_42_3","OKV-30_3_44_3","OKV-30_3_7_3","OKV-30_3_8_3","OKV-30_3_9_3","OKV-30_more_3_3","OKV-30_3_35_3","OKV-30_3_60_3","OKV-30_3_63_3","OKV-30_3_64_3","OKV-30_3_26_3"]],"OKV-31":[["OKV-31_more_1_3","OKV-31_more_2_3","OKV-31_3_2_3","OKV-31_3_1_3","OKV-31_3_3_3","OKV-31_3_5_3","OKV-31_phrases_1_3","OKV-31_3_4_3","OKV-31_phrases_2_3"],["OKV-31_3_1_3","OKV-31_3_3_3","OKV-31_3_5_3","OKV-31_phrases_1_3","OKV-31_3_4_3","OKV-31_phrases_2_3","OKV-31_more_1_3","OKV-31_more_2_3","OKV-31_3_2_3"],["OKV-31_phrases_1_3","OKV-31_3_4_3","OKV-31_phrases_2_3","OKV-31_more_1_3","OKV-31_more_2_3","OKV-31_3_2_3","OKV-31_3_1_3","OKV-31_3_3_3","OKV-31_3_5_3"]],"OKV-33":[["OKV-33_more_1_3","OKV-33_3_3_3","OKV-33_phrases_2_3","OKV-33_more_2_3","OKV-33_3_4_3","OKV-33_3_2_3","OKV-33_phrases_1_3","OKV-33_3_1_3","OKV-33_3_5_3"],["OKV-33_more_2_3","OKV-33_3_4_3","OKV-33_3_2_3","OKV-33_phrases_1_3","OKV-33_3_1_3","OKV-33_3_5_3","OKV-33_more_1_3","OKV-33_3_3_3","OKV-33_phrases_2_3"],["OKV-33_phrases_1_3","OKV-33_3_1_3","OKV-33_3_5_3","OKV-33_more_1_3","OKV-33_3_3_3","OKV-33_phrases_2_3","OKV-33_more_2_3","OKV-33_3_4_3","OKV-33_3_2_3"]],"OKV-34":[["OKV-34_more_1_4","OKV-34_4_1_4","OKV-34_4_4_4","OKV-34_more_2_4","OKV-34_4_3_4","OKV-34_plus_1_4","OKV-34_phrases_1_4","OKV-34_4_2_4","OKV-34_phrases_2_4"],["OKV-34_more_2_4","OKV-34_4_3_4","OKV-34_plus_1_4","OKV-34_phrases_1_4","OKV-34_4_2_4","OKV-34_phrases_2_4","OKV-34_more_1_4","OKV-34_4_1_4","OKV-34_4_4_4"],["OKV-34_phrases_1_4","OKV-34_4_2_4","OKV-34_phrases_2_4","OKV-34_more_1_4","OKV-34_4_1_4","OKV-34_4_4_4","OKV-34_more_2_4","OKV-34_4_3_4","OKV-34_plus_1_4"]],"OKV-35":[["OKV-35_more_1_4","OKV-35_4_5_4","OKV-35_4_2_4","OKV-35_4_1_4","OKV-35_4_3_4","OKV-35_phrases_2_4","OKV-35_phrases_1_4","OKV-35_more_2_4","OKV-35_4_4_4"],["OKV-35_4_1_4","OKV-35_4_3_4","OKV-35_phrases_2_4","OKV-35_phrases_1_4","OKV-35_more_2_4","OKV-35_4_4_4","OKV-35_more_1_4","OKV-35_4_5_4","OKV-35_4_2_4"],["OKV-35_phrases_1_4","OKV-35_more_2_4","OKV-35_4_4_4","OKV-35_more_1_4","OKV-35_4_5_4","OKV-35_4_2_4","OKV-35_4_1_4","OKV-35_4_3_4","OKV-35_phrases_2_4"]],"OKV-36":[["OKV-36_more_1_4","OKV-36_4_4_4","OKV-36_4_5_4","OKV-36_plus_1_4","OKV-36_4_3_4","OKV-36_phrases_2_4","OKV-36_phrases_1_4","OKV-36_4_2_4","OKV-36_more_2_4"],["OKV-36_plus_1_4","OKV-36_4_3_4","OKV-36_phrases_2_4","OKV-36_phrases_1_4","OKV-36_4_2_4","OKV-36_more_2_4","OKV-36_more_1_4","OKV-36_4_4_4","OKV-36_4_5_4"],["OKV-36_phrases_1_4","OKV-36_4_2_4","OKV-36_more_2_4","OKV-36_more_1_4","OKV-36_4_4_4","OKV-36_4_5_4","OKV-36_plus_1_4","OKV-36_4_3_4","OKV-36_phrases_2_4"]],"OKV-37":[["OKV-37_t1_intro","OKV-37_more_2_4","OKV-37_phrases_2_4","OKV-37_4_1_4","OKV-37_4_2_4","OKV-37_4_5_4","OKV-37_phrases_1_4","OKV-37_4_3_4"],["OKV-37_4_1_4","OKV-37_4_2_4","OKV-37_4_5_4","OKV-37_phrases_1_4","OKV-37_4_3_4","OKV-37_t1_intro","OKV-37_more_2_4","OKV-37_phrases_2_4"],["OKV-37_phrases_1_4","OKV-37_4_3_4","OKV-37_t1_intro","OKV-37_more_2_4","OKV-37_phrases_2_4","OKV-37_4_1_4","OKV-37_4_2_4","OKV-37_4_5_4"]],"OKV-38":[["OKV-38_more_1_4","OKV-38_phrases_2_4","OKV-38_4_3_4","OKV-38_4_4_4","OKV-38_4_2_4","OKV-38_phrases_1_4","OKV-38_more_2_4","OKV-38_4_5_4"],["OKV-38_4_4_4","OKV-38_4_2_4","OKV-38_phrases_1_4","OKV-38_more_2_4","OKV-38_4_5_4","OKV-38_more_1_4","OKV-38_phrases_2_4","OKV-38_4_3_4"],["OKV-38_phrases_1_4","OKV-38_more_2_4","OKV-38_4_5_4","OKV-38_more_1_4","OKV-38_phrases_2_4","OKV-38_4_3_4","OKV-38_4_4_4","OKV-38_4_2_4"]],"OKV-39":[["OKV-39_more_1_4","OKV-39_4_64_4","OKV-39_4_8_4","OKV-39_4_4_4","OKV-39_4_53_4","OKV-39_4_54_4","OKV-39_4_3_4","OKV-39_4_57_4","OKV-39_4_20_4","OKV-39_4_22_4","OKV-39_4_19_4","OKV-39_4_13_4","OKV-39_4_63_4","OKV-39_4_67_4","OKV-39_4_29_4","OKV-39_4_31_4","OKV-39_4_21_4","OKV-39_4_5_4","OKV-39_more_2_4","OKV-39_4_15_4","OKV-39_4_16_4","OKV-39_4_18_4","OKV-39_4_58_4","OKV-39_4_59_4","OKV-39_4_60_4","OKV-39_4_52_4","OKV-39_4_10_4","OKV-39_4_9_4","OKV-39_4_41_4","OKV-39_4_46_4","OKV-39_4_62_4","OKV-39_4_37_4","OKV-39_4_6_4","OKV-39_4_7_4","OKV-39_4_35_4","OKV-39_phrases_2_4","OKV-39_4_26_4","OKV-39_4_28_4","OKV-39_4_65_4","OKV-39_more_4_4","OKV-39_4_45_4","OKV-39_4_48_4","OKV-39_4_49_4","OKV-39_4_50_4","OKV-39_4_51_4","OKV-39_4_11_4","OKV-39_4_12_4","OKV-39_4_39_4","OKV-39_4_43_4","OKV-39_4_44_4","OKV-39_4_33_4","OKV-39_more_3_4"],["OKV-39_4_5_4","OKV-39_more_2_4","OKV-39_4_15_4","OKV-39_4_16_4","OKV-39_4_18_4","OKV-39_4_58_4","OKV-39_4_59_4","OKV-39_4_60_4","OKV-39_4_52_4","OKV-39_4_10_4","OKV-39_4_9_4","OKV-39_4_41_4","OKV-39_4_46_4","OKV-39_4_62_4","OKV-39_4_37_4","OKV-39_4_6_4","OKV-39_4_7_4","OKV-39_4_35_4","OKV-39_phrases_2_4","OKV-39_4_26_4","OKV-39_4_28_4","OKV-39_4_65_4","OKV-39_more_4_4","OKV-39_4_45_4","OKV-39_4_48_4","OKV-39_4_49_4","OKV-39_4_50_4","OKV-39_4_51_4","OKV-39_4_11_4","OKV-39_4_12_4","OKV-39_4_39_4","OKV-39_4_43_4","OKV-39_4_44_4","OKV-39_4_33_4","OKV-39_more_3_4","OKV-39_more_1_4","OKV-39_4_64_4","OKV-39_4_8_4","OKV-39_4_4_4","OKV-39_4_53_4","OKV-39_4_54_4","OKV-39_4_3_4","OKV-39_4_57_4","OKV-39_4_20_4","OKV-39_4_22_4","OKV-39_4_19_4","OKV-39_4_13_4","OKV-39_4_63_4","OKV-39_4_67_4","OKV-39_4_29_4","OKV-39_4_31_4","OKV-39_4_21_4"],["OKV-39_4_35_4","OKV-39_phrases_2_4","OKV-39_4_26_4","OKV-39_4_28_4","OKV-39_4_65_4","OKV-39_more_4_4","OKV-39_4_45_4","OKV-39_4_48_4","OKV-39_4_49_4","OKV-39_4_50_4","OKV-39_4_51_4","OKV-39_4_11_4","OKV-39_4_12_4","OKV-39_4_39_4","OKV-39_4_43_4","OKV-39_4_44_4","OKV-39_4_33_4","OKV-39_more_3_4","OKV-39_more_1_4","OKV-39_4_64_4","OKV-39_4_8_4","OKV-39_4_4_4","OKV-39_4_53_4","OKV-39_4_54_4","OKV-39_4_3_4","OKV-39_4_57_4","OKV-39_4_20_4","OKV-39_4_22_4","OKV-39_4_19_4","OKV-39_4_13_4","OKV-39_4_63_4","OKV-39_4_67_4","OKV-39_4_29_4","OKV-39_4_31_4","OKV-39_4_21_4","OKV-39_4_5_4","OKV-39_more_2_4","OKV-39_4_15_4","OKV-39_4_16_4","OKV-39_4_18_4","OKV-39_4_58_4","OKV-39_4_59_4","OKV-39_4_60_4","OKV-39_4_52_4","OKV-39_4_10_4","OKV-39_4_9_4","OKV-39_4_41_4","OKV-39_4_46_4","OKV-39_4_62_4","OKV-39_4_37_4","OKV-39_4_6_4","OKV-39_4_7_4"]],"OKV-40":[["OKV-40_more_1_4","OKV-40_4_2_4","OKV-40_4_5_4","OKV-40_4_1_4","OKV-40_4_3_4","OKV-40_phrases_2_4","OKV-40_phrases_1_4","OKV-40_more_2_4","OKV-40_4_4_4"],["OKV-40_4_1_4","OKV-40_4_3_4","OKV-40_phrases_2_4","OKV-40_phrases_1_4","OKV-40_more_2_4","OKV-40_4_4_4","OKV-40_more_1_4","OKV-40_4_2_4","OKV-40_4_5_4"],["OKV-40_phrases_1_4","OKV-40_more_2_4","OKV-40_4_4_4","OKV-40_more_1_4","OKV-40_4_2_4","OKV-40_4_5_4","OKV-40_4_1_4","OKV-40_4_3_4","OKV-40_phrases_2_4"]],"OKV-42":[["OKV-42_phrases_2_4","OKV-42_4_4_4","OKV-42_4_5_4","OKV-42_4_2_4","OKV-42_4_1_4","OKV-42_more_2_4","OKV-42_phrases_1_4","OKV-42_4_3_4","OKV-42_plus_1_4"],["OKV-42_4_2_4","OKV-42_4_1_4","OKV-42_more_2_4","OKV-42_phrases_1_4","OKV-42_4_3_4","OKV-42_plus_1_4","OKV-42_phrases_2_4","OKV-42_4_4_4","OKV-42_4_5_4"],["OKV-42_phrases_1_4","OKV-42_4_3_4","OKV-42_plus_1_4","OKV-42_phrases_2_4","OKV-42_4_4_4","OKV-42_4_5_4","OKV-42_4_2_4","OKV-42_4_1_4","OKV-42_more_2_4"]],"OKV-44":[["OKV-44_more_1_4","OKV-44_4_2_4","OKV-44_4_4_4","OKV-44_4_1_4","OKV-44_4_5_4","OKV-44_phrases_2_4","OKV-44_more_2_4","OKV-44_4_3_4","OKV-44_plus_1_4"],["OKV-44_4_1_4","OKV-44_4_5_4","OKV-44_phrases_2_4","OKV-44_more_2_4","OKV-44_4_3_4","OKV-44_plus_1_4","OKV-44_more_1_4","OKV-44_4_2_4","OKV-44_4_4_4"],["OKV-44_more_2_4","OKV-44_4_3_4","OKV-44_plus_1_4","OKV-44_more_1_4","OKV-44_4_2_4","OKV-44_4_4_4","OKV-44_4_1_4","OKV-44_4_5_4","OKV-44_phrases_2_4"]],"OKV-47":[["OKV-47_more_1_5","OKV-47_5_3_5","OKV-47_5_5_5","OKV-47_5_1_5","OKV-47_5_2_5","OKV-47_more_2_5","OKV-47_phrases_1_5","OKV-47_phrases_2_5","OKV-47_plus_1_5"],["OKV-47_5_1_5","OKV-47_5_2_5","OKV-47_more_2_5","OKV-47_phrases_1_5","OKV-47_phrases_2_5","OKV-47_plus_1_5","OKV-47_more_1_5","OKV-47_5_3_5","OKV-47_5_5_5"],["OKV-47_phrases_1_5","OKV-47_phrases_2_5","OKV-47_plus_1_5","OKV-47_more_1_5","OKV-47_5_3_5","OKV-47_5_5_5","OKV-47_5_1_5","OKV-47_5_2_5","OKV-47_more_2_5"]],"OKV-48":[["OKV-48_more_1_5","OKV-48_5_5_5","OKV-48_5_2_5","OKV-48_phrases_2_5","OKV-48_phrases_1_5","OKV-48_more_2_5","OKV-48_5_1_5"],["OKV-48_5_2_5","OKV-48_phrases_2_5","OKV-48_phrases_1_5","OKV-48_more_2_5","OKV-48_5_1_5","OKV-48_more_1_5","OKV-48_5_5_5"],["OKV-48_phrases_1_5","OKV-48_more_2_5","OKV-48_5_1_5","OKV-48_more_1_5","OKV-48_5_5_5","OKV-48_5_2_5","OKV-48_phrases_2_5"]],"OKV-49":[["OKV-49_phrases_2_5","OKV-49_5_3_5","OKV-49_5_5_5","OKV-49_more_1_5","OKV-49_5_2_5","OKV-49_phrases_1_5","OKV-49_5_1_5","OKV-49_more_2_5"],["OKV-49_more_1_5","OKV-49_5_2_5","OKV-49_phrases_1_5","OKV-49_5_1_5","OKV-49_more_2_5","OKV-49_phrases_2_5","OKV-49_5_3_5","OKV-49_5_5_5"],["OKV-49_phrases_1_5","OKV-49_5_1_5","OKV-49_more_2_5","OKV-49_phrases_2_5","OKV-49_5_3_5","OKV-49_5_5_5","OKV-49_more_1_5","OKV-49_5_2_5"]],"OKV-52":[["OKV-52_more_1_5","OKV-52_5_2_5","OKV-52_5_53_5","OKV-52_5_52_5","OKV-52_5_8_5","OKV-52_5_61_5","OKV-52_5_17_5","OKV-52_5_18_5","OKV-52_5_20_5","OKV-52_5_65_5","OKV-52_more_4_5","OKV-52_5_35_5","OKV-52_5_36_5","OKV-52_5_37_5","OKV-52_5_19_5","OKV-52_5_55_5","OKV-52_5_24_5","OKV-52_5_21_5","OKV-52_5_22_5","OKV-52_5_23_5","OKV-52_5_15_5","OKV-52_5_54_5","OKV-52_5_34_5","OKV-52_more_2_5","OKV-52_phrases_2_5","OKV-52_5_40_5","OKV-52_5_42_5","OKV-52_5_7_5","OKV-52_5_5_5","OKV-52_5_4_5","OKV-52_5_38_5","OKV-52_5_25_5","OKV-52_5_26_5","OKV-52_5_28_5","OKV-52_5_29_5","OKV-52_5_51_5","OKV-52_5_68_5","OKV-52_5_27_5","OKV-52_5_49_5","OKV-52_5_50_5","OKV-52_5_48_5","OKV-52_5_62_5","OKV-52_5_63_5","OKV-52_5_64_5","OKV-52_more_3_5","OKV-52_phrases_1_5","OKV-52_5_13_5","OKV-52_5_14_5","OKV-52_5_16_5","OKV-52_5_9_5","OKV-52_5_10_5","OKV-52_5_11_5","OKV-52_5_12_5","OKV-52_5_39_5","OKV-52_5_43_5","OKV-52_5_44_5","OKV-52_5_46_5","OKV-52_5_45_5","OKV-52_5_47_5","OKV-52_5_30_5","OKV-52_5_31_5","OKV-52_5_32_5","OKV-52_5_33_5","OKV-52_5_57_5","OKV-52_5_60_5","OKV-52_5_58_5","OKV-52_5_41_5","OKV-52_5_66_5"],["OKV-52_more_2_5","OKV-52_phrases_2_5","OKV-52_5_40_5","OKV-52_5_42_5","OKV-52_5_7_5","OKV-52_5_5_5","OKV-52_5_4_5","OKV-52_5_38_5","OKV-52_5_25_5","OKV-52_5_26_5","OKV-52_5_28_5","OKV-52_5_29_5","OKV-52_5_51_5","OKV-52_5_68_5","OKV-52_5_27_5","OKV-52_5_49_5","OKV-52_5_50_5","OKV-52_5_48_5","OKV-52_5_62_5","OKV-52_5_63_5","OKV-52_5_64_5","OKV-52_more_3_5","OKV-52_phrases_1_5","OKV-52_5_13_5","OKV-52_5_14_5","OKV-52_5_16_5","OKV-52_5_9_5","OKV-52_5_10_5","OKV-52_5_11_5","OKV-52_5_12_5","OKV-52_5_39_5","OKV-52_5_43_5","OKV-52_5_44_5","OKV-52_5_46_5","OKV-52_5_45_5","OKV-52_5_47_5","OKV-52_5_30_5","OKV-52_5_31_5","OKV-52_5_32_5","OKV-52_5_33_5","OKV-52_5_57_5","OKV-52_5_60_5","OKV-52_5_58_5","OKV-52_5_41_5","OKV-52_5_66_5","OKV-52_more_1_5","OKV-52_5_2_5","OKV-52_5_53_5","OKV-52_5_52_5","OKV-52_5_8_5","OKV-52_5_61_5","OKV-52_5_17_5","OKV-52_5_18_5","OKV-52_5_20_5","OKV-52_5_65_5","OKV-52_more_4_5","OKV-52_5_35_5","OKV-52_5_36_5","OKV-52_5_37_5","OKV-52_5_19_5","OKV-52_5_55_5","OKV-52_5_24_5","OKV-52_5_21_5","OKV-52_5_22_5","OKV-52_5_23_5","OKV-52_5_15_5","OKV-52_5_54_5","OKV-52_5_34_5"],["OKV-52_phrases_1_5","OKV-52_5_13_5","OKV-52_5_14_5","OKV-52_5_16_5","OKV-52_5_9_5","OKV-52_5_10_5","OKV-52_5_11_5","OKV-52_5_12_5","OKV-52_5_39_5","OKV-52_5_43_5","OKV-52_5_44_5","OKV-52_5_46_5","OKV-52_5_45_5","OKV-52_5_47_5","OKV-52_5_30_5","OKV-52_5_31_5","OKV-52_5_32_5","OKV-52_5_33_5","OKV-52_5_57_5","OKV-52_5_60_5","OKV-52_5_58_5","OKV-52_5_41_5","OKV-52_5_66_5","OKV-52_more_1_5","OKV-52_5_2_5","OKV-52_5_53_5","OKV-52_5_52_5","OKV-52_5_8_5","OKV-52_5_61_5","OKV-52_5_17_5","OKV-52_5_18_5","OKV-52_5_20_5","OKV-52_5_65_5","OKV-52_more_4_5","OKV-52_5_35_5","OKV-52_5_36_5","OKV-52_5_37_5","OKV-52_5_19_5","OKV-52_5_55_5","OKV-52_5_24_5","OKV-52_5_21_5","OKV-52_5_22_5","OKV-52_5_23_5","OKV-52_5_15_5","OKV-52_5_54_5","OKV-52_5_34_5","OKV-52_more_2_5","OKV-52_phrases_2_5","OKV-52_5_40_5","OKV-52_5_42_5","OKV-52_5_7_5","OKV-52_5_5_5","OKV-52_5_4_5","OKV-52_5_38_5","OKV-52_5_25_5","OKV-52_5_26_5","OKV-52_5_28_5","OKV-52_5_29_5","OKV-52_5_51_5","OKV-52_5_68_5","OKV-52_5_27_5","OKV-52_5_49_5","OKV-52_5_50_5","OKV-52_5_48_5","OKV-52_5_62_5","OKV-52_5_63_5","OKV-52_5_64_5","OKV-52_more_3_5"]],"OKV-53":[["OKV-53_more_1_6","OKV-53_6_19_6","OKV-53_6_16_6","OKV-53_6_18_6","OKV-53_6_35_6","OKV-53_6_15_6","OKV-53_more_2_6","OKV-53_6_37_6","OKV-53_6_24_6","OKV-53_6_23_6","OKV-53_6_22_6","OKV-53_6_30_6","OKV-53_6_2_6","OKV-53_6_36_6","OKV-53_6_42_6","OKV-53_6_47_6","OKV-53_6_13_6","OKV-53_6_49_6","OKV-53_6_3_6","OKV-53_6_33_6","OKV-53_6_6_6","OKV-53_6_11_6","OKV-53_6_12_6","OKV-53_6_38_6","OKV-53_6_63_6","OKV-53_6_56_6","OKV-53_6_57_6","OKV-53_6_21_6","OKV-53_6_26_6","OKV-53_6_64_6","OKV-53_6_54_6","OKV-53_6_10_6","OKV-53_more_3_6","OKV-53_6_34_6","OKV-53_6_44_6","OKV-53_6_45_6","OKV-53_more_4_6","OKV-53_phrases_1_6","OKV-53_6_53_6","OKV-53_6_52_6","OKV-53_6_39_6","OKV-53_6_40_6","OKV-53_6_4_6","OKV-53_6_41_6","OKV-53_6_61_6","OKV-53_6_55_6","OKV-53_6_17_6","OKV-53_6_50_6","OKV-53_6_67_6","OKV-53_6_9_6","OKV-53_6_8_6","OKV-53_6_65_6","OKV-53_6_46_6","OKV-53_6_27_6","OKV-53_6_66_6"],["OKV-53_6_3_6","OKV-53_6_33_6","OKV-53_6_6_6","OKV-53_6_11_6","OKV-53_6_12_6","OKV-53_6_38_6","OKV-53_6_63_6","OKV-53_6_56_6","OKV-53_6_57_6","OKV-53_6_21_6","OKV-53_6_26_6","OKV-53_6_64_6","OKV-53_6_54_6","OKV-53_6_10_6","OKV-53_more_3_6","OKV-53_6_34_6","OKV-53_6_44_6","OKV-53_6_45_6","OKV-53_more_4_6","OKV-53_phrases_1_6","OKV-53_6_53_6","OKV-53_6_52_6","OKV-53_6_39_6","OKV-53_6_40_6","OKV-53_6_4_6","OKV-53_6_41_6","OKV-53_6_61_6","OKV-53_6_55_6","OKV-53_6_17_6","OKV-53_6_50_6","OKV-53_6_67_6","OKV-53_6_9_6","OKV-53_6_8_6","OKV-53_6_65_6","OKV-53_6_46_6","OKV-53_6_27_6","OKV-53_6_66_6","OKV-53_more_1_6","OKV-53_6_19_6","OKV-53_6_16_6","OKV-53_6_18_6","OKV-53_6_35_6","OKV-53_6_15_6","OKV-53_more_2_6","OKV-53_6_37_6","OKV-53_6_24_6","OKV-53_6_23_6","OKV-53_6_22_6","OKV-53_6_30_6","OKV-53_6_2_6","OKV-53_6_36_6","OKV-53_6_42_6","OKV-53_6_47_6","OKV-53_6_13_6","OKV-53_6_49_6"],["OKV-53_phrases_1_6","OKV-53_6_53_6","OKV-53_6_52_6","OKV-53_6_39_6","OKV-53_6_40_6","OKV-53_6_4_6","OKV-53_6_41_6","OKV-53_6_61_6","OKV-53_6_55_6","OKV-53_6_17_6","OKV-53_6_50_6","OKV-53_6_67_6","OKV-53_6_9_6","OKV-53_6_8_6","OKV-53_6_65_6","OKV-53_6_46_6","OKV-53_6_27_6","OKV-53_6_66_6","OKV-53_more_1_6","OKV-53_6_19_6","OKV-53_6_16_6","OKV-53_6_18_6","OKV-53_6_35_6","OKV-53_6_15_6","OKV-53_more_2_6","OKV-53_6_37_6","OKV-53_6_24_6","OKV-53_6_23_6","OKV-53_6_22_6","OKV-53_6_30_6","OKV-53_6_2_6","OKV-53_6_36_6","OKV-53_6_42_6","OKV-53_6_47_6","OKV-53_6_13_6","OKV-53_6_49_6","OKV-53_6_3_6","OKV-53_6_33_6","OKV-53_6_6_6","OKV-53_6_11_6","OKV-53_6_12_6","OKV-53_6_38_6","OKV-53_6_63_6","OKV-53_6_56_6","OKV-53_6_57_6","OKV-53_6_21_6","OKV-53_6_26_6","OKV-53_6_64_6","OKV-53_6_54_6","OKV-53_6_10_6","OKV-53_more_3_6","OKV-53_6_34_6","OKV-53_6_44_6","OKV-53_6_45_6","OKV-53_more_4_6"]],"OKV-54":[["OKV-54_more_1_6","OKV-54_6_1_6","OKV-54_6_3_6","OKV-54_phrases_1_6","OKV-54_more_2_6","OKV-54_6_5_6","OKV-54_6_2_6","OKV-54_phrases_2_6","OKV-54_6_4_6"],["OKV-54_phrases_1_6","OKV-54_more_2_6","OKV-54_6_5_6","OKV-54_6_2_6","OKV-54_phrases_2_6","OKV-54_6_4_6","OKV-54_more_1_6","OKV-54_6_1_6","OKV-54_6_3_6"],["OKV-54_6_2_6","OKV-54_phrases_2_6","OKV-54_6_4_6","OKV-54_more_1_6","OKV-54_6_1_6","OKV-54_6_3_6","OKV-54_phrases_1_6","OKV-54_more_2_6","OKV-54_6_5_6"]]},units={"OKV-01":440,"OKV-02":62,"OKV-03":74,"OKV-05":63,"OKV-06":77,"OKV-07":77,"OKV-08":72,"OKV-09":76,"OKV-10":65,"OKV-11":79,"OKV-12":66,"OKV-13":79,"OKV-14":464,"OKV-15":80,"OKV-16":77,"OKV-17":75,"OKV-18":81,"OKV-19":80,"OKV-20":73,"OKV-22":74,"OKV-23":64,"OKV-24":72,"OKV-25":79,"OKV-26":88,"OKV-27":76,"OKV-28":80,"OKV-30":466,"OKV-31":73,"OKV-33":76,"OKV-34":68,"OKV-35":68,"OKV-36":67,"OKV-37":64,"OKV-38":59,"OKV-39":418,"OKV-40":70,"OKV-42":68,"OKV-44":71,"OKV-47":74,"OKV-48":52,"OKV-49":63,"OKV-52":587,"OKV-53":472,"OKV-54":74},timing={"OKV-01_more_4_1":[5335,1300],"OKV-01_1_3_1":[5678,1300],"OKV-01_1_46_1":[5795,1300],"OKV-01_1_5_1":[5625,1300],"OKV-01_1_6_1":[6136,1300],"OKV-01_1_29_1":[5656,1300],"OKV-01_1_30_1":[7435,1300],"OKV-01_1_32_1":[7465,2150],"OKV-01_1_31_1":[5955,1650],"OKV-01_1_40_1":[6355,1650],"OKV-01_1_38_1":[5242,920],"OKV-01_1_39_1":[6635,1650],"OKV-01_1_68_1":[7815,2150],"OKV-01_1_12_1":[7075,1650],"OKV-01_1_35_1":[6185,1650],"OKV-01_1_24_1":[7365,1650],"OKV-01_1_8_1":[5815,1300],"OKV-01_1_9_1":[5327,1300],"OKV-01_1_55_1":[5795,2150],"OKV-01_1_33_1":[5535,1300],"OKV-01_1_28_1":[5925,1650],"OKV-01_1_14_1":[6131,1300],"OKV-01_1_15_1":[5847,1300],"OKV-01_1_16_1":[6045,1300],"OKV-01_1_7_1":[5235,1300],"OKV-01_1_37_1":[6126,1300],"OKV-01_1_25_1":[6005,920],"OKV-01_1_26_1":[6155,1650],"OKV-01_1_36_1":[6625,2150],"OKV-01_1_53_1":[5800,920],"OKV-01_1_54_1":[6425,1650],"OKV-01_1_22_1":[5552,1300],"OKV-01_1_23_1":[6125,1300],"OKV-01_1_47_1":[6475,2150],"OKV-01_1_49_1":[6255,1650],"OKV-01_1_10_1":[6395,2150],"OKV-01_1_11_1":[5552,1300],"OKV-01_more_1_1":[5275,1300],"OKV-01_phrases_1_1":[5465,1300],"OKV-01_1_62_1":[6305,920],"OKV-01_1_63_1":[5805,1300],"OKV-01_1_56_1":[5551,920],"OKV-01_1_57_1":[5548,1300],"OKV-01_1_17_1":[5836,2150],"OKV-01_1_18_1":[6035,1300],"OKV-01_1_19_1":[7135,1650],"OKV-01_1_34_1":[6555,2150],"OKV-01_more_3_1":[4874,1300],"OKV-01_1_42_1":[5547,920],"OKV-01_1_43_1":[7095,1300],"OKV-01_1_20_1":[5553,1300],"OKV-01_1_21_1":[6775,1650],"OKV-01_phrases_2_1":[6265,2150],"OKV-01_1_66_1":[6365,1650],"OKV-01_1_67_1":[5957,1650],"OKV-01_1_58_1":[6885,1650],"OKV-01_1_59_1":[5885,1650],"OKV-01_1_50_1":[6015,1300],"OKV-02_more_1_1":[4845,1300],"OKV-02_more_2_1":[5383,1300],"OKV-02_phrases_2_1":[4305,2150],"OKV-02_1_1_1":[5553,1300],"OKV-02_1_4_1":[5515,1300],"OKV-02_1_5_1":[5925,2150],"OKV-02_phrases_1_1":[4241,1300],"OKV-02_1_2_1":[5645,1300],"OKV-02_1_3_1":[6815,1300],"OKV-03_plus_1_1":[6045,1300],"OKV-03_more_2_1":[6115,1300],"OKV-03_1_5_1":[5964,2150],"OKV-03_more_1_1":[5835,1300],"OKV-03_1_1_1":[6655,1300],"OKV-03_1_4_1":[6755,1300],"OKV-03_phrases_1_1":[5505,1300],"OKV-03_1_3_1":[5507,1300],"OKV-03_phrases_2_1":[5855,1300],"OKV-03_1_2_1":[5842,1300],"OKV-05_phrases_2_1":[4045,1300],"OKV-05_more_2_1":[5045,1300],"OKV-05_1_5_1":[6126,2150],"OKV-05_more_1_1":[6195,1300],"OKV-05_1_2_1":[5551,1300],"OKV-05_1_1_1":[6385,1300],"OKV-05_phrases_1_1":[5305,1300],"OKV-05_1_3_1":[5837,1300],"OKV-05_1_4_1":[6125,1300],"OKV-06_1_3_1":[8035,1300],"OKV-06_plus_1_1":[5895,1300],"OKV-06_phrases_2_1":[5765,2150],"OKV-06_more_1_1":[5805,1300],"OKV-06_1_1_1":[7265,1650],"OKV-06_1_2_1":[5549,1300],"OKV-06_1_5_1":[5935,2150],"OKV-06_phrases_1_1":[5005,1300],"OKV-06_more_2_1":[6115,1300],"OKV-06_1_4_1":[6115,1300],"OKV-07_t4_feat2":[6132,2150],"OKV-07_more_2_1":[5505,1300],"OKV-07_1_5_1":[6115,2150],"OKV-07_1_1_1":[6395,1300],"OKV-07_phrases_2_1":[6295,1300],"OKV-07_1_2_1":[5725,1300],"OKV-07_phrases_1_1":[5415,1300],"OKV-07_1_3_1":[7645,1650],"OKV-07_1_4_1":[6245,1650],"OKV-07_more_1_1":[6255,1300],"OKV-08_more_1_1":[4965,1300],"OKV-08_1_3_1":[6475,1300],"OKV-08_1_5_1":[6835,2150],"OKV-08_1_1_1":[7335,1300],"OKV-08_1_2_1":[6025,1650],"OKV-08_1_4_1":[5656,1300],"OKV-08_phrases_1_1":[7255,1300],"OKV-08_more_2_1":[7425,1300],"OKV-08_phrases_2_1":[5935,2150],"OKV-09_more_1_1":[4771,1300],"OKV-09_1_3_1":[7295,1650],"OKV-09_1_5_1":[5842,2150],"OKV-09_1_1_1":[7045,1650],"OKV-09_more_2_1":[5535,1300],"OKV-09_phrases_2_1":[5445,2150],"OKV-09_phrases_1_1":[6495,1300],"OKV-09_1_2_1":[5551,1300],"OKV-09_1_4_1":[5366,1300],"OKV-09_t4_feat2":[6388,2150],"OKV-10_more_1_1":[4935,1300],"OKV-10_1_3_1":[6385,1300],"OKV-10_1_5_1":[6585,2150],"OKV-10_1_2_1":[6585,1300],"OKV-10_1_4_1":[5839,1300],"OKV-10_phrases_2_1":[5135,1300],"OKV-10_phrases_1_1":[5235,1300],"OKV-10_more_2_1":[4955,1300],"OKV-10_1_1_1":[6895,1650],"OKV-11_more_1_1":[5215,1300],"OKV-11_1_2_1":[6255,1650],"OKV-11_1_3_1":[6845,1650],"OKV-11_phrases_1_1":[5925,1300],"OKV-11_phrases_2_1":[6975,1300],"OKV-11_1_4_1":[6275,1650],"OKV-11_plus_1_1":[5494,2150],"OKV-11_1_5_1":[6445,1650],"OKV-11_1_1_1":[6405,1650],"OKV-11_more_2_1":[6895,1650],"OKV-12_more_1_1":[5965,1300],"OKV-12_1_5_1":[6145,2150],"OKV-12_phrases_2_1":[4785,2150],"OKV-12_1_1_1":[5168,1300],"OKV-12_1_3_1":[5575,1300],"OKV-12_1_4_1":[7135,1650],"OKV-12_phrases_1_1":[6825,1300],"OKV-12_1_2_1":[5547,1300],"OKV-12_more_2_1":[4975,1300],"OKV-13_2_1_2":[7805,1650],"OKV-13_2_5_2":[6125,2150],"OKV-13_plus_1_2":[6395,1650],"OKV-13_more_1_2":[5481,1300],"OKV-13_more_2_2":[7110,1300],"OKV-13_2_2_2":[7595,1300],"OKV-13_phrases_1_2":[8726,1650],"OKV-13_2_3_2":[7335,1650],"OKV-13_2_4_2":[7720,1650],"OKV-14_more_1_2":[6325,1300],"OKV-14_2_19_2":[6835,1650],"OKV-14_2_18_2":[6128,1650],"OKV-14_2_4_2":[7646,2150],"OKV-14_2_5_2":[7828,1650],"OKV-14_2_39_2":[10008,1650],"OKV-14_2_29_2":[5621,2150],"OKV-14_2_31_2":[6735,1300],"OKV-14_2_27_2":[6125,1300],"OKV-14_2_58_2":[7185,1650],"OKV-14_2_12_2":[8839,1650],"OKV-14_2_53_2":[6665,1650],"OKV-14_2_16_2":[6417,2150],"OKV-14_2_56_2":[7415,1650],"OKV-14_2_68_2":[7348,1300],"OKV-14_2_37_2":[7485,1650],"OKV-14_2_38_2":[6419,1300],"OKV-14_2_33_2":[8897,1650],"OKV-14_2_11_2":[5825,1300],"OKV-14_2_48_2":[6425,1650],"OKV-14_2_49_2":[7775,1650],"OKV-14_2_28_2":[6635,1650],"OKV-14_2_32_2":[6285,1650],"OKV-14_2_67_2":[6423,2150],"OKV-14_2_41_2":[8088,1650],"OKV-14_2_42_2":[8341,1300],"OKV-14_2_52_2":[8185,2150],"OKV-14_2_51_2":[8474,1650],"OKV-14_2_14_2":[7776,1300],"OKV-14_2_6_2":[7937,1650],"OKV-14_2_43_2":[7027,1300],"OKV-14_2_25_2":[6865,1650],"OKV-14_2_26_2":[6175,1300],"OKV-14_2_21_2":[6415,1300],"OKV-14_2_65_2":[6275,1650],"OKV-14_phrases_1_2":[5500,1300],"OKV-14_2_34_2":[6935,1650],"OKV-14_2_64_2":[8132,1650],"OKV-14_2_20_2":[7195,2150],"OKV-14_2_17_2":[7495,1300],"OKV-14_2_50_2":[7975,2150],"OKV-14_2_22_2":[6055,1300],"OKV-14_more_3_2":[7115,1650],"OKV-14_phrases_2_2":[7255,1650],"OKV-14_2_9_2":[6435,1650],"OKV-14_2_46_2":[7295,1300],"OKV-14_2_47_2":[6855,1650],"OKV-14_2_55_2":[6303,2150],"OKV-14_more_4_2":[5735,1300],"OKV-14_2_61_2":[8496,1650],"OKV-14_2_59_2":[5795,1650],"OKV-14_2_35_2":[8645,1650],"OKV-14_2_36_2":[8189,1650],"OKV-15_more_1_2":[7099,1300],"OKV-15_2_5_2":[7545,2150],"OKV-15_2_4_2":[7235,1650],"OKV-15_2_1_2":[6455,1300],"OKV-15_2_2_2":[9485,1650],"OKV-15_phrases_2_2":[7426,1650],"OKV-15_phrases_1_2":[5475,1300],"OKV-15_2_3_2":[7930,1300],"OKV-15_more_2_2":[7782,1300],"OKV-16_more_1_2":[6875,1300],"OKV-16_more_2_2":[6905,1300],"OKV-16_2_5_2":[6665,2150],"OKV-16_2_2_2":[5090,1300],"OKV-16_2_3_2":[9702,1650],"OKV-16_2_1_2":[6715,1300],"OKV-16_phrases_1_2":[7274,1300],"OKV-16_2_4_2":[7595,1650],"OKV-16_phrases_2_2":[6985,1300],"OKV-17_more_1_2":[7600,1650],"OKV-17_plus_1_2":[6735,1650],"OKV-17_phrases_2_2":[5685,1300],"OKV-17_2_1_2":[7555,1300],"OKV-17_2_3_2":[7766,1650],"OKV-17_2_2_2":[6945,1650],"OKV-17_phrases_1_2":[6418,1300],"OKV-17_more_2_2":[4915,1300],"OKV-17_2_4_2":[8032,1650],"OKV-18_more_1_2":[6745,1300],"OKV-18_2_2_2":[8329,1650],"OKV-18_2_5_2":[7415,2150],"OKV-18_2_1_2":[8155,1650],"OKV-18_more_2_2":[7331,1300],"OKV-18_phrases_2_2":[6075,2150],"OKV-18_phrases_1_2":[5740,1300],"OKV-18_2_4_2":[7894,1650],"OKV-18_2_3_2":[8190,1650],"OKV-19_more_1_2":[6579,1300],"OKV-19_2_5_2":[6755,2150],"OKV-19_2_3_2":[7895,1650],"OKV-19_2_1_2":[8869,1650],"OKV-19_2_2_2":[7695,1650],"OKV-19_more_2_2":[7838,1300],"OKV-19_phrases_1_2":[5735,1300],"OKV-19_2_4_2":[5625,1300],"OKV-19_phrases_2_2":[8296,2150],"OKV-20_more_1_2":[4671,1300],"OKV-20_2_4_2":[7325,1650],"OKV-20_2_5_2":[6565,2150],"OKV-20_plus_1_2":[6137,1650],"OKV-20_more_2_2":[9623,1300],"OKV-20_phrases_2_2":[6005,2150],"OKV-20_phrases_1_2":[5315,1300],"OKV-20_2_2_2":[6485,1300],"OKV-20_2_1_2":[6415,1650],"OKV-22_more_1_2":[4985,1300],"OKV-22_2_4_2":[5895,1650],"OKV-22_2_5_2":[6795,2150],"OKV-22_phrases_1_2":[6644,1300],"OKV-22_more_2_2":[7368,1300],"OKV-22_2_3_2":[8353,1650],"OKV-22_2_1_2":[6365,1650],"OKV-22_2_2_2":[5985,1300],"OKV-22_phrases_2_2":[8140,1300],"OKV-23_more_1_3":[5995,1650],"OKV-23_3_2_3":[7725,1650],"OKV-23_3_5_3":[5895,2150],"OKV-23_more_2_3":[5935,1650],"OKV-23_3_3_3":[6835,1300],"OKV-23_phrases_2_3":[6105,2150],"OKV-23_phrases_1_3":[5775,1300],"OKV-23_3_4_3":[5995,1650],"OKV-24_more_1_3":[5525,1300],"OKV-24_more_2_3":[5545,1300],"OKV-24_3_4_3":[6595,2150],"OKV-24_3_1_3":[8075,1650],"OKV-24_3_2_3":[6705,1300],"OKV-24_phrases_2_3":[5775,1300],"OKV-24_phrases_1_3":[6325,1300],"OKV-24_3_3_3":[7475,1650],"OKV-24_plus_1_3":[6935,1300],"OKV-25_more_1_3":[5085,1300],"OKV-25_3_2_3":[8065,1650],"OKV-25_3_5_3":[8005,2150],"OKV-25_3_3_3":[7665,1650],"OKV-25_3_1_3":[8945,1650],"OKV-25_phrases_2_3":[5315,2150],"OKV-25_phrases_1_3":[8055,1650],"OKV-25_more_2_3":[6705,1300],"OKV-25_3_4_3":[6475,1650],"OKV-26_more_1_3":[4885,1300],"OKV-26_3_2_3":[7665,2150],"OKV-26_3_3_3":[7675,2150],"OKV-26_3_4_3":[8955,1650],"OKV-26_t3_feat1":[6965,1650],"OKV-26_3_5_3":[8355,1650],"OKV-26_t7_life":[7385,2150],"OKV-26_phrases_1_3":[6285,1300],"OKV-26_more_2_3":[6785,1650],"OKV-26_phrases_2_3":[5915,1300],"OKV-27_more_1_3":[5775,1300],"OKV-27_more_2_3":[5345,1300],"OKV-27_3_3_3":[6645,2150],"OKV-27_3_1_3":[11235,1650],"OKV-27_3_5_3":[6985,2150],"OKV-27_phrases_2_3":[5815,1300],"OKV-27_phrases_1_3":[5235,1300],"OKV-27_3_2_3":[6535,1650],"OKV-27_3_4_3":[8215,1650],"OKV-28_more_1_3":[6135,1300],"OKV-28_3_4_3":[6365,1300],"OKV-28_3_5_3":[6027,2150],"OKV-28_3_1_3":[9085,1650],"OKV-28_more_2_3":[6535,1650],"OKV-28_phrases_2_3":[6325,2150],"OKV-28_phrases_1_3":[7175,1300],"OKV-28_3_2_3":[7175,1650],"OKV-28_3_3_3":[9965,1650],"OKV-30_more_1_3":[4385,1300],"OKV-30_3_58_3":[7955,1650],"OKV-30_3_37_3":[6255,2150],"OKV-30_3_11_3":[6045,1300],"OKV-30_3_19_3":[5835,1300],"OKV-30_3_22_3":[7215,1650],"OKV-30_3_24_3":[5655,2150],"OKV-30_3_20_3":[4757,1300],"OKV-30_3_21_3":[6945,1650],"OKV-30_3_33_3":[6315,1650],"OKV-30_3_32_3":[6055,1650],"OKV-30_3_30_3":[6925,1650],"OKV-30_3_49_3":[7345,1650],"OKV-30_3_4_3":[8305,1300],"OKV-30_3_53_3":[7335,1650],"OKV-30_3_52_3":[9975,2150],"OKV-30_3_62_3":[6135,1650],"OKV-30_3_16_3":[5445,2150],"OKV-30_3_29_3":[8035,1650],"OKV-30_more_2_3":[5605,1300],"OKV-30_3_12_3":[7275,1650],"OKV-30_3_14_3":[6105,1650],"OKV-30_3_15_3":[6498,2150],"OKV-30_3_47_3":[6485,1650],"OKV-30_3_46_3":[9845,1650],"OKV-30_3_18_3":[8335,1650],"OKV-30_3_42_3":[6424,1650],"OKV-30_3_44_3":[7695,2150],"OKV-30_3_7_3":[6675,1300],"OKV-30_3_8_3":[7555,1650],"OKV-30_3_9_3":[7125,2150],"OKV-30_more_3_3":[6455,1300],"OKV-30_3_35_3":[6325,1300],"OKV-30_3_60_3":[7035,1650],"OKV-30_3_63_3":[5841,2150],"OKV-30_3_64_3":[5808,1650],"OKV-30_3_26_3":[9055,1650],"OKV-30_phrases_1_3":[6055,1300],"OKV-30_3_57_3":[6705,1650],"OKV-30_3_59_3":[7000,2150],"OKV-30_3_38_3":[7345,1650],"OKV-30_3_51_3":[5855,1300],"OKV-30_3_48_3":[7125,1650],"OKV-30_more_4_3":[7575,1300],"OKV-30_3_13_3":[8105,1650],"OKV-30_3_23_3":[7025,1650],"OKV-30_3_54_3":[6785,2150],"OKV-30_3_55_3":[6505,1300],"OKV-30_3_56_3":[6605,2150],"OKV-30_3_10_3":[6955,1300],"OKV-30_3_36_3":[6565,1300],"OKV-30_3_5_3":[6515,2150],"OKV-30_3_31_3":[7035,1650],"OKV-30_3_68_3":[6055,1650],"OKV-30_3_25_3":[6265,1300],"OKV-31_more_1_3":[6315,1300],"OKV-31_more_2_3":[6335,1300],"OKV-31_3_2_3":[7175,2150],"OKV-31_3_1_3":[7325,1300],"OKV-31_3_3_3":[6275,1650],"OKV-31_3_5_3":[6745,1300],"OKV-31_phrases_1_3":[4505,1300],"OKV-31_3_4_3":[8305,1650],"OKV-31_phrases_2_3":[5955,2150],"OKV-33_more_1_3":[6775,1300],"OKV-33_3_3_3":[6126,1650],"OKV-33_phrases_2_3":[7045,2150],"OKV-33_more_2_3":[7505,1300],"OKV-33_3_4_3":[6545,1650],"OKV-33_3_2_3":[7235,2150],"OKV-33_phrases_1_3":[5415,1300],"OKV-33_3_1_3":[6875,1650],"OKV-33_3_5_3":[7935,1650],"OKV-34_more_1_4":[5175,1300],"OKV-34_4_1_4":[6035,2150],"OKV-34_4_4_4":[6595,1650],"OKV-34_more_2_4":[5275,1300],"OKV-34_4_3_4":[6805,1650],"OKV-34_plus_1_4":[6755,1650],"OKV-34_phrases_1_4":[5922,1300],"OKV-34_4_2_4":[5535,1300],"OKV-34_phrases_2_4":[5063,2150],"OKV-35_more_1_4":[5095,1300],"OKV-35_4_5_4":[5698,2150],"OKV-35_4_2_4":[5686,2150],"OKV-35_4_1_4":[6711,1650],"OKV-35_4_3_4":[6315,1300],"OKV-35_phrases_2_4":[5325,1300],"OKV-35_phrases_1_4":[6295,1300],"OKV-35_more_2_4":[5995,1300],"OKV-35_4_4_4":[6705,1650],"OKV-36_more_1_4":[5215,1300],"OKV-36_4_4_4":[5836,2150],"OKV-36_4_5_4":[6875,1300],"OKV-36_plus_1_4":[6085,1300],"OKV-36_4_3_4":[6305,1650],"OKV-36_phrases_2_4":[6455,1300],"OKV-36_phrases_1_4":[4755,1300],"OKV-36_4_2_4":[6712,1650],"OKV-36_more_2_4":[5705,1300],"OKV-37_t1_intro":[6865,1650],"OKV-37_more_2_4":[5345,1300],"OKV-37_phrases_2_4":[7165,1650],"OKV-37_4_1_4":[6235,1650],"OKV-37_4_2_4":[7065,1650],"OKV-37_4_5_4":[6365,1650],"OKV-37_phrases_1_4":[5995,1300],"OKV-37_4_3_4":[6365,1650],"OKV-38_more_1_4":[5355,1300],"OKV-38_phrases_2_4":[5645,1300],"OKV-38_4_3_4":[6133,1650],"OKV-38_4_4_4":[6175,1300],"OKV-38_4_2_4":[6032,2150],"OKV-38_phrases_1_4":[6295,1300],"OKV-38_more_2_4":[5615,1300],"OKV-38_4_5_4":[5752,1650],"OKV-39_more_1_4":[6028,1300],"OKV-39_4_64_4":[8213,1650],"OKV-39_4_8_4":[4995,1300],"OKV-39_4_4_4":[5838,2150],"OKV-39_4_53_4":[6707,1650],"OKV-39_4_54_4":[7835,1650],"OKV-39_4_3_4":[6132,1300],"OKV-39_4_57_4":[7525,1650],"OKV-39_4_20_4":[6301,2150],"OKV-39_4_22_4":[6195,1650],"OKV-39_4_19_4":[6285,1650],"OKV-39_4_13_4":[6131,1650],"OKV-39_4_63_4":[5825,1650],"OKV-39_4_67_4":[6735,1650],"OKV-39_4_29_4":[5331,2150],"OKV-39_4_31_4":[6465,1650],"OKV-39_4_21_4":[5545,1650],"OKV-39_4_5_4":[7065,1650],"OKV-39_more_2_4":[5264,1300],"OKV-39_4_15_4":[6025,1650],"OKV-39_4_16_4":[5981,1650],"OKV-39_4_18_4":[6085,1650],"OKV-39_4_58_4":[6875,2150],"OKV-39_4_59_4":[6165,1300],"OKV-39_4_60_4":[7645,1650],"OKV-39_4_52_4":[6255,1650],"OKV-39_4_10_4":[7365,1650],"OKV-39_4_9_4":[5846,1300],"OKV-39_4_41_4":[6165,1300],"OKV-39_4_46_4":[6365,1650],"OKV-39_4_62_4":[6707,2150],"OKV-39_4_37_4":[6745,1650],"OKV-39_4_6_4":[6005,1300],"OKV-39_4_7_4":[6127,2150],"OKV-39_4_35_4":[5995,1650],"OKV-39_phrases_2_4":[5995,2150],"OKV-39_4_26_4":[7145,1650],"OKV-39_4_28_4":[6130,1650],"OKV-39_4_65_4":[5795,1650],"OKV-39_more_4_4":[5985,1650],"OKV-39_4_45_4":[7105,1650],"OKV-39_4_48_4":[6745,1650],"OKV-39_4_49_4":[6127,1650],"OKV-39_4_50_4":[6175,2150],"OKV-39_4_51_4":[6735,1650],"OKV-39_4_11_4":[6425,1650],"OKV-39_4_12_4":[6418,1650],"OKV-39_4_39_4":[6205,1300],"OKV-39_4_43_4":[6615,1300],"OKV-39_4_44_4":[6424,1650],"OKV-39_4_33_4":[7585,1650],"OKV-39_more_3_4":[5345,1300],"OKV-40_more_1_4":[5145,1300],"OKV-40_4_2_4":[5544,1300],"OKV-40_4_5_4":[6955,2150],"OKV-40_4_1_4":[6165,1650],"OKV-40_4_3_4":[6555,1650],"OKV-40_phrases_2_4":[5705,2150],"OKV-40_phrases_1_4":[6115,1300],"OKV-40_more_2_4":[5535,1300],"OKV-40_4_4_4":[7475,1650],"OKV-42_phrases_2_4":[5365,1300],"OKV-42_4_4_4":[6275,1650],"OKV-42_4_5_4":[6127,2150],"OKV-42_4_2_4":[6175,1650],"OKV-42_4_1_4":[6395,1650],"OKV-42_more_2_4":[4995,1300],"OKV-42_phrases_1_4":[4995,1300],"OKV-42_4_3_4":[7075,1650],"OKV-42_plus_1_4":[6215,2150],"OKV-44_more_1_4":[6065,1300],"OKV-44_4_2_4":[6126,1650],"OKV-44_4_4_4":[6619,2150],"OKV-44_4_1_4":[5844,1650],"OKV-44_4_5_4":[5775,1300],"OKV-44_phrases_2_4":[5685,2150],"OKV-44_more_2_4":[7155,1300],"OKV-44_4_3_4":[7895,1650],"OKV-44_plus_1_4":[5837,1300],"OKV-47_more_1_5":[7120,1300],"OKV-47_5_3_5":[6922,1300],"OKV-47_5_5_5":[5838,2150],"OKV-47_5_1_5":[7286,1650],"OKV-47_5_2_5":[6335,1300],"OKV-47_more_2_5":[5945,1300],"OKV-47_phrases_1_5":[6482,1300],"OKV-47_phrases_2_5":[6575,1650],"OKV-47_plus_1_5":[7825,1650],"OKV-48_more_1_5":[5965,1300],"OKV-48_5_5_5":[6420,2150],"OKV-48_5_2_5":[5595,1300],"OKV-48_phrases_2_5":[5285,1300],"OKV-48_phrases_1_5":[6876,1300],"OKV-48_more_2_5":[6212,1300],"OKV-48_5_1_5":[6135,1300],"OKV-49_phrases_2_5":[6779,1300],"OKV-49_5_3_5":[7075,1650],"OKV-49_5_5_5":[6335,2150],"OKV-49_more_1_5":[5535,1300],"OKV-49_5_2_5":[6765,1300],"OKV-49_phrases_1_5":[5655,1300],"OKV-49_5_1_5":[6205,1300],"OKV-49_more_2_5":[7234,1300],"OKV-52_more_1_5":[4835,1300],"OKV-52_5_2_5":[6585,1650],"OKV-52_5_53_5":[8895,1650],"OKV-52_5_52_5":[6418,1650],"OKV-52_5_8_5":[6002,1650],"OKV-52_5_61_5":[6967,1650],"OKV-52_5_17_5":[5262,1300],"OKV-52_5_18_5":[7565,2150],"OKV-52_5_20_5":[6735,1300],"OKV-52_5_65_5":[7035,1650],"OKV-52_more_4_5":[6175,1650],"OKV-52_5_35_5":[7065,1650],"OKV-52_5_36_5":[6835,1650],"OKV-52_5_37_5":[7981,1650],"OKV-52_5_19_5":[7325,1650],"OKV-52_5_55_5":[8645,1650],"OKV-52_5_24_5":[5555,2150],"OKV-52_5_21_5":[6785,1650],"OKV-52_5_22_5":[5848,1650],"OKV-52_5_23_5":[6637,1650],"OKV-52_5_15_5":[6745,1650],"OKV-52_5_54_5":[7869,1300],"OKV-52_5_34_5":[8298,1650],"OKV-52_more_2_5":[6165,1300],"OKV-52_phrases_2_5":[6365,1650],"OKV-52_5_40_5":[6235,1650],"OKV-52_5_42_5":[7755,1650],"OKV-52_5_7_5":[7575,1650],"OKV-52_5_5_5":[8465,2150],"OKV-52_5_4_5":[6419,1650],"OKV-52_5_38_5":[8075,1650],"OKV-52_5_25_5":[8275,1650],"OKV-52_5_26_5":[7995,1650],"OKV-52_5_28_5":[6705,1650],"OKV-52_5_29_5":[7155,1650],"OKV-52_5_51_5":[6205,1650],"OKV-52_5_68_5":[7095,2150],"OKV-52_5_27_5":[6945,1650],"OKV-52_5_49_5":[7168,1650],"OKV-52_5_50_5":[8555,2150],"OKV-52_5_48_5":[6915,1650],"OKV-52_5_62_5":[6135,1650],"OKV-52_5_63_5":[5825,1650],"OKV-52_5_64_5":[7605,1650],"OKV-52_more_3_5":[5915,1300],"OKV-52_phrases_1_5":[6570,1300],"OKV-52_5_13_5":[7435,1650],"OKV-52_5_14_5":[6155,1650],"OKV-52_5_16_5":[6710,2150],"OKV-52_5_9_5":[6495,1650],"OKV-52_5_10_5":[7115,1650],"OKV-52_5_11_5":[6905,1650],"OKV-52_5_12_5":[6555,1650],"OKV-52_5_39_5":[9292,1650],"OKV-52_5_43_5":[6655,1300],"OKV-52_5_44_5":[7496,1650],"OKV-52_5_46_5":[6655,1650],"OKV-52_5_45_5":[7735,1650],"OKV-52_5_47_5":[7015,1650],"OKV-52_5_30_5":[7921,1650],"OKV-52_5_31_5":[6955,1650],"OKV-52_5_32_5":[6485,2150],"OKV-52_5_33_5":[6424,1300],"OKV-52_5_57_5":[7015,1650],"OKV-52_5_60_5":[6845,2150],"OKV-52_5_58_5":[6175,1650],"OKV-52_5_41_5":[6735,1650],"OKV-52_5_66_5":[7265,1650],"OKV-53_more_1_6":[6355,1300],"OKV-53_6_19_6":[7265,1650],"OKV-53_6_16_6":[6424,1300],"OKV-53_6_18_6":[8287,1650],"OKV-53_6_35_6":[8075,1650],"OKV-53_6_15_6":[6815,2150],"OKV-53_more_2_6":[4835,1300],"OKV-53_6_37_6":[6416,1650],"OKV-53_6_24_6":[6715,1650],"OKV-53_6_23_6":[6715,2150],"OKV-53_6_22_6":[8085,1650],"OKV-53_6_30_6":[8829,1650],"OKV-53_6_2_6":[6515,1300],"OKV-53_6_36_6":[6715,1300],"OKV-53_6_42_6":[7515,1650],"OKV-53_6_47_6":[6945,2150],"OKV-53_6_13_6":[6785,1300],"OKV-53_6_49_6":[7169,1650],"OKV-53_6_3_6":[6272,2150],"OKV-53_6_33_6":[6132,1650],"OKV-53_6_6_6":[5263,1300],"OKV-53_6_11_6":[6435,1650],"OKV-53_6_12_6":[6105,1650],"OKV-53_6_38_6":[5836,1300],"OKV-53_6_63_6":[6555,1650],"OKV-53_6_56_6":[9245,1650],"OKV-53_6_57_6":[6675,1650],"OKV-53_6_21_6":[6795,1650],"OKV-53_6_26_6":[7045,1650],"OKV-53_6_64_6":[6595,1650],"OKV-53_6_54_6":[7050,1650],"OKV-53_6_10_6":[6422,1650],"OKV-53_more_3_6":[7165,1300],"OKV-53_6_34_6":[5837,2150],"OKV-53_6_44_6":[6485,1650],"OKV-53_6_45_6":[7525,1650],"OKV-53_more_4_6":[6194,1300],"OKV-53_phrases_1_6":[6795,1300],"OKV-53_6_53_6":[6685,1650],"OKV-53_6_52_6":[7965,1650],"OKV-53_6_39_6":[8182,1300],"OKV-53_6_40_6":[8406,2150],"OKV-53_6_4_6":[8045,1650],"OKV-53_6_41_6":[6248,1650],"OKV-53_6_61_6":[7745,1650],"OKV-53_6_55_6":[6131,1650],"OKV-53_6_17_6":[9040,1650],"OKV-53_6_50_6":[9479,1650],"OKV-53_6_67_6":[5836,1650],"OKV-53_6_9_6":[6129,1650],"OKV-53_6_8_6":[6335,1650],"OKV-53_6_65_6":[7965,2150],"OKV-53_6_46_6":[5945,1300],"OKV-53_6_27_6":[7395,2150],"OKV-53_6_66_6":[5845,1300],"OKV-54_more_1_6":[6848,1300],"OKV-54_6_1_6":[6535,1650],"OKV-54_6_3_6":[5515,1300],"OKV-54_phrases_1_6":[6875,1300],"OKV-54_more_2_6":[6655,1300],"OKV-54_6_5_6":[8321,1650],"OKV-54_6_2_6":[8571,1650],"OKV-54_phrases_2_6":[5705,1300],"OKV-54_6_4_6":[6565,1300]};
  const make=(key,ids)=>({key,ids,code:'',saved:null,offer:null,busy:false,previous:0,clock:null});
  const tables=[make('A',[1,2,3]),make('B',[4,5,6])];
  let visible=false;
@@ -2272,18 +2035,7 @@ const tableDesk=(()=>{
    state={round:0,pending:[],recent:[]};p.programmes.set(prod.code,state);
   }
   if(!state.pending.length){
-   const clips=byRole(prod,p.id);
-   // Keep related passages in their written order inside a scene.
-   const blocks=[];
-   for(let i=0;i<clips.length;i+=4)blocks.push(clips.slice(i,i+4));
-   if(state.round&&blocks.length>1){
-    const last=state.recent.at(-1);
-    for(let j=blocks.length-1;j>0;j--){
-     const k=Math.floor(Math.random()*(j+1));[blocks[k],blocks[j]]=[blocks[j],blocks[k]];
-    }
-    if(blocks[0].some(t=>t.id===last))blocks.push(blocks.shift());
-   }
-   state.pending=blocks.flatMap((group,i)=>group.map(clip=>({...clip,scene:i})));
+   state.pending=byRole(prod,p.id).map(clip=>({...clip,gapMs:timing[clip.id][1]}));
    state.round++;
   }
   return state;
@@ -2381,7 +2133,7 @@ const tableDesk=(()=>{
   }
   if(t.clock)t.previous=(t.previous||0)+clock(t).elapsed;
   t.pick=o.code;storage.setItem('desk.v64.'+t.key,o.code);
-  t.code=o.code;t.offer=null;t.clock={spent:0,since:null};
+  t.code=o.code;t.offer=null;t.clock={spent:0,since:null,targetRound:Math.max(...rows.map(([,p])=>{const st=p.programmes?.get(o.code);return st?st.round+Number(!st.pending.length):1;}))};
 
   for(const [b,p] of rows){
    clearQuestions(b.id);updateBoothProductHeaderDom(b.id);
@@ -2424,7 +2176,7 @@ const tableDesk=(()=>{
   }
   visible=false;closePicker();
   document.querySelector('.topbar-right').prepend(document.querySelector('.lang-switch'));
-  window.OKTableView?.dispose();
+  
   document.body.classList.remove('two-tables');
   $('table-board').replaceChildren();
   $('toggle-tables').setAttribute('aria-pressed','false');
@@ -2464,6 +2216,46 @@ function alternate(id,prod,failed){
   showRow(at(id),id,!!at(id).ids.some(n=>ensurePlayer(n).playing));
  }
 
+// Audio shown here is local. TikTok is sampled separately by the private control room.
+ const mmss=sec=>String(Math.floor(sec/60))+':'+pad(sec%60);
+ const lengthLabel=code=>L('一轮约 ','Tour ≈ ')+mmss(units[code]);
+ function progress(p,prod){
+  const st=p.programmes?.get(prod.code),n=roleIndex[prod.code][(p.id-1)%3].length;
+  const pending=st?.pending,round=st?.round||1;
+  const now=Boolean(p.heard&&p.seg&&pending?.[0]?.id===p.seg.id);
+  const done=pending?n-pending.length:0;
+  const next=p.queue.find(x=>x.code===prod.code)||pending?.[now?1:0]||byRole(prod,p.id)[0];
+  const remaining=pending?pending.reduce((a,c)=>a+timing[c.id][0]+timing[c.id][1],0):units[prod.code]*1000;
+  return {pos:Math.min(n,done+Number(now)),n,round,next,remaining:Math.max(0,remaining-(now?1000*OKAudio.status(p.id).progressSec:0))};
+ }
+ function lineInfo(t,p,s,live){
+  const id=p.id,prod=selected(t),bar=$('dt-meter-'+id),part=$('dt-count-'+id);
+  const show=p.playing&&!t.offer&&!!prod;
+  part.hidden=!show;
+  bar.hidden=!(p.playing||s.preview)||s.simulation||!!s.fault;
+  if(!bar.hidden)bar.value=Number.isFinite(s.levels.voice)?Math.max(0,Math.min(60,60+s.levels.voice)):0;
+  if(!show)return;
+  const v=progress(p,prod);
+  const label=L('第 '+v.round+' 轮','Tour '+v.round)+' · '+v.pos+'/'+v.n;
+  text(part,label);
+  part.dataset.repeat=String(v.round>1);
+  text($('dt-next-'+id),L('下一句 · ','Ensuite · ')+L(v.next.zh||v.next.text,v.next.text));
+  text($('dt-path-'+id),(s.sinkLabel||pad(id))+' · '+L('本轮还剩约 ','Fin du tour dans ≈ ')+mmss(Math.ceil(v.remaining/1000)));
+ }
+ function reminder(t) {
+  const prod=byCode(t.code);
+  const before=short(prod)?14000:40000;
+  const parts=t.ids.map(id=>ensurePlayer(id)).filter(p=>p.playing&&p.state!=='hold').map(p=>progress(p,prod));
+  // Remind on the leading lane. Paused booths, manual replies and late starts do not advance the counter.
+  const dueAt=t.clock.targetRound||1;
+  const left=parts.map(v=>v.remaining+(dueAt-v.round)*units[t.code]*1000-before);
+  return left.length?Math.min(...left):units[t.code]*1000-before;
+ }
+ function extendRound(t){
+  const rounds=t.ids.map(id=>ensurePlayer(id).programmes?.get(t.code)?.round||1);
+  t.clock.targetRound=Math.max(...rounds)+1;
+ }
+
 const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
  const short=p=>p.takes.length<60;
  const title=t=>L(t.key+' 桌','Table '+t.key);
@@ -2471,7 +2263,8 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
  const minKey='desk.v64.minutes';
  const duration=Number(storage.getItem(minKey));
  let minutes=duration>=1&&duration<=360&&Number.isInteger(duration)?duration:55;
- let manual=storage.getItem('desk.v64.manual')==='1';
+ let mode=storage.getItem('desk.v65.rappel')||(storage.getItem('desk.v64.manual')==='1'?'manual':duration>0&&duration!==55?'auto':'round');
+ let manual=mode==='manual';
  let scope=new URLSearchParams(location.search).get('desk')||storage.getItem('desk.v64.focus');
  if(!['A','B','AB'].includes(scope))scope='AB';
  let picker=null,language='';
@@ -2486,9 +2279,9 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
   else if(c.since!=null){c.spent+=now-c.since;c.since=null;}
   const elapsed=c.spent+(c.since==null?0:now-c.since);
   const brief=short(byCode(t.code));
-  const goal=brief?units[t.code]*2000:minutes*60000;
-  const left=(c.override||goal)-elapsed;
-  return {elapsed,going,short:brief,left,due:!manual&&left<=0};
+  const byRound=mode==='round'||brief;
+  const left=byRound?reminder(t):(c.override||minutes*60000)-elapsed;
+  return {elapsed,going,short:brief,byRound,left,due:!manual&&left<=0};
  }
  function updateCache(){
   if(!visible)return;
@@ -2540,10 +2333,7 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
   scope=key;storage.setItem('desk.v64.focus',key);
   for(const t of tables){
    const panel=part(t,'panel');panel.hidden=!scope.includes(t.key);
-   if(panel.hidden){
-    const camera=part(t,'camera').querySelector('details[open]');
-    if(camera)camera.open=false;
-   }
+
   }
   $('table-board').dataset.scope=key;
   for(const el of document.querySelectorAll('button[data-scope]'))el.setAttribute('aria-pressed',String(el.dataset.scope===scope));
@@ -2571,7 +2361,7 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
   text($('btn-unlock-audio'),L('识别声卡','Détecter les sorties'));
   if(language===appState.uiLang)return;
   const drafts=tables.flatMap(t=>t.ids).map(id=>[$('dt-question-'+id)?.value,$('dt-extra-'+id)?.open]);
-  closePicker();window.OKTableView?.dispose();language=appState.uiLang;
+  closePicker();language=appState.uiLang;
   $('table-board').innerHTML=toolbar()+tables.map(layout).join('')+dialogHTML();
   $('dt-products').addEventListener('click',e=>{if(e.target!==$('dt-products'))return;const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closePicker();});
   $('dt-products').addEventListener('close',()=>{if(!$('dt-products')?.open)picker=null;});
@@ -2582,7 +2372,7 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
     if(open)$('dt-extra-'+id).open=true;
     if(value){$('dt-question-'+id).value=value;preview(id);}
    }
-   try{window.OKTableView?.mount(part(t,'camera'),t.key,language);}catch{}
+
   }
   setScope(scope);
  }
@@ -2597,14 +2387,15 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
   const words=normal($('dt-query').value).trim().split(/\s+/);
   const items=appState.catalog.filter(p=>eligible(p)&&words.every(w=>normal([p.code,p.pid,p.shortFr,p.productName,p.rawTitleFr,p.productNameLocal,p.specFr,p.specZh,p.regularPrice,p.category].join(' ')).includes(w)));
   const digits=words.length===1&&/^\d{1,2}$/.test(words[0])?Number(words[0]):null;
-  const rank=p=>digits!==null&&Number(p.code.slice(-2))===digits?-1:Number(short(p))*2+Number(!picker.ids.includes(Number(p.boothGroup)));
+  const tried=p=>picker.ids.some(id=>ensurePlayer(id).programmes?.get(p.code)?.recent.length);
+  const rank=p=>digits!==null&&Number(p.code.slice(-2))===digits?-1:Number(short(p))*4+2*Number(tried(p))+Number(!picker.ids.includes(Number(p.boothGroup)));
   items.sort((a,b)=>rank(a)-rank(b)||a.code.localeCompare(b.code));
   const list=$('dt-results');
   list.innerHTML=items.map(p=>{
    const current=p.code===picker.pick;
-   return `<button type="button" data-product="${esc(p.code)}" ${current?'data-current="true"':''}><span class="ds-code">${esc(p.code)}</span>
-    <span><strong>${esc(desc(p))}</strong><small>${esc(p.pid)} · ${esc(p.regularPrice||'')}</small></span>
-    <em>${current?L('当前','Actuel'):short(p)?L('短款','Court'):L('主推','Principal')}</em></button>`;
+   return `<button type="button" data-product="${esc(p.code)}" ${current?'data-current="true"':tried(p)?'data-seen="true"':''}><span class="ds-code">${esc(p.code)}</span>
+    <span><strong>${esc(desc(p))}</strong><small>${esc(p.pid)} · ${esc(p.regularPrice||'')} · ${lengthLabel(p.code)}</small></span>
+    <em>${current?L('当前','Actuel'):tried(p)?L('讲过','Déjà présenté'):short(p)?L('短款','Court'):L('主推','Principal')}</em></button>`;
   }).join('')||`<p>${L('没有找到，试试商品编号或换个关键词。','Aucun résultat. Essayez le code ou un autre mot.')}</p>`;
   list.scrollTop=0;
  }
@@ -2637,7 +2428,7 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
      const num=Number($('dt-time').value);
      if(Number.isInteger(num)&&num>=1&&num<=360)minutes=num;
      else showToast(L('请输入 1 到 360 分钟。','Choisissez entre 1 et 360 minutes.'));
-     $('dt-time').value=minutes;manual=$('dt-style').value==='manual';
+     $('dt-time').value=minutes;mode=$('dt-style').value;manual=mode==='manual';storage.setItem('desk.v65.rappel',mode);
      storage.setItem(minKey,String(minutes));storage.setItem('desk.v64.manual',manual?'1':'0');
      for(const x of tables)if(x.clock)x.clock.override=0;
     }
@@ -2647,6 +2438,7 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
    }
    if(e.type!=='click'||el.tagName!=='BUTTON')return;
    if(el.dataset.scope){setScope(el.dataset.scope);return;}
+   if(el.id==='dt-help'){const box=$('dt-public');box.hidden=!box.hidden;el.setAttribute('aria-expanded',String(!box.hidden));return;}
    if(el.id==='dt-close'){closePicker();return;}
    if(el.dataset.product&&picker){
     const target=picker;closePicker();await choose(target,el.dataset.product);return;
@@ -2661,7 +2453,7 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
     case 'stop':stop(t);break;
     case 'extend':{
      const tm=clock(t);
-     if(tm?.due&&!t.offer)t.clock.override=tm.elapsed+(tm.short?units[t.code]*1000:900000);
+     if(tm?.due&&!t.offer){if(tm.byRound)extendRound(t);else t.clock.override=tm.elapsed+900000;}
      break;
     }
     case 'test':$('booth-card-'+id).querySelector('[data-action="find"]').click();break;
@@ -2678,6 +2470,16 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
   finally{if(visible&&e.type!=='input')render();}
  }
  function connect(){
+  // Use the existing voice analyser. No separate input stream or capture device.
+  setInterval(()=>{
+   if(!visible||document.hidden)return;
+   for(const t of tables)if(scope.includes(t.key))for(const id of t.ids){
+    const bar=$('dt-meter-'+id);
+    if(!bar||bar.hidden)continue;
+    const level=OKAudio.status(id).levels.voice;
+    bar.value=Number.isFinite(level)?Math.max(0,Math.min(60,60+level)):0;
+   }
+  },160);
   $('toggle-tables').addEventListener('click',()=>visible?exit():open());
   for(const name of ['change','input','click'])$('table-board').addEventListener(name,handle);
   $('table-board').addEventListener('keydown',e=>{
@@ -2687,7 +2489,7 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
    }
    if(e.key==='Enter'&&e.target.id==='dt-time')e.target.blur();
   });
-  window.addEventListener('pagehide',()=>window.OKTableView?.dispose());
+
  }
 
 function toolbar(){
@@ -2695,11 +2497,14 @@ function toolbar(){
    <div class="dt-tabs" aria-label="${L('显示哪桌','Affichage')}">
    ${['AB','A','B'].map(k=>`<button type="button" data-scope="${k}">${k==='AB'?L('双桌','A + B'):L(k+' 桌','Table '+k)}</button>`).join('')}</div>
    <div class="dt-duration"><select id="dt-style" aria-label="${L('提醒方式','Mode de rappel')}">
-     <option value="auto">${L('主推提醒','Rappel principal')}</option><option value="manual" ${manual?'selected':''}>${L('只手动','Sans rappel')}</option></select>
+     <option value="round" ${mode==='round'?'selected':''}>${L('一轮将结束时提醒','Rappel en fin de tour')}</option><option value="auto" ${mode==='auto'?'selected':''}>${L('主推定时','Minuteur principal')}</option><option value="manual" ${manual?'selected':''}>${L('只手动','Sans rappel')}</option></select>
     <label id="dt-period"><input id="dt-time" aria-label="${L('主推分钟数','Durée du produit principal')}" type="number" min="1" max="360" step="1" value="${minutes}"> ${L('分钟','min')}</label>
    </div>
    <span class="dt-explain" id="dt-explain"></span>
-  </section>`;
+   <div class="dt-insight"><span>${L('音量条显示电脑输出','Niveaux du PC')}</span> · <button type="button" id="dt-help" aria-expanded="false" aria-controls="dt-public">${L('观众端巡检','Retour du direct')}</button></div>
+  </section>
+  <section id="dt-public" hidden>${L('音量条只显示这台电脑的人声。观众端的声音、画面和飞书状态请看管理电脑上的「直播巡检」。没有检测结果时，用另一台设备打开直播间回听。','Les barres indiquent la voix émise par cet ordinateur. Sur le poste de supervision, ouvrez le contrôle du direct pour vérifier le son et l’image reçus sur TikTok. Sans résultat, écoutez le direct sur un autre appareil.')}
+  ${location.hostname==='127.0.0.1'&&location.port==='18633'?'<a href="http://127.0.0.1:38962/" target="_blank" rel="noopener noreferrer">'+L('本机已启动巡检时，点这里查看','Ouvrir le contrôle déjà lancé sur ce PC')+'</a>':''}</section>`;
  }
  function dialogHTML(){
   return `<dialog id="dt-products" aria-labelledby="dt-dialog-title">
@@ -2742,12 +2547,16 @@ function toolbar(){
         <select id="dt-sink-${i}" aria-label="${pad(i)} · ${L('选声卡','Sortie audio')}"></select>
         <button type="button" class="dt-button" id="dt-test-${i}" data-lane="${i}" data-do="test">${L('测音','Tester')}</button>
        </div>
+       <progress id="dt-meter-${i}" max="60" value="0" class="dt-meter" aria-label="${L('电脑人声音量','Niveau de la voix sur cet ordinateur')}" hidden></progress>
        <span id="dt-status-${i}" class="dt-status"></span>
+       <small class="dt-count" id="dt-count-${i}" hidden></small>
        <button type="button" id="dt-play-${i}" data-do="lane" data-lane="${i}" class="dt-button"></button>
       </div>
       <div id="dt-speech-${i}" class="dt-speech" lang="fr"></div>
       <details id="dt-extra-${i}" class="dt-extra">
-       <summary>${L('回应观众','Répondre')}</summary>
+       <summary>${L('下一句和回应','Suite et réponse')}</summary>
+       <div id="dt-path-${i}" class="dt-path"></div>
+       <div id="dt-next-${i}" class="dt-next"></div>
        <div><input id="dt-question-${i}" maxlength="300" placeholder="${L('粘贴法语问题','Question en français')}" aria-label="${pad(i)} · ${L('法语问题','Question')}">
        <button type="button" id="dt-reply-${i}" data-lane="${i}" data-do="answer" class="dt-button">${L('播放回应','Lire la réponse')}</button></div>
        <div id="dt-answer-${i}"></div>
@@ -2756,12 +2565,13 @@ function toolbar(){
     </section>
     <section class="dt-launch" id="${id('launch')}"><p id="${id('prompt')}"></p>
      ${button('start',L('启动本桌','Démarrer la table'),'dt-go')}</section>
-    <div id="${id('camera')}" class="dt-camera"></div>
+
    </div>
   </article>`;
  }
  function showRow(t,id,live){
   const p=ensurePlayer(id),s=OKAudio.status(id),o=t.offer,row=$('dt-row-'+id);
+  lineInfo(t,p,s,live);
   const issue=laneIssue(id);
   const error=s.fault?explain(s.fault):p.fault?explain(p.fault):s.bound?issue:live?issue:'';
   const msg=error||(s.preview?L('测音中','Test'):!p.playing?(live?L('已暂停','En pause'):''):p.state==='hold'?L('已讲完','Prêt'):
@@ -2781,17 +2591,19 @@ function toolbar(){
  }
  function render(){
   if(!visible||!part(tables[1],'panel'))return;
-  $('dt-period').hidden=manual;
-  text($('dt-explain'),manual?L('随时手动换商品','Changez quand vous voulez'):L('短款约 3 分钟 · 到点只提醒','Série courte ≈ 3 min · Aucun changement automatique'));
+  $('dt-period').hidden=mode!=='auto';
+  text($('dt-explain'),manual?L('随时手动换商品','Changez quand vous voulez'):L('只提醒，等你换品','Vous décidez quand changer'));
   for(const t of tables){
    const node=k=>part(t,k),put=(k,v)=>text(node(k),v);
    const live=active(t),o=t.offer,prod=selected(t),tm=clock(t);
    const missing=t.ids.filter(id=>laneIssue(id));
    const ready=!!o&&canConfirm(t,o),moving=o?.stage==='draining';
    const waiting=t.busy||t.ids.some(id=>ensurePlayer(id).starting||OKAudio.status(id).preview);
+   const speaking=t.ids.filter(id=>ensurePlayer(id).playing).length;
    const sim=t.ids.every(id=>OKAudio.status(id).simulation);
    node('panel').dataset.live=String(live);
-   put('state',ready?L('等你换好','À vous de changer'):moving?L('正在收尾','Fin de phrase'):live&&missing.length?L('检查声卡','Vérifiez les sorties'):live?(sim?L('无声演练','Simulation'):L('播音中','Lecture')):missing.length?L('声卡 ','Sorties ')+(3-missing.length)+'/3':L('已就绪','Prête'));
+   put('state',ready?L('等你换好','À vous de changer'):moving?L('正在收尾','Fin de phrase'):live&&missing.length?L('检查声卡','Vérifiez les sorties'):live?(sim?L('无声演练','Simulation'):L('播音中 ','Lecture ')+speaking+'/3'):missing.length?L('声卡 ','Sorties ')+(3-missing.length)+'/3':L('已就绪','Prête'));
+   node('state').dataset.partial=String(live&&!o&&(speaking!==3||missing.length>0));
    put('session',tm?L('本场 ','Session ')+fmtHms(Math.floor(((t.previous||0)+tm.elapsed)/1000)):'');
    node('stop').hidden=!live&&!t.busy;
    node('launch').hidden=live||!!o;
@@ -2802,7 +2614,7 @@ function toolbar(){
      waiting?L('请稍等…','Un instant…'):sim?L('仅演练，手机不会收到声音。','Simulation sans son sur les téléphones.'):
      L('③ 核对实物和三台手机的商品卡。','③ Vérifiez l’article et les trois fiches.'));
    node('pick').disabled=!!o||waiting;
-   put('kind',(ready?L('原商品','Article précédent'):live?L('正在讲','En cours'):L('① 选商品','① Choisir un article'))+'    ·    '+(short(prod)?L('短款','Série courte'):L('主推','Principal')));
+   put('kind',(ready?L('原商品','Article précédent'):live?L('正在讲','En cours'):L('① 选商品','① Choisir un article'))+'    ·    '+(short(prod)?L('短款','Série courte'):L('主推','Principal'))+'    ·    '+lengthLabel(prod.code));
    put('title',prod.code+'  '+desc(prod));
    put('pid',L('参考价 ','Prix indicatif ')+prod.regularPrice+'     ·     '+L('商品编号 ','ID ')+prod.pid);
    put('change',live?L('换商品','Changer'):L('选商品','Choisir'));
@@ -2812,9 +2624,9 @@ function toolbar(){
     const [now,then]=displayTips(byCode(t.code),tm);
     put('now',L('现在 · ','Maintenant · ')+now);put('then',L('随后 · ','Puis · ')+then);
     put('watch',L('本款 ','Article ')+fmtHms(Math.floor(tm.elapsed/1000)));
-    put('note',manual?L('手动换品','Changement manuel'):tm.due?L('到时间了，可继续讲或换商品','Continuer ou changer d’article'):L('提醒还有 ','Rappel dans ')+fmtHms(Math.ceil(tm.left/1000)));
+    put('note',manual?L('手动换品','Changement manuel'):tm.due?(tm.byRound?L('这轮快结束或已循环，可以换品','Fin du tour · Article suivant ?'):L('可以继续讲或换商品','Continuer ou changer d’article')):L('距离提醒约 ','Rappel dans ≈ ')+mmss(Math.ceil(tm.left/1000)));
     node('rhythm').dataset.due=String(tm.due);node('extend').hidden=!tm.due;
-    put('extend',tm.short?L('再讲一轮','Encore un tour'):L('再讲 15 分钟','+ 15 min'));
+    put('extend',tm.byRound?L('再讲一轮','Encore un tour'):L('再讲 15 分钟','+ 15 min'));
    }
    node('offer').hidden=!o;node('panel').dataset.ready=String(ready);
    if(o){
@@ -2824,7 +2636,7 @@ function toolbar(){
     put('progress',bad?pad(bad)+' · '+problem(t,o,bad):
      o.stage==='select'?L('检查声卡或缓存后重试。','Vérifiez les sorties et le cache.'):
      !moving?L('正在检查三路音频…','Vérification des trois pistes…'):
-     ready?L('3/3 都讲完了。换实物和三张商品卡，再继续。','3/3 · Changez l’article et les trois fiches avant de reprendre.'):
+     ready?(speaking<3?L('3/3 已就绪。暂停的机位仍会暂停。请换实物和三张卡。','3/3 · Les postes en pause le restent. Changez l’article et les trois fiches.'):L('3/3 都讲完了。换实物和三张商品卡，再继续。','3/3 · Changez l’article et les trois fiches avant de reprendre.')):
      count+'/3 · '+L('还在讲，请先留着原商品。','Laissez l’article actuel en place.'));
     node('offer').dataset.ready=String(ready);
     node('confirm').hidden=!ready||o.initial;node('confirm').disabled=!ready;
