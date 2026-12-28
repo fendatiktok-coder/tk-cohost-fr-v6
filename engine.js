@@ -43,7 +43,7 @@
     const defaultTrack = library.find(t=>t.style===(legacy==='breeze'?'shop':'cafe')) || library[0];
     const trackId = typeof input.trackId==='string' && input.trackId || defaultTrack?.id || '';
     return {
-      enabled: typeof input.enabled==='boolean' ? input.enabled : legacy !== 'off',
+      enabled: typeof input.enabled==='boolean' ? input.enabled : false,
       trackId,
       volume:clamp(input.volume,0,100,64),
       mode:good(input.mode,['loop','sequence','shuffle','auto'],'sequence'),
@@ -56,7 +56,7 @@
     const key = id===MON ? 'cohost_monitor_sink' : 'cohost_sink_'+id;
     let target=deviceId(read(key));
     // V5's default alias was not an explicit release of a dedicated line.
-    if(target===DEFAULT && read(key)!==DEFAULT) target='';
+    if(target===DEFAULT) target='';
     if(target==='communications') target='';
     return {deviceId:target,label:read('cohost_sink_label_'+id),groupId:'',bound:false};
   }
@@ -86,7 +86,7 @@
     if(id===MON && [SILENT,DEFAULT,'communications'].includes(sink)) fail('no_monitor');
     if(sink===SILENT) return {deviceId:sink,label:'',groupId:'',bound:true};
     if(sink==='communications') fail('unsupported');
-    if(sink===DEFAULT) return {deviceId:DEFAULT,label:'',groupId:'',bound:true};
+    if(sink===DEFAULT) fail('unsupported');
     const record=(await enumerate()).find(x=>x.deviceId===sink);
     assert(record,'device_lost');
     return {deviceId:sink,label:sanitizedLabel(record.label||label),groupId:record.groupId||'',bound:true};
@@ -310,8 +310,8 @@
     const ctx = new AC({latencyHint:'interactive'});
     try {
       const input=ctx.createGain();
-      const hp=assign(ctx.createBiquadFilter(),{type:'highpass',frequency:105,Q:0.707});
-      const presence=assign(ctx.createBiquadFilter(),{type:'peaking',frequency:2600,Q:1,gain:2});
+      const hp=assign(ctx.createBiquadFilter(),{type:'highpass',frequency:78,Q:0.707});
+      const presence=assign(ctx.createBiquadFilter(),{type:'peaking',frequency:2600,Q:1,gain:0.65});
       const soft=assign(ctx.createBiquadFilter(),{type:'highshelf',frequency:7200,gain:-1.2});
       const comp=assign(ctx.createDynamicsCompressor(),{threshold:-11,knee:14,ratio:2.3,attack:0.008,release:0.18});
       const voice=assign(ctx.createGain(),{gain:voiceFactor(l.voicePct)});

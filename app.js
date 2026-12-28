@@ -42,8 +42,8 @@ const recentV5=()=>performance.now()-lastV5Signal<8000;
 function requireHandover(){
  if(!isPrimary || recentV5()){report('v5_running');return false;}
  if(!releasedForSound)releasedForSound=confirm(L(
-  '切换到 V6 前，请先在所有电脑和浏览器中停止 V5 输出和试听。确认 V5 已停止、声卡已空闲？点「取消」不发声。',
-  'Avant de passer à la V6, arrêtez la V5 et ses écoutes dans tous les navigateurs et sur tous les ordinateurs. Confirmez-vous que la V5 est arrêtée et les sorties libres ? Annuler : aucun son.'
+  '切换到 V6 前，请先在所有电脑和浏览器中停止 V5 输出和试听。预录推广不用于 TikTok Shop LIVE。确认 V5 已停止、声卡已空闲？点「取消」不发声。',
+  'Avant de passer à la V6, arrêtez la V5 et ses écoutes dans tous les navigateurs et sur tous les ordinateurs. Pas de promotion préenregistrée en LIVE TikTok Shop. Confirmez-vous que la V5 est arrêtée et les sorties libres ? Annuler : aucun son.'
  ));
  return releasedForSound;
 }
@@ -120,7 +120,7 @@ const I18N = {
     drawerTitleOnline: '🎬 直播间屏幕包装工具箱（标题 / 屏幕文字贴纸 / 置顶评论）',
     packTitleLabel: '📝 法语开播标题（开播前粘贴）',
     packStickerLabel: '🏷️ 手机直播屏幕文字贴纸（用直播间自带【贴纸/文字】放画面上方，无需纸质立牌）',
-    packPinLabel: '📌 法语置顶评论（全橱窗 40+ 低价导流）',
+    packPinLabel: '📌 法语置顶评论建议',
     btnCopyTitle: '📋 复制标题',
     btnCopySticker: '🏷️ 复制贴纸字',
     btnCopyPin: '📌 复制置顶评论',
@@ -203,7 +203,7 @@ const I18N = {
     drawerTitleOnline: '🎬 Kit Habillage Live (Titre / Sticker écran / Com. épinglé)',
     packTitleLabel: '📝 Titre Live conforme (à copier avant lancement)',
     packStickerLabel: '🏷️ Sticker texte à l’écran (outil Texte du Live, zéro papier sur la table)',
-    packPinLabel: '📌 Commentaire épinglé (+40 articles dans le panier)',
+    packPinLabel: '📌 Suggestion de commentaire à épingler',
     btnCopyTitle: '📋 Copier titre',
     btnCopySticker: '🏷️ Copier sticker',
     btnCopyPin: '📌 Copier com.',
@@ -237,7 +237,7 @@ const I18N = {
 };
 
 const appState = {
-  uiLang: storage.getItem('cohost_ui_lang') || (/^fr\b/i.test(navigator.language)?'fr':'zh'),
+  uiLang: storage.getItem('cohost_ui_lang') || (/^zh\b/i.test(navigator.language)?'zh':'fr'),
   mode: 'static',
   apiBase: '',
   buildId: '',
@@ -426,21 +426,21 @@ function formatManifestTimeShort(isoStr) {
 }
 const L=(zh,fr)=>appState.uiLang==='fr'?fr:zh;
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.0',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
+ appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.1',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
  btnStop:'⏸ 播报中',btnFindCable:'🔊 测音（需录像拔线听）',btnGuide:'📖 接线与防违规指南',volLabel:'🔊 音量',
- idleMeta:'纯线上 v6.0 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
+ idleMeta:'纯线上 v6.1 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
  guideTitle:'现场操作',guideSub:'一次只测试一根线，先录手机回放，再确认开播。',
- engineStatic:'🔵 纯线上高稳版 v6.0（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
+ engineStatic:'🔵 纯线上高稳版 v6.1（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
  dualOptFast:'每 10 句',dualOptMed:'每 20 句',dualOptSlow:'每 40 句',
  toastNoPerm:'未获得音频权限。请在浏览器授权后再点识别。',toastUnlocked:'设备列表已更新，请逐台核对声卡。',
  toastSyncing:'正在安全下载新版，继续使用现有资源…',toastSyncFail:'未能更新，请检查网络或可用空间。未覆盖当前话术。'
 });
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.0',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
+ appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.1',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
  btnStop:'⏸ En cours',btnFindCable:'🔊 Tester ce câble',btnGuide:'📖 Guide câblage & conformité',volLabel:'🔊 Vol.',
- idleMeta:'En ligne v6.0 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
+ idleMeta:'En ligne v6.1 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
  guideTitle:'Mode d’emploi',guideSub:'Testez un câble à la fois. Vérifiez l’enregistrement sur le téléphone avant le direct.',
- engineStatic:'🔵 Mode En Ligne Natif v6.0 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
+ engineStatic:'🔵 Mode En Ligne Natif v6.1 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
  dualOptFast:'10 phrases',dualOptMed:'20 phrases',dualOptSlow:'40 phrases',
  toastUnlocked:'Liste actualisée. Vérifiez chaque sortie.',toastSyncing:'Téléchargement en cours. La version actuelle reste disponible.',toastSyncFail:'Mise à jour impossible. Vérifiez la connexion et l’espace disque. Version actuelle conservée.'
 });
@@ -478,6 +478,19 @@ const issues={
  retry:['正在重试当前商品音频。','Nouvel essai pour le même article.']
 };
 const explain=err=>(issues[err?.message||err]||issues.playback_failed)[appState.uiLang==='fr'?1:0];
+Object.assign(I18N.fr,{
+ appTitle:'OKAVOL · Régie audio 6 postes · V6.1',engineStatic:'6 sorties USB · Voix de synthèse',
+ appSub:'Un câble par téléphone · Vérifiez les articles · Pas de promotion préenregistrée en LIVE TikTok Shop',
+ btnStop:'⏸ Pause',idleBadge:'Prêt',btnGuide:'Guide de câblage',guideSub:'Contrôlez chaque sortie avec un enregistrement sur le téléphone.',
+ idleFr:'Choisissez une sortie USB et un article, puis cliquez sur Démarrer.',idleZh:'Le texte de la voix apparaît ici.',
+ dualIntervalLabel:'Alternance',modeDual:'Duo sur table',turntableTip:(code,name)=>'Détail à montrer · '+code+' · '+name
+});
+Object.assign(I18N.zh,{
+ appTitle:'OKAVOL · 六路法语助播台 · V6.1',engineStatic:'六路 USB · 合成语音',
+ appSub:'一台手机对应一张声卡 · 核对实物与商品卡 · 预录推广音频不用于 TikTok Shop 直播',
+ btnStop:'⏸ 暂停',btnGuide:'接线与使用说明',idleBadge:'准备就绪',guideSub:'逐路核对，通过手机录音确认实际接收效果。',
+ idleFr:'选好独立声卡和商品，点击开始口播。',turntableTip:(code,name)=>'请展示商品细节 · '+code+' · '+name
+});
 function report(err,id){
  if(!err || (err.message||err)==='cancelled')return;
  const text=err?.localized ? err.message : explain(err);
@@ -509,14 +522,14 @@ async function syncWakeLock(){
 }
 const booth=id=>appState.booths.find(b=>b.id===id);
 const byCode=code=>appState.catalogMap.get(code);
-const valid=code=>!!byCode(code)?.takes?.some(t=>t.audioUrl);
+const valid=code=>byCode(code)?.showcaseUnavailable===false && !!byCode(code)?.takes?.some(t=>t.audioUrl);
 const savedConfirmations=read('ok6.confirmations',{}),confirmations=numericRow(savedConfirmations)?savedConfirmations:{};
 function proof(id,code){return [appState.buildId,id,code,byCode(code)?.pid,appState.todayParis].join(':');}
 const allowed=(id,code)=>valid(code)&&(!byCode(code).showcaseUnavailable || confirmations[proof(id,code)]===true);
 const selected=b=>b.displayMode==='dual'?[b.primaryCode,b.secondaryCode]:[b.primaryCode];
 const needs=b=>selected(b).filter(c=>valid(c)&&!allowed(b.id,c));
 function getDefaultSecondaryCode(b){
- return [b.preferredSecondary,...(b.basketCodes||[])].find(c=>c!==b.primaryCode&&valid(c)&&!byCode(c).showcaseUnavailable)||'';
+ return [b.preferredSecondary,...(b.basketCodes||[])].find(c=>c!==b.primaryCode&&valid(c)&&Number(byCode(c).boothGroup)===Number(b.id))||'';
 }
 function setupManifest(m){
  if(m.booths.length!==6||!m.booths.every(b=>Number.isInteger(b.id)&&b.id>=1&&b.id<=6))throw Error('invalid_manifest');
@@ -530,7 +543,7 @@ function setupManifest(m){
   const b={...src,preferredSecondary:src.secondaryCode};
   const last=old.find(x=>x.id===b.id);
   const get=k=>storage.getItem('cohost_'+k+'_'+b.id);
-  const first=get('prod'),second=get('prod2');
+  const first=last?.primaryCode||get('prod'),second=last?.secondaryCode||get('prod2');
   b.primaryCode=(allowed(b.id,first)?first:null)||[src.primaryCode,src.product?.code,...(b.basketCodes||[])].find(c=>valid(c)&&!byCode(c).showcaseUnavailable)||'';
   b.secondaryCode=second!==b.primaryCode&&allowed(b.id,second)?second:getDefaultSecondaryCode(b);
   b.displayMode=(get('mode')||src.displayMode)==='dual'&&b.primaryCode&&b.secondaryCode?'dual':'single';
@@ -541,6 +554,38 @@ function setupManifest(m){
   b.dualIntervalSegments=[10,20,40].includes(interval)?interval:10;
   return b;
  });
+}
+function proposeProduct(id,slot,code){
+ const b=booth(id),item=byCode(code);
+ if(!valid(code)){updateBoothProductHeaderDom(id);throw Error('empty');}
+ if(code===(slot===1?b.primaryCode:b.secondaryCode)){return clearOffer(b);}
+ b.offer={slot,code,pid:item.pid,build:appState.buildId};
+ updateBoothProductHeaderDom(id);renderOffer(b);
+}
+function renderOffer(b){
+ const el=$('change-'+b.id);if(!el)return;
+ el.classList.toggle('hidden',!b.offer);
+ if(!b.offer)return;
+ const t=byCode(b.offer.code);
+ el.querySelector('span').textContent='['+t.code+'] '+L(t.productName,t.shortFr)+' · PID '+t.pid+' · '+L('实物和手机商品一致？','Article et fiche vérifiés ?');
+}
+function clearOffer(b){b.offer=null;renderOffer(b);updateBoothProductHeaderDom(b.id);}
+function acceptOffer(b){
+ const x=b.offer;clearOffer(b);
+ if(!x||x.build!==appState.buildId||!valid(x.code)||byCode(x.code).pid!==x.pid)return;
+ if(b.displayMode==='dual'&&x.code===(x.slot===1?b.secondaryCode:b.primaryCode)){
+   switchSlot(b,x.slot===1?2:1);return;
+ }
+ editProduct(b.id,x.slot,x.code);
+}
+function nextProduct(b){
+ const list=appState.catalog.filter(p=>Number(p.boothGroup)===b.id&&valid(p.code));
+ const cur=b.offer?.code||b.product?.code;
+ const idx=list.findIndex(x=>x.code===cur);
+ if(!list.length||list.length===1&&idx===0)return showToast(L('本机暂无下一款','Aucun autre article pour ce poste.'));
+ const code=list[(idx+1)%list.length].code;
+ if(code===b.product?.code)return clearOffer(b);
+ proposeProduct(b.id,b.activeSlot,code);
 }
 function editProduct(id,slot,code){
  const b=booth(id);
@@ -567,6 +612,7 @@ function confirmProduct(id,code){
 function setMode(id,mode){
  const b=booth(id);
  if(mode===b.displayMode)return;
+ clearOffer(b);
  if(mode==='dual'){
   if(!b.primaryCode)throw Error('empty');
   if(!b.secondaryCode||b.secondaryCode===b.primaryCode||!allowed(id,b.secondaryCode))b.secondaryCode=getDefaultSecondaryCode(b);
@@ -581,7 +627,7 @@ function switchSlot(b,slot){
  const p=ensurePlayer(b.id), old=b.product?.code;
  b.activeSlot=slot;b.product=byCode(slot===2?b.secondaryCode:b.primaryCode);
  if(b.product?.code!==old){
-  p.queue=[];p.recentIds=[];p.segmentsOnProduct=0;
+  p.queue=[];p.recentIds=[];p.segmentsOnProduct=0;p.deck=[];
   appState.customerCards[b.id]=[];renderCustomerFeedDom(b.id);
   const input=$('chat-input-'+b.id);if(input)input.value='';
   cancelVoice(p);
@@ -593,117 +639,33 @@ function switchSlot(b,slot){
  updateBoothProductHeaderDom(b.id);OKOffline.select(appState.booths);
 }
 
-function pickNextStaticSegment(booth, p) {
-  if (p.queue.length > 0) {
-    return p.queue.shift();
-  }
-
-  // 双品同盘模式：到达设定句数后，在自选品 ① 与品 ② 之间平滑交替（绝不切到盘外商品）
-  const dualInterval = Math.max(4, Number(booth.dualIntervalSegments) || 10);
-  if (
-    booth.displayMode === 'dual' &&
-    booth.primaryCode &&
-    booth.secondaryCode &&
-    booth.primaryCode !== booth.secondaryCode &&
-    p.segmentsOnProduct >= dualInterval
-  ) {
-    p.segmentsOnProduct = 0;
-    const nextSlot = booth.activeSlot === 2 ? 1 : 2;
-    const nextCode = nextSlot === 2 ? booth.secondaryCode : booth.primaryCode;
-    const nextProd = appState.catalogMap.get(nextCode);
-    if (nextProd) {
-      booth.activeSlot = nextSlot;
-      booth.product = nextProd;
-      appState.customerCards[booth.id]=[];renderCustomerFeedDom(booth.id);$('chat-input-'+booth.id).value='';
-      updateBoothProductHeaderDom(booth.id);
-      const nextPersona = appState.personaPacks[nextProd.boothGroup] || appState.personaPacks[booth.id] || Object.values(appState.personaPacks)[0];
-      const pivots = Array.isArray(nextPersona?.dualSwitch) ? nextPersona.dualSwitch : [];
-      if (pivots.length > 0) {
-        const pivotClip = pivots[Math.floor(Math.random() * pivots.length)];
-        return {
-          id: `${pivotClip.id}_${Date.now()}`,
-          pivot:true,
-          isInterject: false,
-          badge: `🔄 同盘切至品${nextSlot === 1 ? '①' : '②'}`,
-          text: pivotClip.text,
-          zh: `${pivotClip.zh}（切至 [${nextProd.code}] ${nextProd.productName}）`,
-          audioUrl: pivotClip.audioUrl,
-          pauseAfterMs: 950
-        };
-      }
-    }
-  }
-
-  const prod = appState.catalogMap.get(booth.product?.code) || booth.product || {};
-  const persona = appState.personaPacks[prod.boothGroup] || appState.personaPacks[booth.id] || Object.values(appState.personaPacks)[0];
-  const takes = Array.isArray(prod.takes) ? prod.takes : [];
-
-  let chosen = null;
-
-  // 本地独立节奏穿插：每 6 句全橱窗 40+ 低价导流 + 每 12 句自然时段问候（完全在当前网页独立执行，不受外部遥控干扰）
-  const scEvery = Number(appState.localCadence?.showcaseEveryN ?? 6);
-  const awEvery = Number(appState.localCadence?.autoWelcomeEveryN ?? 12);
-
-  if (persona && p.spokenCount > 0 && awEvery > 0 && p.spokenCount % awEvery === 0) {
-    const slot = getParisSlot();
-    const welcomeClip = persona.situations?.welcome;
-    const todPool = persona.tod?.[slot] || persona.fillers || [];
-    const pool = welcomeClip ? [welcomeClip, ...todPool] : todPool;
-    if (Array.isArray(pool) && pool.length > 0) {
-      const lastId = p.recentIds[p.recentIds.length - 1];
-      const cands = pool.filter((x) => x.id !== lastId);
-      chosen = (cands.length > 0 ? cands : pool)[Math.floor(Math.random() * (cands.length > 0 ? cands.length : pool.length))];
-    }
-  } else if (persona && p.spokenCount > 0 && scEvery > 0 && p.spokenCount % scEvery === 0 && Array.isArray(persona.showcaseBrowse) && persona.showcaseBrowse.length > 0) {
-    const pool = persona.showcaseBrowse;
-    const lastId = p.recentIds[p.recentIds.length - 1];
-    const cands = pool.filter((x) => x.id !== lastId);
-    chosen = (cands.length > 0 ? cands : pool)[Math.floor(Math.random() * (cands.length > 0 ? cands.length : pool.length))];
-  } else if (persona && p.spokenCount > 0 && p.spokenCount % 14 === 0 && Array.isArray(persona.fillers) && persona.fillers.length > 0) {
-    const pool = persona.fillers;
-    const lastId = p.recentIds[p.recentIds.length - 1];
-    const cands = pool.filter((x) => x.id !== lastId);
-    chosen = (cands.length > 0 ? cands : pool)[Math.floor(Math.random() * (cands.length > 0 ? cands.length : pool.length))];
-  }
-
-  if (!chosen && takes.length > 0) {
-    const lastId = p.recentIds[p.recentIds.length - 1];
-    const recent4 = new Set(p.recentIds.slice(-4));
-    let cands = takes.filter((x) => x.id !== lastId && !recent4.has(x.id));
-    if (cands.length === 0) cands = takes.filter((x) => x.id !== lastId);
-    if (cands.length === 0) cands = takes;
-    chosen = cands[Math.floor(Math.random() * cands.length)];
-  }
-
-  if (!chosen) {
-    return {
-      id: `empty_${Date.now()}`,
-      isInterject: false,
-      badge: '待机',
-      text: '',
-      zh: '',
-      audioUrl: '',
-      pauseAfterMs: 1500
-    };
-  }
-
-  // 紧凑真人换气节奏：0.9s ~ 1.9s 常规换气（均值 1.4s），每 12 句 2.4s ~ 3.6s 短暂展示气口，每 100 句提醒现场拨一下转盘
-  let pauseAfterMs = 900 + Math.floor((Math.random() + Math.random()) * 500);
-  if ((p.spokenCount+1) % 100 === 0) {
-    pauseAfterMs = 3200 + Math.floor(Math.random() * 1300);
-  } else if ((p.spokenCount+1) % 12 === 0) {
-    pauseAfterMs = 2400 + Math.floor(Math.random() * 1200);
-  }
-
-  return {
-    id: chosen.id,
-    isInterject: false,
-    badge: chosen.badge || '自然口播',
-    text: chosen.text,
-    zh: chosen.zh,
-    audioUrl: chosen.audioUrl,
-    pauseAfterMs
-  };
+function pickNextStaticSegment(booth,p) {
+ if(p.queue.length)return p.queue.shift();
+ // Duo is for two products physically displayed together. Do not rotate during a pending edit.
+ if(!booth.offer && booth.displayMode==='dual' && booth.primaryCode!==booth.secondaryCode &&
+    p.segmentsOnProduct>=booth.dualIntervalSegments && selected(booth).every(code=>allowed(booth.id,code))){
+   booth.activeSlot=booth.activeSlot===2?1:2;
+   booth.product=byCode(booth.activeSlot===2?booth.secondaryCode:booth.primaryCode);
+   appState.customerCards[booth.id]=[];renderCustomerFeedDom(booth.id);$('chat-input-'+booth.id).value='';
+   p.segmentsOnProduct=0;p.recentIds=[];p.deck=[];updateBoothProductHeaderDom(booth.id);
+ }
+ const prod=byCode(booth.product?.code); if(!prod?.takes?.length)return;
+ const last=p.recentIds.at(-1);
+ if(!p.deck?.length || p.deckCode!==prod.code){
+   const pool=[...prod.takes],front=[];
+   if(!p.segmentsOnProduct){
+    for(const k of ['t1_intro','t2_spec']){const ix=pool.findIndex(x=>x.key===k);if(ix>=0)front.push(pool.splice(ix,1)[0]);}
+   }
+   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+   const recent=p.recentIds.slice(-Math.min(3,Math.floor(prod.takes.length/2)));
+   pool.sort((a,b)=>Number(recent.includes(a.id))-Number(recent.includes(b.id)));
+   p.deck=front.concat(pool);p.deckCode=prod.code;
+ }
+ if(p.deck.length>1&&p.deck[0].id===last)p.deck.push(p.deck.shift());
+ const clip=p.deck.shift();
+ const question=clip.text.trim().endsWith('?');
+ const pauseAfterMs=(question?2850:(p.segmentsOnProduct%4===3?2300:1150))+Math.round(Math.random()*520);
+ return {...clip,isInterject:false,pauseAfterMs};
 }
 function showTurntableAlert(boothId, code, name) {
   const el = document.getElementById(`tt-alert-${boothId}`);
@@ -813,7 +775,7 @@ async function startBooth(id){
  if(!a.simulation&&!requireHandover())return;
  const session=++p.session;
  p.starting=true;p.playing=true;p.state='loading';p.fault='';p.runSec=0;p.since=p.countedAt=performance.now();
- p.streak=0;p.firstFailedAt=0;p.queue=[];p.segmentsOnProduct=0;
+ p.streak=0;p.firstFailedAt=0;p.queue=[];p.segmentsOnProduct=0;p.deck=[];p.recentIds=[];
  updateBoothPlayingUi(id,true);syncWakeLock();
  try{
   await OKAudio.start(id);
@@ -823,6 +785,7 @@ async function startBooth(id){
 }
 function stopBooth(id,fault=''){
  const p=ensurePlayer(id);
+ if(booth(id)?.offer)clearOffer(booth(id));
  countRuntime(p);if(p.playing)p.runSec=(performance.now()-p.since)/1000;
  p.playing=false;p.starting=false;p.session++;p.queue=[];p.segmentsOnProduct=0;
  if(p.firstFailedAt){p.faultSeconds+=(Date.now()-p.firstFailedAt)/1000;p.firstFailedAt=0;}
@@ -847,22 +810,11 @@ async function triggerQuickInterject(boothId,situationKey,comment=''){
   const prod = appState.catalogMap.get(booth.product?.code) || booth.product || {};
   const persona = appState.personaPacks[prod.boothGroup] || appState.personaPacks[boothId] || Object.values(appState.personaPacks)[0];
   const takes = Array.isArray(prod.takes) ? prod.takes : [];
-  let clip = null;
-  if (situationKey === 'price') clip = takes.find((x) => x.key === 't10_card');
-  else if (situationKey === 'spec') clip = takes.find((x) => x.key === 't9_faq') || takes.find((x) => x.key === 't2_spec');
-  else if (situationKey === 'showcase') {
-    const browsePool = Array.isArray(persona?.showcaseBrowse) ? persona.showcaseBrowse : [];
-    clip = persona?.situations?.showcase || (browsePool.length > 0 ? browsePool[Math.floor(Math.random() * browsePool.length)] : null);
-  }
-  else if (situationKey === 'shipping') clip = persona?.situations?.shipping;
-  else if (situationKey === 'gift') clip = persona?.situations?.gift;
-  else if (situationKey === 'order') clip = persona?.situations?.order;
-  else clip = persona?.situations?.welcome;
-
+  const clip=situationKey==='spec' ? takes.find(t=>t.key==='t2_spec') : persona?.situations?.[situationKey];
   if (!clip || !clip.audioUrl) throw Error('empty');
 
   const seg = {
-    id: `q_${situationKey}_${Date.now()}`,
+    id: clip.id,
     isInterject: true,
     badge: clip.badge || '⚡ 实时回应',
     text: clip.text,
@@ -883,12 +835,13 @@ async function triggerQuickInterject(boothId,situationKey,comment=''){
   return;
  }
  if(p.queue.length>=8)throw Error('full');
+ if(p.queue.some(x=>x.id===seg.id))return;
  p.queue.push(seg);showToast(t('toastQueued',boothId));
  if(p.state==='gap'&&p.timer)schedule(p,100);
 }
 function getDeviceRows(selectedId,monitor){
  const rows=[['',monitor?L('选择独立耳机','Choisir un casque'):L('请选择声卡','Choisir une sortie')]];
- if(!monitor)rows.push(['@silent',L('无声演练 · 不计台账','Simulation silencieuse · hors registre')],['@default',L('系统默认 · 仅限单台','Sortie par défaut · test solo')]);
+ if(!monitor)rows.push(['@silent',L('无声演练 · 不计台账','Simulation silencieuse · hors registre')]);
  appState.audioOutputs.forEach((d,i)=>rows.push([d.deviceId,d.label||t('unnamedSink',i+1)]));
  if(selectedId&&!rows.some(x=>x[0]===selectedId))rows.push([selectedId,L('原设备未找到','Appareil introuvable')]);
  return rows;
@@ -967,17 +920,22 @@ async function handleSendCustomCustomerQuestion(boothId) {
   if (!comment) return;
   input.value = '';
 
-  const lower = comment.toLowerCase();
-  let key = 'spec';
-  if (/(autre|catalogue|vitrine|panier|boutique|liste|plus)/i.test(lower)) key = 'showcase';
-  else if (/(prix|combien|tarif|coupon|0[,.]01)/i.test(lower)) key = 'price';
-  else if (/(livraison|livr|colis|paris|lyon|marseille|france)/i.test(lower)) key = 'shipping';
-  else if (/(command[ée]|achet[ée])/i.test(lower)) key = 'order';
+  const lower=comment.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let key='check';
+  if(/allerg|gluten|lactose|arachide|intoleran/.test(lower))key='allergen';
+  else if(/retour|rembours/.test(lower))key='returns';
+  else if(/suivi|mon colis|commande passee|j.ai (commande|achete)/.test(lower))key='order';
+  else if(/livr|delai|exped|frais de port/.test(lower))key=/quand|date|delai|jour|temps|arriv/.test(lower)?'delay':'shipping';
+  else if(/compatible|danger|grossesse|halal|vegan|garanti|traitement|ingredient|peau|effet|composition|convient/.test(lower))key='check';
+  else if(/quantite|combien (de|d['’])|poids|gramme|contenance|ml\b|piece|taille|format|dimension|volume|modele|pointure/.test(lower))key='spec';
+  else if(/prix|combien|tarif|coupon|coute|euros?|promo/.test(lower))key='price';
+  else if(/autre|catalogue|vitrine|panier|boutique|liste/.test(lower))key='showcase';
+  else if(/^(bonjour|salut|bonsoir|hello|coucou)[ !.]*$/.test(lower))key='welcome';
   await triggerQuickInterject(boothId, key, comment);
 }
 function export32DayCsv() {
   saveLedger32d();
-  const header = ['Date(Paris)', 'Phone', 'AtExport_Code', 'AtExport_Name', 'PC_VoiceSec_V5Historical', 'Duration(HH:MM:SS)', 'V6_ProgramSec_InclRehearsal','Goal_6h_Baseline', 'Goal_12h_Full'];
+  const header = ['Date(Paris)', 'Phone', 'PC_VoiceSec_V5Historical', 'Duration(HH:MM:SS)', 'V6_ProgramSec_InclRehearsal','Goal_6h_Baseline', 'Goal_12h_Full'];
   const rows = [header.join(',')];
   const dayKeys = Object.keys(appState.ledger32d).sort().slice(-32);
   for (const day of dayKeys) {
@@ -987,8 +945,6 @@ function export32DayCsv() {
       rows.push([
         `"${day}"`,
         `"Phone #${b.id}"`,
-        `"${b.product?.code || ''}"`,
-        `"${(b.product?.productName || '').replace(/"/g, '""')}"`,
         Math.floor(sec),
         `"${fmtHms(sec)}"`,
         Math.floor(runtimeDays[day]?.[b.id]||0),
@@ -1059,7 +1015,7 @@ function updateBoothProductHeaderDom(boothId) {
 
   const disp = appState.uiLang === 'fr' ? (prod.shortFr || prod.productNameLocal || prod.productName) : prod.productName;
   if (prodSubEl) prodSubEl.textContent = `[${prod.code || 'OKV'}] ${disp || ''}`;
-  if (priceEl) priceEl.textContent = `${prod.regularPrice || ''}`;
+  if (priceEl) priceEl.textContent = L('参考 ','Indic. ')+(prod.regularPrice || '');
   if (pidEl) pidEl.textContent = `PID: ${prod.pid || '--'}`;
   if (selEl && (booth.primaryCode || prod.code)) selEl.value = booth.primaryCode || prod.code;
   if (sel2El && booth.secondaryCode) sel2El.value = booth.secondaryCode;
@@ -1201,7 +1157,7 @@ function buildProductOptionsHtml(booth, selectedCodeOverride) {
     const title = appState.uiLang === 'fr' ? (p.shortFr || p.productNameLocal) : p.productName;
     const prefix = p.showcaseUnavailable ? (appState.uiLang === 'fr' ? '⚠️ [Hors API] ' : '⚠️ [未入窗] ') : '';
     const sel = p.code === currentCode ? 'selected' : '';
-    return `<option value="${escapeHtml(p.code)}" ${sel}>${prefix}[${escapeHtml(p.code)}] ${escapeHtml(title)} (${escapeHtml(p.regularPrice)})</option>`;
+    return `<option value="${escapeHtml(p.code)}" ${valid(p.code)?'':'disabled'} ${sel}>${prefix}[${escapeHtml(p.code)}] ${escapeHtml(title)} (${escapeHtml(p.regularPrice)})</option>`;
   };
 
   if (others.length === 0) return mine.map(renderOpt).join('');
@@ -1239,7 +1195,7 @@ function renderBooths() {
               <button type="button" class="live-dot v6-status-dot" data-v6="detail" data-id="${b.id}" aria-controls="v6-dialog" aria-haspopup="dialog" aria-label="${L('运行详情','Détails du poste')}"></button>
               <span class="card-title">${t('phonePrefix')} ${escapeHtml(t('phoneLabel', b.id))}</span>
               <span class="role-tag ${b.role === 'backup' ? 'role-backup' : 'role-primary'}">${b.role === 'backup' ? t('roleBackup') : t('rolePrimary')}</span>
-              <span id="price-badge-${b.id}" class="price-badge">${escapeHtml(prod.regularPrice || '')}</span>
+              <span id="price-badge-${b.id}" class="price-badge">${L('参考 ','Indic. ')}${escapeHtml(prod.regularPrice || '')}</span>
             </div>
             <div id="prod-sub-${b.id}" class="prod-sub">[${escapeHtml(prod.code || 'OKV')}] ${escapeHtml(prodDisplay)}</div>
           </div>
@@ -1252,6 +1208,7 @@ function renderBooths() {
               <button id="mode-single-${b.id}" type="button" class="mode-seg-btn ${b.displayMode !== 'dual' ? 'active' : ''}" data-action="set-display-mode" data-mode="single" data-booth="${b.id}">${escapeHtml(t('modeSingle'))}</button>
               <button id="mode-dual-${b.id}" type="button" class="mode-seg-btn ${b.displayMode === 'dual' ? 'active' : ''}" data-action="set-display-mode" data-mode="dual" data-booth="${b.id}">${escapeHtml(t('modeDual'))}</button>
             </div>
+            <button type="button" data-action="next-product" data-booth="${b.id}" class="btn btn-sm btn-outline">${L("下一款","Suivant")}</button>
             <span id="pid-chip-${b.id}" class="pid-chip">PID: ${escapeHtml(prod.pid || '--')}</span>
           </div>
           <div class="slot-row">
@@ -1277,6 +1234,7 @@ function renderBooths() {
             </label>
             <button type="button" class="btn btn-sm btn-outline" data-action="swap-dual-now" data-booth="${b.id}">${escapeHtml(t('btnSwapNow'))}</button>
           </div>
+          <div id="change-${b.id}" class="unavail-warn hidden"><span></span> <button class="btn btn-sm btn-primary" data-booth="${b.id}" data-action="accept-product">${L('确认切换','Confirmer')}</button> <button class="btn btn-sm btn-outline" data-booth="${b.id}" data-action="decline-product">${L('取消','Annuler')}</button></div>
           <div id="unavail-warn-${b.id}" class="unavail-warn ${prod.showcaseUnavailable ? '' : 'hidden'}">${escapeHtml(t('unavailWarn'))}</div>
         </div>
 
@@ -1469,7 +1427,7 @@ async function preflight(){
  add(0,cache.online?'ok':cache.playable?'warn':'error',L('网络','Connexion'),cache.online?L('浏览器在线。','Navigateur connecté.'):L('网络不可用。请确认缓存可离线使用。','Réseau indisponible. Vérifiez le cache local.'));
  add(0,cache.ready?'ok':cache.failed&&!cache.online?'error':'warn',L('缓存与重新打开','Cache et réouverture'),
   cache.done+'/'+cache.total+' · '+(cache.ready?L('可离线重开。','Réouverture hors ligne prête.'):cache.busy?L('下载中，请保持本页打开。','Téléchargement en cours. Gardez cet onglet ouvert.'):L('工具 → 重试缓存；准备完成前别关闭页面。','Outils → relancez le téléchargement. Ne fermez pas l’onglet.')));
- add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.0 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
+ add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.1 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
  if(!storage.healthy()||OKAudio.status(1).storageError)add(0,'warn',L('配置保存','Stockage des réglages'),explain('storage'));
  add(0,monitorReady?'ok':'warn',L('独立耳机','Casque dédié'),monitorReady?L('已验证电脑端监听输出。','Sortie de contrôle vérifiée.'):explain('no_monitor'));
  const seen=new Set();
@@ -1533,7 +1491,7 @@ function refreshShell(){
   if(draft)$('chat-input-'+id).value=draft;
   if(open)$('booth-card-'+id).querySelector('details').open=true;
   if(p.seg&&p.heard)updateTeleprompter(id,{...p.seg,badge:L(p.seg.badge||'口播','Présentation')},p.spokenCount);
-  updateBoothProductHeaderDom(id);
+  updateBoothProductHeaderDom(id);renderOffer(booth(id));
  }
  V6UI.refresh();
 }
@@ -1542,6 +1500,7 @@ async function syncLatestManifest(){
  btn.disabled=true;showToast(t('toastSyncing'));
  try{
   const next=await OKOffline.sync(appState.booths);
+  if(next.buildId===appState.buildId){showToast(t('toastSynced',appState.buildId));return;}
   const old=new Map(appState.booths.map(b=>[b.id,b.product]));
   setupManifest(next);
   for(const b of appState.booths){
@@ -1550,11 +1509,13 @@ async function syncLatestManifest(){
     const compatible=new Set(b.product?.takes?.map(t=>t.audioUrl)||[]);
     p.queue=p.queue.filter(q=>q.code===b.product?.code&&compatible.has(q.audioUrl));
    }else p.queue=[];
-   p.recentIds=[];
+   p.recentIds=[];p.deck=[];p.queue=[];appState.customerCards[b.id]=[];
    if(prev?.code!==b.product?.code||prev?.pid!==b.product?.pid){
     appState.customerCards[b.id]=[];if($('chat-input-'+b.id))$('chat-input-'+b.id).value='';
     cancelVoice(p);p.segmentsOnProduct=0;
     if(p.playing)fail(b.id,'product');
+   }else{
+    cancelVoice(p);if(p.playing&&!p.starting)schedule(p,80);
    }
   }
   OKOffline.select(appState.booths);refreshShell();showToast(t('toastSynced',appState.buildId));
@@ -1562,9 +1523,11 @@ async function syncLatestManifest(){
  finally{btn.disabled=false;}
 }
 function renderGuideContent(){
- document.title=t('appTitle')+' · V6.0';
+ document.title=t('appTitle');
  document.documentElement.lang=L('zh-CN','fr');
  const items=[
+  L('本网站播放预先合成的法语录音。TikTok Shop 法国站禁止直播使用预录推广音频及 AI 旁白，请仅在允许的场合使用。','La régie diffuse des voix de synthèse préenregistrées. TikTok Shop interdit les enregistrements promotionnels et les voix IA en LIVE. Réservez la diffusion aux usages autorisés.'),
+  L('换品请核对实物和商品卡后确认。双品仅限两款同时在镜头内，按所选句数自动交替。','Vérifiez l’article et sa fiche avant de confirmer. En duo, gardez les deux articles visibles ensemble. Les présentations alternent au rythme choisi.'),
   L('V5 和 V6 不得同时出声。先在所有设备暂停 V5，等待 8 秒，再开启 V6。切回时先在 V6 全部暂停。','N’utilisez jamais les sorties des deux versions en même temps. Arrêtez la V5 sur tous les appareils et attendez 8 secondes. Pour revenir à la V5, arrêtez d’abord toute la V6.'),
   L('先把六张声卡与手机逐一编号。点识别并授权，再选对应的独立声卡。','Numérotez les cartes et les téléphones. Autorisez la détection, puis attribuez une sortie distincte à chaque poste.'),
   L('开播前用找线测音，录一段手机视频并拔线回听。直播期间不发测试音。','Avant le direct, testez chaque câble. Enregistrez une vidéo sur le téléphone, débranchez et réécoutez. Aucun test pendant le direct.'),
@@ -1635,7 +1598,10 @@ function bindEvents(){
     }
     case 'quick':await triggerQuickInterject(id,type);break;
     case 'set-display-mode':setMode(id,mode);break;
-    case 'swap-dual-now':if(b.displayMode==='dual')switchSlot(b,b.activeSlot===1?2:1);break;
+    case 'next-product':nextProduct(b);break;
+    case 'accept-product':acceptOffer(b);break;
+    case 'decline-product':clearOffer(b);break;
+    case 'swap-dual-now':clearOffer(b);if(b.displayMode==='dual')switchSlot(b,b.activeSlot===1?2:1);break;
     case 'send-chat':await handleSendCustomCustomerQuestion(id);break;
     default:{
      const text={'copy-live-title':b.liveTitleFr,'copy-screen-sticker':b.screenStickerFr,'copy-pinned-comment':b.pinnedCommentFr,'copy-reply':appState.customerCards[id]?.[Number(idx)]?.chatReplyFr}[action];
@@ -1648,8 +1614,8 @@ function bindEvents(){
   const {action,booth:raw}=e.target.dataset,id=Number(raw),b=booth(id),value=e.target.value;if(!b)return;
   try{
    if(action==='sink')await applySink(id,value);
-   if(action==='select-product')editProduct(id,1,value);
-   if(action==='select-secondary-product')editProduct(id,2,value);
+   if(action==='select-product')proposeProduct(id,1,value);
+   if(action==='select-secondary-product')proposeProduct(id,2,value);
    if(action==='dual-interval'&&[10,20,40].includes(+value)){
     b.dualIntervalSegments=+value;storage.setItem('cohost_dual_int_'+id,value);
    }
