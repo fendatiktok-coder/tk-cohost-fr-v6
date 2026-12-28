@@ -117,7 +117,7 @@ const I18N = {
     qGift: '😊 礼貌致谢',
     qOrder: '🛒 感谢下单',
     drawerTitle: '📡 真实直播间公屏接入 & 客户对症回答',
-    drawerTitleOnline: '🎬 直播间屏幕包装工具箱（标题 / 屏幕文字贴纸 / 置顶评论）',
+    drawerTitleOnline: '🎬 观众问答 · 标题 · 贴纸 · 置顶评论',
     packTitleLabel: '📝 法语开播标题（开播前粘贴）',
     packStickerLabel: '🏷️ 手机直播屏幕文字贴纸（用直播间自带【贴纸/文字】放画面上方，无需纸质立牌）',
     packPinLabel: '📌 法语置顶评论建议',
@@ -200,7 +200,7 @@ const I18N = {
     qGift: '😊 Remerciement',
     qOrder: '🛒 Merci commande',
     drawerTitle: '📡 Connexion Chat & Réponses Clients',
-    drawerTitleOnline: '🎬 Kit Habillage Live (Titre / Sticker écran / Com. épinglé)',
+    drawerTitleOnline: '🎬 Questions · Titre · Sticker · Commentaire',
     packTitleLabel: '📝 Titre Live conforme (à copier avant lancement)',
     packStickerLabel: '🏷️ Sticker texte à l’écran (outil Texte du Live, zéro papier sur la table)',
     packPinLabel: '📌 Suggestion de commentaire à épingler',
@@ -426,21 +426,21 @@ function formatManifestTimeShort(isoStr) {
 }
 const L=(zh,fr)=>appState.uiLang==='fr'?fr:zh;
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.1',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
+ appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.2',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
  btnStop:'⏸ 播报中',btnFindCable:'🔊 测音（需录像拔线听）',btnGuide:'📖 接线与防违规指南',volLabel:'🔊 音量',
- idleMeta:'纯线上 v6.1 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
+ idleMeta:'纯线上 v6.2 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
  guideTitle:'现场操作',guideSub:'一次只测试一根线，先录手机回放，再确认开播。',
- engineStatic:'🔵 纯线上高稳版 v6.1（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
+ engineStatic:'🔵 纯线上高稳版 v6.2（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
  dualOptFast:'每 10 句',dualOptMed:'每 20 句',dualOptSlow:'每 40 句',
  toastNoPerm:'未获得音频权限。请在浏览器授权后再点识别。',toastUnlocked:'设备列表已更新，请逐台核对声卡。',
  toastSyncing:'正在安全下载新版，继续使用现有资源…',toastSyncFail:'未能更新，请检查网络或可用空间。未覆盖当前话术。'
 });
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.1',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
+ appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.2',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
  btnStop:'⏸ En cours',btnFindCable:'🔊 Tester ce câble',btnGuide:'📖 Guide câblage & conformité',volLabel:'🔊 Vol.',
- idleMeta:'En ligne v6.1 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
+ idleMeta:'En ligne v6.2 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
  guideTitle:'Mode d’emploi',guideSub:'Testez un câble à la fois. Vérifiez l’enregistrement sur le téléphone avant le direct.',
- engineStatic:'🔵 Mode En Ligne Natif v6.1 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
+ engineStatic:'🔵 Mode En Ligne Natif v6.2 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
  dualOptFast:'10 phrases',dualOptMed:'20 phrases',dualOptSlow:'40 phrases',
  toastUnlocked:'Liste actualisée. Vérifiez chaque sortie.',toastSyncing:'Téléchargement en cours. La version actuelle reste disponible.',toastSyncFail:'Mise à jour impossible. Vérifiez la connexion et l’espace disque. Version actuelle conservée.'
 });
@@ -479,15 +479,15 @@ const issues={
 };
 const explain=err=>(issues[err?.message||err]||issues.playback_failed)[appState.uiLang==='fr'?1:0];
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL · Régie audio 6 postes · V6.1',engineStatic:'6 sorties USB · Voix de synthèse',
- appSub:'Un câble par téléphone · Vérifiez les articles · Pas de promotion préenregistrée en LIVE TikTok Shop',
+ appTitle:'OKAVOL · Régie audio 6 postes · V6.2',engineStatic:'6 sorties USB · Voix de synthèse',
+ appSub:'Un câble par téléphone · Vérifiez les articles et votre autorisation pour la voix IA préenregistrée',
  btnStop:'⏸ Pause',idleBadge:'Prêt',btnGuide:'Guide de câblage',guideSub:'Contrôlez chaque sortie avec un enregistrement sur le téléphone.',
  idleFr:'Choisissez une sortie USB et un article, puis cliquez sur Démarrer.',idleZh:'Le texte de la voix apparaît ici.',
  dualIntervalLabel:'Alternance',modeDual:'Duo sur table',turntableTip:(code,name)=>'Détail à montrer · '+code+' · '+name
 });
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL · 六路法语助播台 · V6.1',engineStatic:'六路 USB · 合成语音',
- appSub:'一台手机对应一张声卡 · 核对实物与商品卡 · 预录推广音频不用于 TikTok Shop 直播',
+ appTitle:'OKAVOL · 六路法语助播台 · V6.2',engineStatic:'六路 USB · 合成语音',
+ appSub:'一台手机对应一张声卡 · 核对实物与商品卡 · 确认授权覆盖预录 AI 讲解',
  btnStop:'⏸ 暂停',btnGuide:'接线与使用说明',idleBadge:'准备就绪',guideSub:'逐路核对，通过手机录音确认实际接收效果。',
  idleFr:'选好独立声卡和商品，点击开始口播。',turntableTip:(code,name)=>'请展示商品细节 · '+code+' · '+name
 });
@@ -627,7 +627,7 @@ function switchSlot(b,slot){
  const p=ensurePlayer(b.id), old=b.product?.code;
  b.activeSlot=slot;b.product=byCode(slot===2?b.secondaryCode:b.primaryCode);
  if(b.product?.code!==old){
-  p.queue=[];p.recentIds=[];p.segmentsOnProduct=0;p.deck=[];
+  p.queue=[];p.segmentsOnProduct=0;
   appState.customerCards[b.id]=[];renderCustomerFeedDom(b.id);
   const input=$('chat-input-'+b.id);if(input)input.value='';
   cancelVoice(p);
@@ -639,34 +639,82 @@ function switchSlot(b,slot){
  updateBoothProductHeaderDom(b.id);OKOffline.select(appState.booths);
 }
 
-function pickNextStaticSegment(booth,p) {
- if(p.queue.length)return p.queue.shift();
- // Duo is for two products physically displayed together. Do not rotate during a pending edit.
- if(!booth.offer && booth.displayMode==='dual' && booth.primaryCode!==booth.secondaryCode &&
-    p.segmentsOnProduct>=booth.dualIntervalSegments && selected(booth).every(code=>allowed(booth.id,code))){
-   booth.activeSlot=booth.activeSlot===2?1:2;
-   booth.product=byCode(booth.activeSlot===2?booth.secondaryCode:booth.primaryCode);
-   appState.customerCards[booth.id]=[];renderCustomerFeedDom(booth.id);$('chat-input-'+booth.id).value='';
-   p.segmentsOnProduct=0;p.recentIds=[];p.deck=[];updateBoothProductHeaderDom(booth.id);
+// One cursor per booth and SKU. Commit only when the audio reaches its end.
+function programme(p,prod){
+ p.programmes ??= new Map();
+ let plan=p.programmes.get(prod.code);
+ if(!plan){
+  plan={pending:[],round:0,recent:[]};
+  p.programmes.set(prod.code,plan);
  }
- const prod=byCode(booth.product?.code); if(!prod?.takes?.length)return;
- const last=p.recentIds.at(-1);
- if(!p.deck?.length || p.deckCode!==prod.code){
-   const pool=[...prod.takes],front=[];
-   if(!p.segmentsOnProduct){
-    for(const k of ['t1_intro','t2_spec']){const ix=pool.findIndex(x=>x.key===k);if(ix>=0)front.push(pool.splice(ix,1)[0]);}
+ if(!plan.pending.length){
+  // First pass follows the written scenes. Later passes move intact scenes, never isolated sentences.
+  const blocks=[];
+  for(const t of prod.takes){
+   if(!blocks.length||blocks.at(-1)[0].scene!==t.scene)blocks.push([]);
+   blocks.at(-1).push(t);
+  }
+  if(plan.round){
+   for(let i=blocks.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));[blocks[i],blocks[j]]=[blocks[j],blocks[i]];
    }
-   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-   const recent=p.recentIds.slice(-Math.min(3,Math.floor(prod.takes.length/2)));
-   pool.sort((a,b)=>Number(recent.includes(a.id))-Number(recent.includes(b.id)));
-   p.deck=front.concat(pool);p.deckCode=prod.code;
+   const recent=plan.recent.slice(-Math.min(8,Math.floor(prod.takes.length/3)));
+   const weight=block=>block.some(t=>recent.includes(t.id))?1:0;
+   blocks.sort((a,b)=>weight(a)-weight(b));
+   if(blocks.length>1&&blocks[0][0].id===plan.recent.at(-1))blocks.push(blocks.shift());
+  }
+  plan.pending=blocks.flat();
+  plan.round++;
  }
- if(p.deck.length>1&&p.deck[0].id===last)p.deck.push(p.deck.shift());
- const clip=p.deck.shift();
+ return plan;
+}
+function markPlayed(p,prod,item){
+ if(!prod)return;
+ const plan=p.programmes?.get(prod.code);
+ if(!plan)return;
+ const pos=plan.pending.findIndex(x=>x.id===item.id);
+ if(pos>=0)plan.pending.splice(pos,1);
+ plan.recent.push(item.id);
+ if(plan.recent.length>12)plan.recent.shift();
+}
+function nextProductFor(b,p){
+ const rotate=!b.offer&&b.displayMode==='dual'&&b.primaryCode!==b.secondaryCode&&
+  p.segmentsOnProduct>=b.dualIntervalSegments&&selected(b).every(code=>allowed(b.id,code));
+ return rotate?byCode(b.activeSlot===2?b.primaryCode:b.secondaryCode):b.product;
+}
+function pickNextStaticSegment(b,p){
+ if(p.queue.length)return p.queue.shift();
+ const prod=nextProductFor(b,p);
+ if(!prod?.takes?.length)return;
+ if(prod.code!==b.product?.code){
+  b.activeSlot=b.activeSlot===2?1:2;
+  b.product=prod;
+  appState.customerCards[b.id]=[];renderCustomerFeedDom(b.id);$('chat-input-'+b.id).value='';
+  p.segmentsOnProduct=0;updateBoothProductHeaderDom(b.id);
+ }
+ const plan=programme(p,prod),clip=plan.pending[0],next=plan.pending[1];
  const question=clip.text.trim().endsWith('?');
- const pauseAfterMs=(question?2850:(p.segmentsOnProduct%4===3?2300:1150))+Math.round(Math.random()*520);
+ const pauseAfterMs=question?2850:(!next||clip.scene!==next.scene?2010:1050);
  return {...clip,isInterject:false,pauseAfterMs};
 }
+const cueNames={
+ 'Face':['展示正面','Montrer la face'], 'Dos':['展示背标','Montrer le dos'],
+ 'Détail':['拉近细节','Gros plan'], 'Format':['指明规格','Montrer le format'],
+ 'Démo':['实物演示','Démonstration'], 'Comparaison':['并排对比','Comparer'],
+ 'Question':['看评论','Voir le chat']
+};
+const cueText=clip=>L(...(cueNames[clip?.cue]||cueNames.Face));
+function nextHint(p,b){
+ const queued=p.queue[0];
+ if(queued)return L('接下来 · 回应','Ensuite · Réponse');
+ const next=nextProductFor(b,p);
+ if(!next||!next.takes?.length)return '';
+ if(next.code!==b.product?.code)return L('切换到 ','Passer à ')+next.code;
+ const plan=p.programmes?.get(next.code);
+ if(!plan?.pending.length)return L('本轮讲完 · 可换品','Fin du tour · Changer ?');
+ return L('接下来 · ','Ensuite · ')+cueText(plan.pending[0]);
+}
+
 function showTurntableAlert(boothId, code, name) {
   const el = document.getElementById(`tt-alert-${boothId}`);
   if (!el) return;
@@ -741,10 +789,11 @@ async function playLoop(p,epoch){
   if(result.ok&&p.heard&&result.progressSec>0){
    recovered(p);p.spokenCount++;
    if(!item.isInterject&&!item.pivot)p.segmentsOnProduct++;
+   markPlayed(p,b.product,item);
    p.recentIds.push(item.id);if(p.recentIds.length>24)p.recentIds.shift();
    if(p.spokenCount%100===0)showTurntableAlert(p.id,b.product.code,L(b.product.productName,b.product.shortFr||b.product.productNameLocal));
    p.state='gap';
-   updateTeleprompter(p.id,{...item,badge:L('换气','Pause')},p.spokenCount);
+   updateTeleprompter(p.id,{...item,upcoming:true,badge:nextHint(p,b)},p.spokenCount);
    p.seg=null;p.heard=false;
    schedule(p,p.queue.length?350:item.pauseAfterMs||1100);return true;
   }
@@ -757,6 +806,11 @@ async function playLoop(p,epoch){
   p.lastReason=result.reason||'playback_failed';return false;
  };
  if(await play(seg)||!fresh())return;
+ // A missing answer must never be replaced with an unrelated sales line.
+ if(seg.isInterject){
+  showToast(L('回应音频未播放，请核对后重试。','Réponse indisponible, vérifiez avant de réessayer.'));
+  p.state='gap';schedule(p,650);return;
+ }
  const alt=await OKOffline.fallback(b.product,seg.audioUrl).catch(()=>null);
  if(!fresh())return;
  if(alt&&alt.audioUrl!==seg.audioUrl){
@@ -775,7 +829,7 @@ async function startBooth(id){
  if(!a.simulation&&!requireHandover())return;
  const session=++p.session;
  p.starting=true;p.playing=true;p.state='loading';p.fault='';p.runSec=0;p.since=p.countedAt=performance.now();
- p.streak=0;p.firstFailedAt=0;p.queue=[];p.segmentsOnProduct=0;p.deck=[];p.recentIds=[];
+ p.streak=0;p.firstFailedAt=0;p.queue=[];p.segmentsOnProduct=0;
  updateBoothPlayingUi(id,true);syncWakeLock();
  try{
   await OKAudio.start(id);
@@ -808,13 +862,11 @@ async function triggerQuickInterject(boothId,situationKey,comment=''){
  if(!valid(booth?.product?.code))throw Error('empty');
 
   const prod = appState.catalogMap.get(booth.product?.code) || booth.product || {};
-  const persona = appState.personaPacks[prod.boothGroup] || appState.personaPacks[boothId] || Object.values(appState.personaPacks)[0];
-  const takes = Array.isArray(prod.takes) ? prod.takes : [];
-  const clip=situationKey==='spec' ? takes.find(t=>t.key==='t2_spec') : persona?.situations?.[situationKey];
+  const clip=replyClip(boothId,prod,situationKey);
   if (!clip || !clip.audioUrl) throw Error('empty');
 
   const seg = {
-    id: clip.id,
+    id: clip.id, cue:clip.cue, replyKey:situationKey,
     isInterject: true,
     badge: clip.badge || '⚡ 实时回应',
     text: clip.text,
@@ -823,6 +875,7 @@ async function triggerQuickInterject(boothId,situationKey,comment=''){
     pauseAfterMs: 1100
   };
  seg.code=prod.code;
+ if(comment&&p.playing&&p.queue.length>=8)throw Error('full');
  if(comment)pushCustomerCardUi(boothId,{user:'Client',comment,viewerTag:seg.code,chatReplyFr:seg.text,zh:seg.zh});
  if(!p.playing){
   const epoch=p.epoch,trial=p.previewKey=Symbol();
@@ -835,8 +888,10 @@ async function triggerQuickInterject(boothId,situationKey,comment=''){
   return;
  }
  if(p.queue.length>=8)throw Error('full');
- if(p.queue.some(x=>x.id===seg.id))return;
- p.queue.push(seg);showToast(t('toastQueued',boothId));
+ if(p.queue.some(x=>x.id===seg.id||x.replyKey===situationKey)||p.seg?.id===seg.id)return;
+ p.queue.push(seg);
+ if(p.state==='gap'&&$('tp-badge-'+boothId))$('tp-badge-'+boothId).textContent=nextHint(p,booth);
+ showToast(t('toastQueued',boothId));
  if(p.state==='gap'&&p.timer)schedule(p,100);
 }
 function getDeviceRows(selectedId,monitor){
@@ -913,26 +968,72 @@ function getState(){
   })};
 }
 
-async function handleSendCustomCustomerQuestion(boothId) {
-  const input = document.getElementById(`chat-input-${boothId}`);
-  if (!input) return;
-  const comment = input.value.trim();
-  if (!comment) return;
-  input.value = '';
-
-  const lower=comment.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  let key='check';
-  if(/allerg|gluten|lactose|arachide|intoleran/.test(lower))key='allergen';
-  else if(/retour|rembours/.test(lower))key='returns';
-  else if(/suivi|mon colis|commande passee|j.ai (commande|achete)/.test(lower))key='order';
-  else if(/livr|delai|exped|frais de port/.test(lower))key=/quand|date|delai|jour|temps|arriv/.test(lower)?'delay':'shipping';
-  else if(/compatible|danger|grossesse|halal|vegan|garanti|traitement|ingredient|peau|effet|composition|convient/.test(lower))key='check';
-  else if(/quantite|combien (de|d['’])|poids|gramme|contenance|ml\b|piece|taille|format|dimension|volume|modele|pointure/.test(lower))key='spec';
-  else if(/prix|combien|tarif|coupon|coute|euros?|promo/.test(lower))key='price';
-  else if(/autre|catalogue|vitrine|panier|boutique|liste/.test(lower))key='showcase';
-  else if(/^(bonjour|salut|bonsoir|hello|coucou)[ !.]*$/.test(lower))key='welcome';
-  await triggerQuickInterject(boothId, key, comment);
+function simplifyQuestion(s){
+ return String(s).toLowerCase().replaceAll('œ','oe').normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 }
+function productAnswer(prod,q){
+ // Match a whole phrase, preferring the most specific one. No user text is compiled as a regex.
+ let best=null,size=0;
+ const words=' '+q+' ';
+ for(const t of prod.takes){
+  if(!t.ask)continue;
+  for(const raw of t.ask.split('|')){
+   const k=simplifyQuestion(raw);
+   if(k.length>size&&words.includes(' '+k+' ')){size=k.length;best=t;}
+  }
+ }
+ return best;
+}
+function answerKey(prod,comment){
+ const s=simplifyQuestion(comment);
+ if(/allerg|gluten|lactose|arachide|intoleran|traces de|fruits a coque/.test(s))return 'allergen';
+ if(/grossesse|enceinte|soign|gueri|traitement|maladie|medica|effet secondaire|risque|contre indiqu|sans danger|douleur|allait|garanti|halal|vegan|dangereux|efficac|peau sensible|compatible avec ma peau|est ce sur/.test(s))return 'check';
+ if(/\b(retour[s]?|rembours\w*|renvoyer|echanger)\b/.test(s))return 'returns';
+ if(/suivi|mon colis|commande passee|j ai (commande|achete)|ma commande/.test(s))return 'order';
+ if(/livr|exped|frais de port|delai|envoi/.test(s))return /quand|date|delai|jour|temps|arriv|demain/.test(s)&&!/frais|prix|tarif|coute/.test(s)?'delay':'shipping';
+ if(/\b(stock|dispo|disponible[s]?|rupture|epuise[e]?|reste t il)\b/.test(s))return 'stock';
+ if(/\b(prix|tarif|coupon|cout[e]?|coutent|euros?|promo|reduction|soldes|moins cher)\b/.test(s)&&!/unitaire|par piece|par patch|au litre/.test(s))return 'price';
+ if(/de pres|gros plan|rapproch|zoom|montrer le dos|retourne[rz]/.test(s))return 'zoom';
+ if(/ingredients?|composition|contient il de|est ce qu il y a du/.test(s)&&[1,2,3,4].includes(prod.boothGroup))return 'label';
+ const t=productAnswer(prod,s);
+ if(t)return t.id;
+ if(/compatible|danger|peau|effet|composition|convient|dure combien|combien de temps|combien de jours|combien de fois|conseil|quel age/.test(s))return 'check';
+ if(/\b(quantite|poids|grammes?|contenance|ml|millilitres?|pieces?|taille|format|dimensions?|volume|modele|pointures?|combien de (sachets|feuilles|patchs|tubes|barres|gousses|biscuits))\b/.test(s))return 'spec';
+ if(/\bcombien de\b|\bcombien d\b/.test(s))return 'check';
+ if(/\bcombien\b/.test(s))return 'price';
+ if(/autre|catalogue|vitrine|panier|boutique|liste/.test(s))return 'showcase';
+ if(/^(bonjour|salut|bonsoir|hello|coucou)( a tous)?$/.test(s))return 'welcome';
+ return 'check';
+}
+function replyClip(id,prod,key){
+ const p=ensurePlayer(id),voice=appState.personaPacks[prod.boothGroup];
+ if(key==='spec')return prod.takes.find(t=>t.key==='t2_spec');
+ const specific=prod.takes.find(t=>t.id===key&&t.ask);
+ if(specific)return specific;
+ const clips=[voice?.situations?.[key],voice?.alternates?.[key]].filter(Boolean);
+ if(clips.length<2)return clips[0];
+ const recent=[...p.recentIds,p.seg?.id,...p.queue.map(t=>t.id)];
+ return clips.sort((a,b)=>recent.lastIndexOf(a.id)-recent.lastIndexOf(b.id))[0];
+}
+function showAnswerPreview(id){
+ const input=$('chat-input-'+id),box=$('preview-'+id),prod=booth(id)?.product;
+ if(!box||!input)return;
+ const q=input.value.trim();
+ const clip=q&&prod?replyClip(id,prod,answerKey(prod,q)):null;
+ box.hidden=!clip;
+ box.textContent=clip?L('待播 · ','Réponse prévue · ')+(appState.uiLang==='fr'?clip.text:clip.zh):'';
+}
+async function handleSendCustomCustomerQuestion(boothId) {
+ const input=$('chat-input-'+boothId),prod=booth(boothId)?.product;
+ const comment=input?.value.trim();
+ if(!comment||!prod)return;
+ const key=answerKey(prod,comment);
+ await triggerQuickInterject(boothId,key,comment);
+ if(input.value.trim()===comment)input.value='';
+ showAnswerPreview(boothId);
+}
+
 function export32DayCsv() {
   saveLedger32d();
   const header = ['Date(Paris)', 'Phone', 'PC_VoiceSec_V5Historical', 'Duration(HH:MM:SS)', 'V6_ProgramSec_InclRehearsal','Goal_6h_Baseline', 'Goal_12h_Full'];
@@ -1000,6 +1101,7 @@ function updateBoothProductHeaderDom(boothId) {
   const isDual = booth.displayMode === 'dual';
   const activeSlot = isDual ? (booth.activeSlot === 2 ? 2 : 1) : 1;
   const prod = booth.product || {};
+  showAnswerPreview(boothId);
   const prodSubEl = document.getElementById(`prod-sub-${boothId}`);
   const priceEl = document.getElementById(`price-badge-${boothId}`);
   const pidEl = document.getElementById(`pid-chip-${boothId}`);
@@ -1050,7 +1152,8 @@ function updateTeleprompter(boothId, seg, count) {
   const fEl = document.getElementById(`tp-fr-${boothId}`);
   const zEl = document.getElementById(`tp-zh-${boothId}`);
   if (bEl) {
-    bEl.textContent = seg.badge || 'LIVE';
+    bEl.textContent = seg.upcoming||!seg.audioUrl ? (seg.badge || 'LIVE') :
+      (seg.isInterject ? L('回应 · ','Réponse · ') : '') + cueText(seg);
     bEl.className = `tp-badge ${seg.isInterject ? 'interject' : ''}`;
   }
   if (mEl) mEl.textContent = `#${count}`;
@@ -1315,6 +1418,7 @@ function renderBooths() {
               <input id="chat-input-${b.id}" class="live-input" type="text" placeholder="${escapeHtml(t('placeholderChat'))}" data-booth="${b.id}" />
               <button class="btn btn-sm btn-amber" data-action="send-chat" data-booth="${b.id}">${escapeHtml(t('btnSendChat'))}</button>
             </div>
+            <div class="answer-preview" id="preview-${b.id}" aria-live="polite" hidden></div>
             <div id="customer-feed-${b.id}" class="customer-feed"></div>
           </div>
         </details>
@@ -1427,7 +1531,7 @@ async function preflight(){
  add(0,cache.online?'ok':cache.playable?'warn':'error',L('网络','Connexion'),cache.online?L('浏览器在线。','Navigateur connecté.'):L('网络不可用。请确认缓存可离线使用。','Réseau indisponible. Vérifiez le cache local.'));
  add(0,cache.ready?'ok':cache.failed&&!cache.online?'error':'warn',L('缓存与重新打开','Cache et réouverture'),
   cache.done+'/'+cache.total+' · '+(cache.ready?L('可离线重开。','Réouverture hors ligne prête.'):cache.busy?L('下载中，请保持本页打开。','Téléchargement en cours. Gardez cet onglet ouvert.'):L('工具 → 重试缓存；准备完成前别关闭页面。','Outils → relancez le téléchargement. Ne fermez pas l’onglet.')));
- add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.1 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
+ add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.2 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
  if(!storage.healthy()||OKAudio.status(1).storageError)add(0,'warn',L('配置保存','Stockage des réglages'),explain('storage'));
  add(0,monitorReady?'ok':'warn',L('独立耳机','Casque dédié'),monitorReady?L('已验证电脑端监听输出。','Sortie de contrôle vérifiée.'):explain('no_monitor'));
  const seen=new Set();
@@ -1488,7 +1592,7 @@ function refreshShell(){
  renderStaticI18n();renderBooths();
  for(const {id} of appState.booths){
   const p=ensurePlayer(id),[draft,open]=saved.get(id);
-  if(draft)$('chat-input-'+id).value=draft;
+  if(draft){$('chat-input-'+id).value=draft;showAnswerPreview(id);}
   if(open)$('booth-card-'+id).querySelector('details').open=true;
   if(p.seg&&p.heard)updateTeleprompter(id,{...p.seg,badge:L(p.seg.badge||'口播','Présentation')},p.spokenCount);
   updateBoothProductHeaderDom(id);renderOffer(booth(id));
@@ -1509,7 +1613,7 @@ async function syncLatestManifest(){
     const compatible=new Set(b.product?.takes?.map(t=>t.audioUrl)||[]);
     p.queue=p.queue.filter(q=>q.code===b.product?.code&&compatible.has(q.audioUrl));
    }else p.queue=[];
-   p.recentIds=[];p.deck=[];p.queue=[];appState.customerCards[b.id]=[];
+   p.recentIds=[];p.programmes?.clear();p.queue=[];appState.customerCards[b.id]=[];
    if(prev?.code!==b.product?.code||prev?.pid!==b.product?.pid){
     appState.customerCards[b.id]=[];if($('chat-input-'+b.id))$('chat-input-'+b.id).value='';
     cancelVoice(p);p.segmentsOnProduct=0;
@@ -1622,12 +1726,13 @@ function bindEvents(){
   }catch(err){report(err,id);}
  });
  grid.addEventListener('input',e=>{
+  if(e.target.id.startsWith('chat-input-')){showAnswerPreview(+e.target.dataset.booth);return;}
   const id=Number(e.target.dataset.booth);if(e.target.dataset.action!=='volume'||!booth(id))return;
   OKAudio.setVoice(id,Number(e.target.value));const pct=ensurePlayer(id).volumePct=OKAudio.status(id).voicePct;
   $('vol-val-'+id).textContent=pct+'%';
  });
  grid.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&!e.isComposing&&e.target.id.startsWith('chat-input-')){
+  if(e.key==='Enter'&&!e.repeat&&!e.isComposing&&e.target.id.startsWith('chat-input-')){
    const id=+e.target.dataset.booth;handleSendCustomCustomerQuestion(id).catch(err=>report(err,id));
   }
  });

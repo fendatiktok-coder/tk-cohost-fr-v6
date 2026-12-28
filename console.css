@@ -182,3 +182,6 @@ html { scroll-padding-top:var(--anchor); }
 }
 .v6-pane .v6-speech input[type=range] { accent-color:var(--primary); }
 .v6-speech output { color:#2044a4; }
+
+.answer-preview{padding:9px 11px;border-left:3px solid #159780;border-radius:4px;background:#edf9f5;color:#164e48;line-height:1.42;font-size:12px}
+.tp-top>span:last-child{white-space:nowrap}
