@@ -2043,6 +2043,7 @@ const tableDesk=(()=>{
    state.pending=byRole(prod,p.id).map(clip=>({...clip,gapMs:timing[clip.id][1]}));
    state.round++;
   }
+  OKOffline.prioritize?.(state.pending.slice(0,4).map(c=>c.audioUrl));
   return state;
  }
  function laneIssue(id){
@@ -2084,7 +2085,7 @@ const tableDesk=(()=>{
  async function prepare(t){
   const o=t.offer,id=t.id,p=ensurePlayer(id);
   if(!o||o.stage!=='select')return;
-  o.stage='checking';o.failed=false;o.abort=new AbortController();
+  o.stage='checking';o.attempt=0;o.url='';o.failed=false;o.abort=new AbortController();
   o.bound=OKAudio.status(id).sinkId;render();
   const signal=o.abort.signal;
   try{
@@ -2093,7 +2094,21 @@ const tableDesk=(()=>{
    if(problem(t,o,id)){o.stage='select';o.bound=null;return;}
    const item=byCode(o.code);
    const clip=(t.code&&p.programmes?.get(o.code)?.pending[0])||byRole(item,id)[0];
-   await OKAudio.prime(clip.audioUrl,signal);
+   for(let attempt=1;attempt<=2;attempt++){
+    if(t.offer!==o||signal.aborted)return;
+    o.attempt=attempt;o.url=clip.audioUrl;render();
+    try{
+     await OKOffline.warmVoice?.(clip.audioUrl,signal);
+     if(t.offer!==o||signal.aborted)return;
+     await OKAudio.prime(clip.audioUrl,signal);
+     break;
+    }catch(err){
+     if(t.offer!==o||signal.aborted)return;
+     if(attempt===2||navigator.onLine===false||/HASH_MISMATCH|MP3_INVALID|invalid_audio|silence|HTTP_40[134]/.test(err.message))throw err;
+     o.attempt=2;render();
+     await new Promise(resolve=>setTimeout(resolve,650));
+    }
+   }
    if(t.offer!==o||signal.aborted)return;
    if(problem(t,o,id)){o.stage='select';o.bound=null;return;}
    o.stage='draining';
@@ -2255,7 +2270,10 @@ let scope=new URLSearchParams(location.search).get('desk')||storage.getItem('des
    const t=at(b.id),product=selected(t);
    return product?{...b,product,primaryCode:product.code,secondaryCode:''}:b;
   }));
-  OKOffline.prioritize?.(posts.filter(t=>scope.includes(t.desk)).flatMap(t=>[selected(t),byCode(t.next)].filter(Boolean).map(prod=>byRole(prod,t.id)[0].audioUrl)));
+  const shown=posts.filter(t=>scope.includes(t.desk));
+  const first=shown.map(t=>byRole(selected(t),t.id));
+  const later=shown.filter(t=>t.next).map(t=>byRole(byCode(t.next),t.id));
+  OKOffline.prioritize?.([...first.map(a=>a[0]),...first.map(a=>a[1]),...later.map(a=>a[0]),...first.map(a=>a[2])].filter(Boolean).map(c=>c.audioUrl));
  }
  function makeOffer(t,item,initial){
   const o={code:item.code,pid:item.pid,build:appState.buildId,stage:'select',failed:false,initial,live:active(t)};
@@ -2568,7 +2586,7 @@ function toolbar(){
   const sim=s.simulation,paused=!live&&!!tm;
   lineInfo(t,p,s,live);
   const state=fault?L('请检查','À vérifier'):s.preview?L('测音中','Test'):ready?L('等你换品','À changer'):o?.stage==='draining'?L('正在收句','Fin de phrase'):
-    o?.stage==='checking'?L('检查中','Vérification'):!live?(paused?L('已暂停','En pause'):issue?L('未接线','À connecter'):sim?L('无声演练','Simulation'):L('已就绪','Prêt')):
+    o?.failed?L('请重试','À réessayer'):o?.stage==='checking'?(o.attempt===2?L('重试中','Nouvel essai'):L('准备中','Chargement')):!live?(paused?L('已暂停','En pause'):issue?L('未接线','À connecter'):sim?L('无声演练','Simulation'):OKOffline.voiceReady?.(byRole(prod,id)[0]?.audioUrl)?L('已就绪','Prêt'):L('已接线','Sortie OK')):
     sim?L('无声演练','Simulation'):p.state==='retry'?L('重试中','Nouvel essai'):p.state==='gap'?L('句间','Respiration'):p.heard?L('播放中','En cours'):L('加载中','Chargement');
   put('status',state);
   node('row').dataset.state=fault?'error':o||live&&tm?.due?'attention':live?'live':'idle';
@@ -2592,7 +2610,7 @@ function toolbar(){
    put('proposal',(o.initial?L('准备播放','Démarrage'):L('下一款','À suivre'))+' · '+o.code+' '+desc(item));
    put('nextid','ID '+item.pid+' · '+item.regularPrice);
    put('progress',bad|| (o.stage==='select'?L('检查声卡和音频后重试。','Vérifiez la sortie et réessayez.'):
-    o.stage==='checking'?L('检查音频中…','Vérification du son…'):
+    o.stage==='checking'?(o.attempt===2?L('网络慢，正在自动重试…','Nouvel essai automatique…'):o.url&&!OKOffline.voiceReady?.(o.url)?L('正在下载首句…','Chargement de la première phrase…'):L('检查音频中…','Vérification du son…')):
     ready?L('本机已收句。换好这台的实物和商品卡后再继续。','Voix en pause. Changez le produit et sa fiche sur ce téléphone avant de reprendre.'):
     L('本机还在讲，先保留原商品。','Laissez l’article en place jusqu’à la fin de la phrase.')));
    node('offer').dataset.ready=String(!!ready);
