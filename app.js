@@ -426,21 +426,21 @@ function formatManifestTimeShort(isoStr) {
 }
 const L=(zh,fr)=>appState.uiLang==='fr'?fr:zh;
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.5',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
+ appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.6',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
  btnStop:'⏸ 播报中',btnFindCable:'🔊 测音（需录像拔线听）',btnGuide:'📖 接线与防违规指南',volLabel:'🔊 音量',
- idleMeta:'纯线上 v6.5 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
+ idleMeta:'纯线上 v6.6 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
  guideTitle:'现场操作',guideSub:'一次只测试一根线，先录手机回放，再确认开播。',
- engineStatic:'🔵 纯线上高稳版 v6.5（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
+ engineStatic:'🔵 纯线上高稳版 v6.6（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
  dualOptFast:'每 10 句',dualOptMed:'每 20 句',dualOptSlow:'每 40 句',
  toastNoPerm:'未获得音频权限。请在浏览器授权后再点识别。',toastUnlocked:'设备列表已更新，请逐台核对声卡。',
  toastSyncing:'正在安全下载新版，继续使用现有资源…',toastSyncFail:'未能更新，请检查网络或可用空间。未覆盖当前话术。'
 });
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.5',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
+ appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.6',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
  btnStop:'⏸ En cours',btnFindCable:'🔊 Tester ce câble',btnGuide:'📖 Guide câblage & conformité',volLabel:'🔊 Vol.',
- idleMeta:'En ligne v6.5 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
+ idleMeta:'En ligne v6.6 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
  guideTitle:'Mode d’emploi',guideSub:'Testez un câble à la fois. Vérifiez l’enregistrement sur le téléphone avant le direct.',
- engineStatic:'🔵 Mode En Ligne Natif v6.5 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
+ engineStatic:'🔵 Mode En Ligne Natif v6.6 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
  dualOptFast:'10 phrases',dualOptMed:'20 phrases',dualOptSlow:'40 phrases',
  toastUnlocked:'Liste actualisée. Vérifiez chaque sortie.',toastSyncing:'Téléchargement en cours. La version actuelle reste disponible.',toastSyncFail:'Mise à jour impossible. Vérifiez la connexion et l’espace disque. Version actuelle conservée.'
 });
@@ -479,14 +479,14 @@ const issues={
 };
 const explain=err=>(issues[err?.message||err]||issues.playback_failed)[appState.uiLang==='fr'?1:0];
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL · Régie audio 6 postes · V6.5',engineStatic:'6 sorties USB · Voix de synthèse',
+ appTitle:'OKAVOL · Régie audio 6 postes · V6.6',engineStatic:'6 sorties USB · Voix de synthèse',
  appSub:'Un câble par téléphone · Vérifiez les articles et votre autorisation pour la voix IA préenregistrée',
  btnStop:'⏸ Pause',idleBadge:'Prêt',btnGuide:'Guide de câblage',guideSub:'Contrôlez chaque sortie avec un enregistrement sur le téléphone.',
  idleFr:'Choisissez une sortie USB et un article, puis cliquez sur Démarrer.',idleZh:'Le texte de la voix apparaît ici.',
  dualIntervalLabel:'Alternance',modeDual:'Duo sur table',turntableTip:(code,name)=>'Détail à montrer · '+code+' · '+name
 });
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL · 六路法语助播台 · V6.5',engineStatic:'六路 USB · 合成语音',
+ appTitle:'OKAVOL · 六路法语助播台 · V6.6',engineStatic:'六路 USB · 合成语音',
  appSub:'一台手机对应一张声卡 · 核对实物与商品卡 · 确认授权覆盖预录 AI 讲解',
  btnStop:'⏸ 暂停',btnGuide:'接线与使用说明',idleBadge:'准备就绪',guideSub:'逐路核对，通过手机录音确认实际接收效果。',
  idleFr:'选好独立声卡和商品，点击开始口播。',turntableTip:(code,name)=>'请展示商品细节 · '+code+' · '+name
@@ -1169,7 +1169,7 @@ function getState(){
    const sink=a.bound?getDeviceRows(a.sinkId,false).find(r=>r[0]===a.sinkId)?.[1]:L('未绑定','Sans sortie');
    const issue=error||warn?explain(error||warn):a.routeScanUnknown?L('无法核实声卡列表。请重新识别。','Sorties non vérifiées. Relancez la détection.'):!cache.online?(c.playable?L('已离线，使用本机缓存。','Hors ligne. Cache local en service.'):L('离线资源不完整，请恢复网络。','Cache incomplet. Rétablissez la connexion.')):'';
    return {id,status:statusText(p,a),running:p.playing,issue,severity:error||(!cache.online&&!c.playable)?'error':warn||a.routeScanUnknown||!cache.online||c.failed?'warn':'ok',
-    voicePct:a.voicePct,current:tableDesk.product(b.id)?.code||b.product?.code||'—',next:!tableDesk.enabled()&&b.displayMode==='dual'?(b.activeSlot===2?b.primaryCode:b.secondaryCode):'',
+    voicePct:a.voicePct,current:tableDesk.product(b.id)?.code||b.product?.code||'—',next:tableDesk.enabled()?tableDesk.next(b.id):b.displayMode==='dual'?(b.activeSlot===2?b.primaryCode:b.secondaryCode):'',
     line:p.heard?p.seg?.text||'':'',sink,levels:a.levels,silentSec:Math.max(a.silenceSec||0,p.firstFailedAt?(Date.now()-p.firstFailedAt)/1000:0),
     failures:p.failures,recoveries:p.recoveries,todaySec:Number(appState.secondsByBooth[id]||0),
     todayRunSec:runtimeDays[appState.todayParis]?.[id]||0,runSec:p.playing?(now-p.since)/1000:p.runSec,cache:c,music,musicPlaying:a.musicPlaying,monitoring:a.monitoring,
@@ -1750,7 +1750,7 @@ async function preflight(){
  add(0,cache.online?'ok':cache.playable?'warn':'error',L('网络','Connexion'),cache.online?L('浏览器在线。','Navigateur connecté.'):L('网络不可用。请确认缓存可离线使用。','Réseau indisponible. Vérifiez le cache local.'));
  add(0,cache.ready?'ok':cache.failed&&!cache.online?'error':'warn',L('缓存与重新打开','Cache et réouverture'),
   cache.done+'/'+cache.total+' · '+(cache.ready?L('可离线重开。','Réouverture hors ligne prête.'):cache.busy?L('下载中，请保持本页打开。','Téléchargement en cours. Gardez cet onglet ouvert.'):L('工具 → 重试缓存；准备完成前别关闭页面。','Outils → relancez le téléchargement. Ne fermez pas l’onglet.')));
- add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.5 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
+ add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.6 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
  if(!storage.healthy()||OKAudio.status(1).storageError)add(0,'warn',L('配置保存','Stockage des réglages'),explain('storage'));
  add(0,monitorReady?'ok':'warn',L('独立耳机','Casque dédié'),monitorReady?L('已验证电脑端监听输出。','Sortie de contrôle vérifiée.'):explain('no_monitor'));
  const seen=new Set();
@@ -1851,9 +1851,9 @@ function renderGuideContent(){
  document.title=t('appTitle');
  document.documentElement.lang=L('zh-CN','fr');
  const items=[
-  L('打开就是双桌。用 A 桌时只接 01 至 03。识别声卡，逐台测音，点商品名选品，核对实物和三张卡后启动本桌。','La régie s’ouvre sur les deux tables. Pour la table A, branchez uniquement 01 à 03. Détectez et testez les sorties. Choisissez un article et vérifiez les trois fiches avant de démarrer.'),
-  L('换商品时选好下一款，等到 3/3 再换实物和三张卡。点「已换好，继续讲」。取消时先放回原商品。','Pour changer, choisissez un article et attendez 3/3. Changez le produit et les trois fiches puis cliquez sur « Reprendre avec cet article ». Pour annuler, remettez d’abord le produit initial.'),
-  L('快讲完一轮时提醒。可以改分钟数或关闭提醒，语音继续循环。','Un rappel vous prévient avant la fin du tour. Les voix continuent en boucle. Vous pouvez aussi choisir un délai ou désactiver le rappel.'),
+  L('每台独立选商品和声卡。先逐台测音，核对每台的实物和商品卡，点启动。','Choisissez un article et une sortie par poste. Testez le son, vérifiez le produit et sa fiche, puis démarrez.'),
+  L('预选下一款不会打断当前讲解。要换品时点对应机位的换商品，等这台收句后换实物和商品卡，再点已换好，继续讲。','Prévoir la suite ne coupe pas la voix. Cliquez sur Changer et attendez la fin de la phrase sur ce poste. Changez l’article et sa fiche, puis cliquez sur Reprendre.'),
+  L('每台可按轮数或分钟提醒，也可关闭提醒。到点只提醒，手动确认才会换品。','Réglez les tours ou les minutes par poste ou choisissez Sans rappel. Vous gardez la main sur le changement.'),
   L('接好声卡后点「兼职简洁版」，每路固定当前商品。回到完整控制台也不会自动恢复双品。','Après le réglage USB, choisissez « Vue équipe ». Chaque poste garde un seul article. Pour réactiver le duo, passez par Réglages.'),
   L('认机位和 OKV 编号，看深色区域的当前讲解。提示是展示建议，不必每句换手势。','Repérez le téléphone et le code OKV. Le bandeau sombre affiche la phrase en cours. Adaptez vos gestes au produit, sans bouger à chaque phrase.'),
   L('推荐主推三轮、短款两轮。30 或 60 分钟只对主推生效。先处理高亮机位。只提醒，不会自动切换。','Trois tours pour le produit principal, deux pour les séries courtes. Les rappels de 30 et 60 min concernent le produit principal. Commencez par le poste surligné. Rien ne change tout seul.'),
@@ -2013,21 +2013,26 @@ function heartbeat(){
 }
 const tableDesk=(()=>{
  const roleIndex={"OKV-01":[["OKV-01_more_4_1","OKV-01_1_3_1","OKV-01_1_46_1","OKV-01_1_5_1","OKV-01_1_6_1","OKV-01_1_29_1","OKV-01_1_30_1","OKV-01_1_32_1","OKV-01_1_31_1","OKV-01_1_40_1","OKV-01_1_38_1","OKV-01_1_39_1","OKV-01_1_68_1","OKV-01_1_12_1","OKV-01_1_35_1","OKV-01_1_24_1","OKV-01_1_8_1","OKV-01_1_9_1","OKV-01_1_55_1","OKV-01_1_33_1","OKV-01_1_28_1","OKV-01_1_14_1","OKV-01_1_15_1","OKV-01_1_16_1","OKV-01_1_7_1","OKV-01_1_37_1","OKV-01_1_25_1","OKV-01_1_26_1","OKV-01_1_36_1","OKV-01_1_53_1","OKV-01_1_54_1","OKV-01_1_22_1","OKV-01_1_23_1","OKV-01_1_47_1","OKV-01_1_49_1","OKV-01_1_10_1","OKV-01_1_11_1","OKV-01_more_1_1","OKV-01_phrases_1_1","OKV-01_1_62_1","OKV-01_1_63_1","OKV-01_1_56_1","OKV-01_1_57_1","OKV-01_1_17_1","OKV-01_1_18_1","OKV-01_1_19_1","OKV-01_1_34_1","OKV-01_more_3_1","OKV-01_1_42_1","OKV-01_1_43_1","OKV-01_1_20_1","OKV-01_1_21_1","OKV-01_phrases_2_1","OKV-01_1_66_1","OKV-01_1_67_1","OKV-01_1_58_1","OKV-01_1_59_1","OKV-01_1_50_1"],["OKV-01_1_28_1","OKV-01_1_14_1","OKV-01_1_15_1","OKV-01_1_16_1","OKV-01_1_7_1","OKV-01_1_37_1","OKV-01_1_25_1","OKV-01_1_26_1","OKV-01_1_36_1","OKV-01_1_53_1","OKV-01_1_54_1","OKV-01_1_22_1","OKV-01_1_23_1","OKV-01_1_47_1","OKV-01_1_49_1","OKV-01_1_10_1","OKV-01_1_11_1","OKV-01_more_1_1","OKV-01_phrases_1_1","OKV-01_1_62_1","OKV-01_1_63_1","OKV-01_1_56_1","OKV-01_1_57_1","OKV-01_1_17_1","OKV-01_1_18_1","OKV-01_1_19_1","OKV-01_1_34_1","OKV-01_more_3_1","OKV-01_1_42_1","OKV-01_1_43_1","OKV-01_1_20_1","OKV-01_1_21_1","OKV-01_phrases_2_1","OKV-01_1_66_1","OKV-01_1_67_1","OKV-01_1_58_1","OKV-01_1_59_1","OKV-01_1_50_1","OKV-01_more_4_1","OKV-01_1_3_1","OKV-01_1_46_1","OKV-01_1_5_1","OKV-01_1_6_1","OKV-01_1_29_1","OKV-01_1_30_1","OKV-01_1_32_1","OKV-01_1_31_1","OKV-01_1_40_1","OKV-01_1_38_1","OKV-01_1_39_1","OKV-01_1_68_1","OKV-01_1_12_1","OKV-01_1_35_1","OKV-01_1_24_1","OKV-01_1_8_1","OKV-01_1_9_1","OKV-01_1_55_1","OKV-01_1_33_1"],["OKV-01_phrases_1_1","OKV-01_1_62_1","OKV-01_1_63_1","OKV-01_1_56_1","OKV-01_1_57_1","OKV-01_1_17_1","OKV-01_1_18_1","OKV-01_1_19_1","OKV-01_1_34_1","OKV-01_more_3_1","OKV-01_1_42_1","OKV-01_1_43_1","OKV-01_1_20_1","OKV-01_1_21_1","OKV-01_phrases_2_1","OKV-01_1_66_1","OKV-01_1_67_1","OKV-01_1_58_1","OKV-01_1_59_1","OKV-01_1_50_1","OKV-01_more_4_1","OKV-01_1_3_1","OKV-01_1_46_1","OKV-01_1_5_1","OKV-01_1_6_1","OKV-01_1_29_1","OKV-01_1_30_1","OKV-01_1_32_1","OKV-01_1_31_1","OKV-01_1_40_1","OKV-01_1_38_1","OKV-01_1_39_1","OKV-01_1_68_1","OKV-01_1_12_1","OKV-01_1_35_1","OKV-01_1_24_1","OKV-01_1_8_1","OKV-01_1_9_1","OKV-01_1_55_1","OKV-01_1_33_1","OKV-01_1_28_1","OKV-01_1_14_1","OKV-01_1_15_1","OKV-01_1_16_1","OKV-01_1_7_1","OKV-01_1_37_1","OKV-01_1_25_1","OKV-01_1_26_1","OKV-01_1_36_1","OKV-01_1_53_1","OKV-01_1_54_1","OKV-01_1_22_1","OKV-01_1_23_1","OKV-01_1_47_1","OKV-01_1_49_1","OKV-01_1_10_1","OKV-01_1_11_1","OKV-01_more_1_1"]],"OKV-02":[["OKV-02_more_1_1","OKV-02_more_2_1","OKV-02_phrases_2_1","OKV-02_1_1_1","OKV-02_1_4_1","OKV-02_1_5_1","OKV-02_phrases_1_1","OKV-02_1_2_1","OKV-02_1_3_1"],["OKV-02_1_1_1","OKV-02_1_4_1","OKV-02_1_5_1","OKV-02_phrases_1_1","OKV-02_1_2_1","OKV-02_1_3_1","OKV-02_more_1_1","OKV-02_more_2_1","OKV-02_phrases_2_1"],["OKV-02_phrases_1_1","OKV-02_1_2_1","OKV-02_1_3_1","OKV-02_more_1_1","OKV-02_more_2_1","OKV-02_phrases_2_1","OKV-02_1_1_1","OKV-02_1_4_1","OKV-02_1_5_1"]],"OKV-03":[["OKV-03_plus_1_1","OKV-03_more_2_1","OKV-03_1_5_1","OKV-03_more_1_1","OKV-03_1_1_1","OKV-03_1_4_1","OKV-03_phrases_1_1","OKV-03_1_3_1","OKV-03_phrases_2_1","OKV-03_1_2_1"],["OKV-03_more_1_1","OKV-03_1_1_1","OKV-03_1_4_1","OKV-03_phrases_1_1","OKV-03_1_3_1","OKV-03_phrases_2_1","OKV-03_1_2_1","OKV-03_plus_1_1","OKV-03_more_2_1","OKV-03_1_5_1"],["OKV-03_phrases_1_1","OKV-03_1_3_1","OKV-03_phrases_2_1","OKV-03_1_2_1","OKV-03_plus_1_1","OKV-03_more_2_1","OKV-03_1_5_1","OKV-03_more_1_1","OKV-03_1_1_1","OKV-03_1_4_1"]],"OKV-05":[["OKV-05_phrases_2_1","OKV-05_more_2_1","OKV-05_1_5_1","OKV-05_more_1_1","OKV-05_1_2_1","OKV-05_1_1_1","OKV-05_phrases_1_1","OKV-05_1_3_1","OKV-05_1_4_1"],["OKV-05_more_1_1","OKV-05_1_2_1","OKV-05_1_1_1","OKV-05_phrases_1_1","OKV-05_1_3_1","OKV-05_1_4_1","OKV-05_phrases_2_1","OKV-05_more_2_1","OKV-05_1_5_1"],["OKV-05_phrases_1_1","OKV-05_1_3_1","OKV-05_1_4_1","OKV-05_phrases_2_1","OKV-05_more_2_1","OKV-05_1_5_1","OKV-05_more_1_1","OKV-05_1_2_1","OKV-05_1_1_1"]],"OKV-06":[["OKV-06_1_3_1","OKV-06_plus_1_1","OKV-06_phrases_2_1","OKV-06_more_1_1","OKV-06_1_1_1","OKV-06_1_2_1","OKV-06_1_5_1","OKV-06_phrases_1_1","OKV-06_more_2_1","OKV-06_1_4_1"],["OKV-06_more_1_1","OKV-06_1_1_1","OKV-06_1_2_1","OKV-06_1_5_1","OKV-06_phrases_1_1","OKV-06_more_2_1","OKV-06_1_4_1","OKV-06_1_3_1","OKV-06_plus_1_1","OKV-06_phrases_2_1"],["OKV-06_phrases_1_1","OKV-06_more_2_1","OKV-06_1_4_1","OKV-06_1_3_1","OKV-06_plus_1_1","OKV-06_phrases_2_1","OKV-06_more_1_1","OKV-06_1_1_1","OKV-06_1_2_1","OKV-06_1_5_1"]],"OKV-07":[["OKV-07_t4_feat2","OKV-07_more_2_1","OKV-07_1_5_1","OKV-07_1_1_1","OKV-07_phrases_2_1","OKV-07_1_2_1","OKV-07_phrases_1_1","OKV-07_1_3_1","OKV-07_1_4_1","OKV-07_more_1_1"],["OKV-07_1_1_1","OKV-07_phrases_2_1","OKV-07_1_2_1","OKV-07_phrases_1_1","OKV-07_1_3_1","OKV-07_1_4_1","OKV-07_more_1_1","OKV-07_t4_feat2","OKV-07_more_2_1","OKV-07_1_5_1"],["OKV-07_phrases_1_1","OKV-07_1_3_1","OKV-07_1_4_1","OKV-07_more_1_1","OKV-07_t4_feat2","OKV-07_more_2_1","OKV-07_1_5_1","OKV-07_1_1_1","OKV-07_phrases_2_1","OKV-07_1_2_1"]],"OKV-08":[["OKV-08_more_1_1","OKV-08_1_3_1","OKV-08_1_5_1","OKV-08_1_1_1","OKV-08_1_2_1","OKV-08_1_4_1","OKV-08_phrases_1_1","OKV-08_more_2_1","OKV-08_phrases_2_1"],["OKV-08_1_1_1","OKV-08_1_2_1","OKV-08_1_4_1","OKV-08_phrases_1_1","OKV-08_more_2_1","OKV-08_phrases_2_1","OKV-08_more_1_1","OKV-08_1_3_1","OKV-08_1_5_1"],["OKV-08_phrases_1_1","OKV-08_more_2_1","OKV-08_phrases_2_1","OKV-08_more_1_1","OKV-08_1_3_1","OKV-08_1_5_1","OKV-08_1_1_1","OKV-08_1_2_1","OKV-08_1_4_1"]],"OKV-09":[["OKV-09_more_1_1","OKV-09_1_3_1","OKV-09_1_5_1","OKV-09_1_1_1","OKV-09_more_2_1","OKV-09_phrases_2_1","OKV-09_phrases_1_1","OKV-09_1_2_1","OKV-09_1_4_1","OKV-09_t4_feat2"],["OKV-09_1_1_1","OKV-09_more_2_1","OKV-09_phrases_2_1","OKV-09_phrases_1_1","OKV-09_1_2_1","OKV-09_1_4_1","OKV-09_t4_feat2","OKV-09_more_1_1","OKV-09_1_3_1","OKV-09_1_5_1"],["OKV-09_phrases_1_1","OKV-09_1_2_1","OKV-09_1_4_1","OKV-09_t4_feat2","OKV-09_more_1_1","OKV-09_1_3_1","OKV-09_1_5_1","OKV-09_1_1_1","OKV-09_more_2_1","OKV-09_phrases_2_1"]],"OKV-10":[["OKV-10_more_1_1","OKV-10_1_3_1","OKV-10_1_5_1","OKV-10_1_2_1","OKV-10_1_4_1","OKV-10_phrases_2_1","OKV-10_phrases_1_1","OKV-10_more_2_1","OKV-10_1_1_1"],["OKV-10_1_2_1","OKV-10_1_4_1","OKV-10_phrases_2_1","OKV-10_phrases_1_1","OKV-10_more_2_1","OKV-10_1_1_1","OKV-10_more_1_1","OKV-10_1_3_1","OKV-10_1_5_1"],["OKV-10_phrases_1_1","OKV-10_more_2_1","OKV-10_1_1_1","OKV-10_more_1_1","OKV-10_1_3_1","OKV-10_1_5_1","OKV-10_1_2_1","OKV-10_1_4_1","OKV-10_phrases_2_1"]],"OKV-11":[["OKV-11_more_1_1","OKV-11_1_2_1","OKV-11_1_3_1","OKV-11_phrases_1_1","OKV-11_phrases_2_1","OKV-11_1_4_1","OKV-11_plus_1_1","OKV-11_1_5_1","OKV-11_1_1_1","OKV-11_more_2_1"],["OKV-11_phrases_1_1","OKV-11_phrases_2_1","OKV-11_1_4_1","OKV-11_plus_1_1","OKV-11_1_5_1","OKV-11_1_1_1","OKV-11_more_2_1","OKV-11_more_1_1","OKV-11_1_2_1","OKV-11_1_3_1"],["OKV-11_1_5_1","OKV-11_1_1_1","OKV-11_more_2_1","OKV-11_more_1_1","OKV-11_1_2_1","OKV-11_1_3_1","OKV-11_phrases_1_1","OKV-11_phrases_2_1","OKV-11_1_4_1","OKV-11_plus_1_1"]],"OKV-12":[["OKV-12_more_1_1","OKV-12_1_5_1","OKV-12_phrases_2_1","OKV-12_1_1_1","OKV-12_1_3_1","OKV-12_1_4_1","OKV-12_phrases_1_1","OKV-12_1_2_1","OKV-12_more_2_1"],["OKV-12_1_1_1","OKV-12_1_3_1","OKV-12_1_4_1","OKV-12_phrases_1_1","OKV-12_1_2_1","OKV-12_more_2_1","OKV-12_more_1_1","OKV-12_1_5_1","OKV-12_phrases_2_1"],["OKV-12_phrases_1_1","OKV-12_1_2_1","OKV-12_more_2_1","OKV-12_more_1_1","OKV-12_1_5_1","OKV-12_phrases_2_1","OKV-12_1_1_1","OKV-12_1_3_1","OKV-12_1_4_1"]],"OKV-13":[["OKV-13_2_1_2","OKV-13_2_5_2","OKV-13_plus_1_2","OKV-13_more_1_2","OKV-13_more_2_2","OKV-13_2_2_2","OKV-13_phrases_1_2","OKV-13_2_3_2","OKV-13_2_4_2"],["OKV-13_more_1_2","OKV-13_more_2_2","OKV-13_2_2_2","OKV-13_phrases_1_2","OKV-13_2_3_2","OKV-13_2_4_2","OKV-13_2_1_2","OKV-13_2_5_2","OKV-13_plus_1_2"],["OKV-13_phrases_1_2","OKV-13_2_3_2","OKV-13_2_4_2","OKV-13_2_1_2","OKV-13_2_5_2","OKV-13_plus_1_2","OKV-13_more_1_2","OKV-13_more_2_2","OKV-13_2_2_2"]],"OKV-14":[["OKV-14_more_1_2","OKV-14_2_19_2","OKV-14_2_18_2","OKV-14_2_4_2","OKV-14_2_5_2","OKV-14_2_39_2","OKV-14_2_29_2","OKV-14_2_31_2","OKV-14_2_27_2","OKV-14_2_58_2","OKV-14_2_12_2","OKV-14_2_53_2","OKV-14_2_16_2","OKV-14_2_56_2","OKV-14_2_68_2","OKV-14_2_37_2","OKV-14_2_38_2","OKV-14_2_33_2","OKV-14_2_11_2","OKV-14_2_48_2","OKV-14_2_49_2","OKV-14_2_28_2","OKV-14_2_32_2","OKV-14_2_67_2","OKV-14_2_41_2","OKV-14_2_42_2","OKV-14_2_52_2","OKV-14_2_51_2","OKV-14_2_14_2","OKV-14_2_6_2","OKV-14_2_43_2","OKV-14_2_25_2","OKV-14_2_26_2","OKV-14_2_21_2","OKV-14_2_65_2","OKV-14_phrases_1_2","OKV-14_2_34_2","OKV-14_2_64_2","OKV-14_2_20_2","OKV-14_2_17_2","OKV-14_2_50_2","OKV-14_2_22_2","OKV-14_more_3_2","OKV-14_phrases_2_2","OKV-14_2_9_2","OKV-14_2_46_2","OKV-14_2_47_2","OKV-14_2_55_2","OKV-14_more_4_2","OKV-14_2_61_2","OKV-14_2_59_2","OKV-14_2_35_2","OKV-14_2_36_2"],["OKV-14_2_33_2","OKV-14_2_11_2","OKV-14_2_48_2","OKV-14_2_49_2","OKV-14_2_28_2","OKV-14_2_32_2","OKV-14_2_67_2","OKV-14_2_41_2","OKV-14_2_42_2","OKV-14_2_52_2","OKV-14_2_51_2","OKV-14_2_14_2","OKV-14_2_6_2","OKV-14_2_43_2","OKV-14_2_25_2","OKV-14_2_26_2","OKV-14_2_21_2","OKV-14_2_65_2","OKV-14_phrases_1_2","OKV-14_2_34_2","OKV-14_2_64_2","OKV-14_2_20_2","OKV-14_2_17_2","OKV-14_2_50_2","OKV-14_2_22_2","OKV-14_more_3_2","OKV-14_phrases_2_2","OKV-14_2_9_2","OKV-14_2_46_2","OKV-14_2_47_2","OKV-14_2_55_2","OKV-14_more_4_2","OKV-14_2_61_2","OKV-14_2_59_2","OKV-14_2_35_2","OKV-14_2_36_2","OKV-14_more_1_2","OKV-14_2_19_2","OKV-14_2_18_2","OKV-14_2_4_2","OKV-14_2_5_2","OKV-14_2_39_2","OKV-14_2_29_2","OKV-14_2_31_2","OKV-14_2_27_2","OKV-14_2_58_2","OKV-14_2_12_2","OKV-14_2_53_2","OKV-14_2_16_2","OKV-14_2_56_2","OKV-14_2_68_2","OKV-14_2_37_2","OKV-14_2_38_2"],["OKV-14_phrases_1_2","OKV-14_2_34_2","OKV-14_2_64_2","OKV-14_2_20_2","OKV-14_2_17_2","OKV-14_2_50_2","OKV-14_2_22_2","OKV-14_more_3_2","OKV-14_phrases_2_2","OKV-14_2_9_2","OKV-14_2_46_2","OKV-14_2_47_2","OKV-14_2_55_2","OKV-14_more_4_2","OKV-14_2_61_2","OKV-14_2_59_2","OKV-14_2_35_2","OKV-14_2_36_2","OKV-14_more_1_2","OKV-14_2_19_2","OKV-14_2_18_2","OKV-14_2_4_2","OKV-14_2_5_2","OKV-14_2_39_2","OKV-14_2_29_2","OKV-14_2_31_2","OKV-14_2_27_2","OKV-14_2_58_2","OKV-14_2_12_2","OKV-14_2_53_2","OKV-14_2_16_2","OKV-14_2_56_2","OKV-14_2_68_2","OKV-14_2_37_2","OKV-14_2_38_2","OKV-14_2_33_2","OKV-14_2_11_2","OKV-14_2_48_2","OKV-14_2_49_2","OKV-14_2_28_2","OKV-14_2_32_2","OKV-14_2_67_2","OKV-14_2_41_2","OKV-14_2_42_2","OKV-14_2_52_2","OKV-14_2_51_2","OKV-14_2_14_2","OKV-14_2_6_2","OKV-14_2_43_2","OKV-14_2_25_2","OKV-14_2_26_2","OKV-14_2_21_2","OKV-14_2_65_2"]],"OKV-15":[["OKV-15_more_1_2","OKV-15_2_5_2","OKV-15_2_4_2","OKV-15_2_1_2","OKV-15_2_2_2","OKV-15_phrases_2_2","OKV-15_phrases_1_2","OKV-15_2_3_2","OKV-15_more_2_2"],["OKV-15_2_1_2","OKV-15_2_2_2","OKV-15_phrases_2_2","OKV-15_phrases_1_2","OKV-15_2_3_2","OKV-15_more_2_2","OKV-15_more_1_2","OKV-15_2_5_2","OKV-15_2_4_2"],["OKV-15_phrases_1_2","OKV-15_2_3_2","OKV-15_more_2_2","OKV-15_more_1_2","OKV-15_2_5_2","OKV-15_2_4_2","OKV-15_2_1_2","OKV-15_2_2_2","OKV-15_phrases_2_2"]],"OKV-16":[["OKV-16_more_1_2","OKV-16_more_2_2","OKV-16_2_5_2","OKV-16_2_2_2","OKV-16_2_3_2","OKV-16_2_1_2","OKV-16_phrases_1_2","OKV-16_2_4_2","OKV-16_phrases_2_2"],["OKV-16_2_2_2","OKV-16_2_3_2","OKV-16_2_1_2","OKV-16_phrases_1_2","OKV-16_2_4_2","OKV-16_phrases_2_2","OKV-16_more_1_2","OKV-16_more_2_2","OKV-16_2_5_2"],["OKV-16_phrases_1_2","OKV-16_2_4_2","OKV-16_phrases_2_2","OKV-16_more_1_2","OKV-16_more_2_2","OKV-16_2_5_2","OKV-16_2_2_2","OKV-16_2_3_2","OKV-16_2_1_2"]],"OKV-17":[["OKV-17_more_1_2","OKV-17_plus_1_2","OKV-17_phrases_2_2","OKV-17_2_1_2","OKV-17_2_3_2","OKV-17_2_2_2","OKV-17_phrases_1_2","OKV-17_more_2_2","OKV-17_2_4_2"],["OKV-17_2_1_2","OKV-17_2_3_2","OKV-17_2_2_2","OKV-17_phrases_1_2","OKV-17_more_2_2","OKV-17_2_4_2","OKV-17_more_1_2","OKV-17_plus_1_2","OKV-17_phrases_2_2"],["OKV-17_phrases_1_2","OKV-17_more_2_2","OKV-17_2_4_2","OKV-17_more_1_2","OKV-17_plus_1_2","OKV-17_phrases_2_2","OKV-17_2_1_2","OKV-17_2_3_2","OKV-17_2_2_2"]],"OKV-18":[["OKV-18_more_1_2","OKV-18_2_2_2","OKV-18_2_5_2","OKV-18_2_1_2","OKV-18_more_2_2","OKV-18_phrases_2_2","OKV-18_phrases_1_2","OKV-18_2_4_2","OKV-18_2_3_2"],["OKV-18_2_1_2","OKV-18_more_2_2","OKV-18_phrases_2_2","OKV-18_phrases_1_2","OKV-18_2_4_2","OKV-18_2_3_2","OKV-18_more_1_2","OKV-18_2_2_2","OKV-18_2_5_2"],["OKV-18_phrases_1_2","OKV-18_2_4_2","OKV-18_2_3_2","OKV-18_more_1_2","OKV-18_2_2_2","OKV-18_2_5_2","OKV-18_2_1_2","OKV-18_more_2_2","OKV-18_phrases_2_2"]],"OKV-19":[["OKV-19_more_1_2","OKV-19_2_5_2","OKV-19_2_3_2","OKV-19_2_1_2","OKV-19_2_2_2","OKV-19_more_2_2","OKV-19_phrases_1_2","OKV-19_2_4_2","OKV-19_phrases_2_2"],["OKV-19_2_1_2","OKV-19_2_2_2","OKV-19_more_2_2","OKV-19_phrases_1_2","OKV-19_2_4_2","OKV-19_phrases_2_2","OKV-19_more_1_2","OKV-19_2_5_2","OKV-19_2_3_2"],["OKV-19_phrases_1_2","OKV-19_2_4_2","OKV-19_phrases_2_2","OKV-19_more_1_2","OKV-19_2_5_2","OKV-19_2_3_2","OKV-19_2_1_2","OKV-19_2_2_2","OKV-19_more_2_2"]],"OKV-20":[["OKV-20_more_1_2","OKV-20_2_4_2","OKV-20_2_5_2","OKV-20_plus_1_2","OKV-20_more_2_2","OKV-20_phrases_2_2","OKV-20_phrases_1_2","OKV-20_2_2_2","OKV-20_2_1_2"],["OKV-20_plus_1_2","OKV-20_more_2_2","OKV-20_phrases_2_2","OKV-20_phrases_1_2","OKV-20_2_2_2","OKV-20_2_1_2","OKV-20_more_1_2","OKV-20_2_4_2","OKV-20_2_5_2"],["OKV-20_phrases_1_2","OKV-20_2_2_2","OKV-20_2_1_2","OKV-20_more_1_2","OKV-20_2_4_2","OKV-20_2_5_2","OKV-20_plus_1_2","OKV-20_more_2_2","OKV-20_phrases_2_2"]],"OKV-22":[["OKV-22_more_1_2","OKV-22_2_4_2","OKV-22_2_5_2","OKV-22_phrases_1_2","OKV-22_more_2_2","OKV-22_2_3_2","OKV-22_2_1_2","OKV-22_2_2_2","OKV-22_phrases_2_2"],["OKV-22_phrases_1_2","OKV-22_more_2_2","OKV-22_2_3_2","OKV-22_2_1_2","OKV-22_2_2_2","OKV-22_phrases_2_2","OKV-22_more_1_2","OKV-22_2_4_2","OKV-22_2_5_2"],["OKV-22_2_1_2","OKV-22_2_2_2","OKV-22_phrases_2_2","OKV-22_more_1_2","OKV-22_2_4_2","OKV-22_2_5_2","OKV-22_phrases_1_2","OKV-22_more_2_2","OKV-22_2_3_2"]],"OKV-23":[["OKV-23_more_1_3","OKV-23_3_2_3","OKV-23_3_5_3","OKV-23_more_2_3","OKV-23_3_3_3","OKV-23_phrases_2_3","OKV-23_phrases_1_3","OKV-23_3_4_3"],["OKV-23_more_2_3","OKV-23_3_3_3","OKV-23_phrases_2_3","OKV-23_phrases_1_3","OKV-23_3_4_3","OKV-23_more_1_3","OKV-23_3_2_3","OKV-23_3_5_3"],["OKV-23_phrases_1_3","OKV-23_3_4_3","OKV-23_more_1_3","OKV-23_3_2_3","OKV-23_3_5_3","OKV-23_more_2_3","OKV-23_3_3_3","OKV-23_phrases_2_3"]],"OKV-24":[["OKV-24_more_1_3","OKV-24_more_2_3","OKV-24_3_4_3","OKV-24_3_1_3","OKV-24_3_2_3","OKV-24_phrases_2_3","OKV-24_phrases_1_3","OKV-24_3_3_3","OKV-24_plus_1_3"],["OKV-24_3_1_3","OKV-24_3_2_3","OKV-24_phrases_2_3","OKV-24_phrases_1_3","OKV-24_3_3_3","OKV-24_plus_1_3","OKV-24_more_1_3","OKV-24_more_2_3","OKV-24_3_4_3"],["OKV-24_phrases_1_3","OKV-24_3_3_3","OKV-24_plus_1_3","OKV-24_more_1_3","OKV-24_more_2_3","OKV-24_3_4_3","OKV-24_3_1_3","OKV-24_3_2_3","OKV-24_phrases_2_3"]],"OKV-25":[["OKV-25_more_1_3","OKV-25_3_2_3","OKV-25_3_5_3","OKV-25_3_3_3","OKV-25_3_1_3","OKV-25_phrases_2_3","OKV-25_phrases_1_3","OKV-25_more_2_3","OKV-25_3_4_3"],["OKV-25_3_3_3","OKV-25_3_1_3","OKV-25_phrases_2_3","OKV-25_phrases_1_3","OKV-25_more_2_3","OKV-25_3_4_3","OKV-25_more_1_3","OKV-25_3_2_3","OKV-25_3_5_3"],["OKV-25_phrases_1_3","OKV-25_more_2_3","OKV-25_3_4_3","OKV-25_more_1_3","OKV-25_3_2_3","OKV-25_3_5_3","OKV-25_3_3_3","OKV-25_3_1_3","OKV-25_phrases_2_3"]],"OKV-26":[["OKV-26_more_1_3","OKV-26_3_2_3","OKV-26_3_3_3","OKV-26_3_4_3","OKV-26_t3_feat1","OKV-26_3_5_3","OKV-26_t7_life","OKV-26_phrases_1_3","OKV-26_more_2_3","OKV-26_phrases_2_3"],["OKV-26_t3_feat1","OKV-26_3_5_3","OKV-26_t7_life","OKV-26_phrases_1_3","OKV-26_more_2_3","OKV-26_phrases_2_3","OKV-26_more_1_3","OKV-26_3_2_3","OKV-26_3_3_3","OKV-26_3_4_3"],["OKV-26_phrases_1_3","OKV-26_more_2_3","OKV-26_phrases_2_3","OKV-26_more_1_3","OKV-26_3_2_3","OKV-26_3_3_3","OKV-26_3_4_3","OKV-26_t3_feat1","OKV-26_3_5_3","OKV-26_t7_life"]],"OKV-27":[["OKV-27_more_1_3","OKV-27_more_2_3","OKV-27_3_3_3","OKV-27_3_1_3","OKV-27_3_5_3","OKV-27_phrases_2_3","OKV-27_phrases_1_3","OKV-27_3_2_3","OKV-27_3_4_3"],["OKV-27_3_1_3","OKV-27_3_5_3","OKV-27_phrases_2_3","OKV-27_phrases_1_3","OKV-27_3_2_3","OKV-27_3_4_3","OKV-27_more_1_3","OKV-27_more_2_3","OKV-27_3_3_3"],["OKV-27_phrases_1_3","OKV-27_3_2_3","OKV-27_3_4_3","OKV-27_more_1_3","OKV-27_more_2_3","OKV-27_3_3_3","OKV-27_3_1_3","OKV-27_3_5_3","OKV-27_phrases_2_3"]],"OKV-28":[["OKV-28_more_1_3","OKV-28_3_4_3","OKV-28_3_5_3","OKV-28_3_1_3","OKV-28_more_2_3","OKV-28_phrases_2_3","OKV-28_phrases_1_3","OKV-28_3_2_3","OKV-28_3_3_3"],["OKV-28_3_1_3","OKV-28_more_2_3","OKV-28_phrases_2_3","OKV-28_phrases_1_3","OKV-28_3_2_3","OKV-28_3_3_3","OKV-28_more_1_3","OKV-28_3_4_3","OKV-28_3_5_3"],["OKV-28_phrases_1_3","OKV-28_3_2_3","OKV-28_3_3_3","OKV-28_more_1_3","OKV-28_3_4_3","OKV-28_3_5_3","OKV-28_3_1_3","OKV-28_more_2_3","OKV-28_phrases_2_3"]],"OKV-30":[["OKV-30_more_1_3","OKV-30_3_58_3","OKV-30_3_37_3","OKV-30_3_11_3","OKV-30_3_19_3","OKV-30_3_22_3","OKV-30_3_24_3","OKV-30_3_20_3","OKV-30_3_21_3","OKV-30_3_33_3","OKV-30_3_32_3","OKV-30_3_30_3","OKV-30_3_49_3","OKV-30_3_4_3","OKV-30_3_53_3","OKV-30_3_52_3","OKV-30_3_62_3","OKV-30_3_16_3","OKV-30_3_29_3","OKV-30_more_2_3","OKV-30_3_12_3","OKV-30_3_14_3","OKV-30_3_15_3","OKV-30_3_47_3","OKV-30_3_46_3","OKV-30_3_18_3","OKV-30_3_42_3","OKV-30_3_44_3","OKV-30_3_7_3","OKV-30_3_8_3","OKV-30_3_9_3","OKV-30_more_3_3","OKV-30_3_35_3","OKV-30_3_60_3","OKV-30_3_63_3","OKV-30_3_64_3","OKV-30_3_26_3","OKV-30_phrases_1_3","OKV-30_3_57_3","OKV-30_3_59_3","OKV-30_3_38_3","OKV-30_3_51_3","OKV-30_3_48_3","OKV-30_more_4_3","OKV-30_3_13_3","OKV-30_3_23_3","OKV-30_3_54_3","OKV-30_3_55_3","OKV-30_3_56_3","OKV-30_3_10_3","OKV-30_3_36_3","OKV-30_3_5_3","OKV-30_3_31_3","OKV-30_3_68_3","OKV-30_3_25_3"],["OKV-30_more_2_3","OKV-30_3_12_3","OKV-30_3_14_3","OKV-30_3_15_3","OKV-30_3_47_3","OKV-30_3_46_3","OKV-30_3_18_3","OKV-30_3_42_3","OKV-30_3_44_3","OKV-30_3_7_3","OKV-30_3_8_3","OKV-30_3_9_3","OKV-30_more_3_3","OKV-30_3_35_3","OKV-30_3_60_3","OKV-30_3_63_3","OKV-30_3_64_3","OKV-30_3_26_3","OKV-30_phrases_1_3","OKV-30_3_57_3","OKV-30_3_59_3","OKV-30_3_38_3","OKV-30_3_51_3","OKV-30_3_48_3","OKV-30_more_4_3","OKV-30_3_13_3","OKV-30_3_23_3","OKV-30_3_54_3","OKV-30_3_55_3","OKV-30_3_56_3","OKV-30_3_10_3","OKV-30_3_36_3","OKV-30_3_5_3","OKV-30_3_31_3","OKV-30_3_68_3","OKV-30_3_25_3","OKV-30_more_1_3","OKV-30_3_58_3","OKV-30_3_37_3","OKV-30_3_11_3","OKV-30_3_19_3","OKV-30_3_22_3","OKV-30_3_24_3","OKV-30_3_20_3","OKV-30_3_21_3","OKV-30_3_33_3","OKV-30_3_32_3","OKV-30_3_30_3","OKV-30_3_49_3","OKV-30_3_4_3","OKV-30_3_53_3","OKV-30_3_52_3","OKV-30_3_62_3","OKV-30_3_16_3","OKV-30_3_29_3"],["OKV-30_phrases_1_3","OKV-30_3_57_3","OKV-30_3_59_3","OKV-30_3_38_3","OKV-30_3_51_3","OKV-30_3_48_3","OKV-30_more_4_3","OKV-30_3_13_3","OKV-30_3_23_3","OKV-30_3_54_3","OKV-30_3_55_3","OKV-30_3_56_3","OKV-30_3_10_3","OKV-30_3_36_3","OKV-30_3_5_3","OKV-30_3_31_3","OKV-30_3_68_3","OKV-30_3_25_3","OKV-30_more_1_3","OKV-30_3_58_3","OKV-30_3_37_3","OKV-30_3_11_3","OKV-30_3_19_3","OKV-30_3_22_3","OKV-30_3_24_3","OKV-30_3_20_3","OKV-30_3_21_3","OKV-30_3_33_3","OKV-30_3_32_3","OKV-30_3_30_3","OKV-30_3_49_3","OKV-30_3_4_3","OKV-30_3_53_3","OKV-30_3_52_3","OKV-30_3_62_3","OKV-30_3_16_3","OKV-30_3_29_3","OKV-30_more_2_3","OKV-30_3_12_3","OKV-30_3_14_3","OKV-30_3_15_3","OKV-30_3_47_3","OKV-30_3_46_3","OKV-30_3_18_3","OKV-30_3_42_3","OKV-30_3_44_3","OKV-30_3_7_3","OKV-30_3_8_3","OKV-30_3_9_3","OKV-30_more_3_3","OKV-30_3_35_3","OKV-30_3_60_3","OKV-30_3_63_3","OKV-30_3_64_3","OKV-30_3_26_3"]],"OKV-31":[["OKV-31_more_1_3","OKV-31_more_2_3","OKV-31_3_2_3","OKV-31_3_1_3","OKV-31_3_3_3","OKV-31_3_5_3","OKV-31_phrases_1_3","OKV-31_3_4_3","OKV-31_phrases_2_3"],["OKV-31_3_1_3","OKV-31_3_3_3","OKV-31_3_5_3","OKV-31_phrases_1_3","OKV-31_3_4_3","OKV-31_phrases_2_3","OKV-31_more_1_3","OKV-31_more_2_3","OKV-31_3_2_3"],["OKV-31_phrases_1_3","OKV-31_3_4_3","OKV-31_phrases_2_3","OKV-31_more_1_3","OKV-31_more_2_3","OKV-31_3_2_3","OKV-31_3_1_3","OKV-31_3_3_3","OKV-31_3_5_3"]],"OKV-33":[["OKV-33_more_1_3","OKV-33_3_3_3","OKV-33_phrases_2_3","OKV-33_more_2_3","OKV-33_3_4_3","OKV-33_3_2_3","OKV-33_phrases_1_3","OKV-33_3_1_3","OKV-33_3_5_3"],["OKV-33_more_2_3","OKV-33_3_4_3","OKV-33_3_2_3","OKV-33_phrases_1_3","OKV-33_3_1_3","OKV-33_3_5_3","OKV-33_more_1_3","OKV-33_3_3_3","OKV-33_phrases_2_3"],["OKV-33_phrases_1_3","OKV-33_3_1_3","OKV-33_3_5_3","OKV-33_more_1_3","OKV-33_3_3_3","OKV-33_phrases_2_3","OKV-33_more_2_3","OKV-33_3_4_3","OKV-33_3_2_3"]],"OKV-34":[["OKV-34_more_1_4","OKV-34_4_1_4","OKV-34_4_4_4","OKV-34_more_2_4","OKV-34_4_3_4","OKV-34_plus_1_4","OKV-34_phrases_1_4","OKV-34_4_2_4","OKV-34_phrases_2_4"],["OKV-34_more_2_4","OKV-34_4_3_4","OKV-34_plus_1_4","OKV-34_phrases_1_4","OKV-34_4_2_4","OKV-34_phrases_2_4","OKV-34_more_1_4","OKV-34_4_1_4","OKV-34_4_4_4"],["OKV-34_phrases_1_4","OKV-34_4_2_4","OKV-34_phrases_2_4","OKV-34_more_1_4","OKV-34_4_1_4","OKV-34_4_4_4","OKV-34_more_2_4","OKV-34_4_3_4","OKV-34_plus_1_4"]],"OKV-35":[["OKV-35_more_1_4","OKV-35_4_5_4","OKV-35_4_2_4","OKV-35_4_1_4","OKV-35_4_3_4","OKV-35_phrases_2_4","OKV-35_phrases_1_4","OKV-35_more_2_4","OKV-35_4_4_4"],["OKV-35_4_1_4","OKV-35_4_3_4","OKV-35_phrases_2_4","OKV-35_phrases_1_4","OKV-35_more_2_4","OKV-35_4_4_4","OKV-35_more_1_4","OKV-35_4_5_4","OKV-35_4_2_4"],["OKV-35_phrases_1_4","OKV-35_more_2_4","OKV-35_4_4_4","OKV-35_more_1_4","OKV-35_4_5_4","OKV-35_4_2_4","OKV-35_4_1_4","OKV-35_4_3_4","OKV-35_phrases_2_4"]],"OKV-36":[["OKV-36_more_1_4","OKV-36_4_4_4","OKV-36_4_5_4","OKV-36_plus_1_4","OKV-36_4_3_4","OKV-36_phrases_2_4","OKV-36_phrases_1_4","OKV-36_4_2_4","OKV-36_more_2_4"],["OKV-36_plus_1_4","OKV-36_4_3_4","OKV-36_phrases_2_4","OKV-36_phrases_1_4","OKV-36_4_2_4","OKV-36_more_2_4","OKV-36_more_1_4","OKV-36_4_4_4","OKV-36_4_5_4"],["OKV-36_phrases_1_4","OKV-36_4_2_4","OKV-36_more_2_4","OKV-36_more_1_4","OKV-36_4_4_4","OKV-36_4_5_4","OKV-36_plus_1_4","OKV-36_4_3_4","OKV-36_phrases_2_4"]],"OKV-37":[["OKV-37_t1_intro","OKV-37_more_2_4","OKV-37_phrases_2_4","OKV-37_4_1_4","OKV-37_4_2_4","OKV-37_4_5_4","OKV-37_phrases_1_4","OKV-37_4_3_4"],["OKV-37_4_1_4","OKV-37_4_2_4","OKV-37_4_5_4","OKV-37_phrases_1_4","OKV-37_4_3_4","OKV-37_t1_intro","OKV-37_more_2_4","OKV-37_phrases_2_4"],["OKV-37_phrases_1_4","OKV-37_4_3_4","OKV-37_t1_intro","OKV-37_more_2_4","OKV-37_phrases_2_4","OKV-37_4_1_4","OKV-37_4_2_4","OKV-37_4_5_4"]],"OKV-38":[["OKV-38_more_1_4","OKV-38_phrases_2_4","OKV-38_4_3_4","OKV-38_4_4_4","OKV-38_4_2_4","OKV-38_phrases_1_4","OKV-38_more_2_4","OKV-38_4_5_4"],["OKV-38_4_4_4","OKV-38_4_2_4","OKV-38_phrases_1_4","OKV-38_more_2_4","OKV-38_4_5_4","OKV-38_more_1_4","OKV-38_phrases_2_4","OKV-38_4_3_4"],["OKV-38_phrases_1_4","OKV-38_more_2_4","OKV-38_4_5_4","OKV-38_more_1_4","OKV-38_phrases_2_4","OKV-38_4_3_4","OKV-38_4_4_4","OKV-38_4_2_4"]],"OKV-39":[["OKV-39_more_1_4","OKV-39_4_64_4","OKV-39_4_8_4","OKV-39_4_4_4","OKV-39_4_53_4","OKV-39_4_54_4","OKV-39_4_3_4","OKV-39_4_57_4","OKV-39_4_20_4","OKV-39_4_22_4","OKV-39_4_19_4","OKV-39_4_13_4","OKV-39_4_63_4","OKV-39_4_67_4","OKV-39_4_29_4","OKV-39_4_31_4","OKV-39_4_21_4","OKV-39_4_5_4","OKV-39_more_2_4","OKV-39_4_15_4","OKV-39_4_16_4","OKV-39_4_18_4","OKV-39_4_58_4","OKV-39_4_59_4","OKV-39_4_60_4","OKV-39_4_52_4","OKV-39_4_10_4","OKV-39_4_9_4","OKV-39_4_41_4","OKV-39_4_46_4","OKV-39_4_62_4","OKV-39_4_37_4","OKV-39_4_6_4","OKV-39_4_7_4","OKV-39_4_35_4","OKV-39_phrases_2_4","OKV-39_4_26_4","OKV-39_4_28_4","OKV-39_4_65_4","OKV-39_more_4_4","OKV-39_4_45_4","OKV-39_4_48_4","OKV-39_4_49_4","OKV-39_4_50_4","OKV-39_4_51_4","OKV-39_4_11_4","OKV-39_4_12_4","OKV-39_4_39_4","OKV-39_4_43_4","OKV-39_4_44_4","OKV-39_4_33_4","OKV-39_more_3_4"],["OKV-39_4_5_4","OKV-39_more_2_4","OKV-39_4_15_4","OKV-39_4_16_4","OKV-39_4_18_4","OKV-39_4_58_4","OKV-39_4_59_4","OKV-39_4_60_4","OKV-39_4_52_4","OKV-39_4_10_4","OKV-39_4_9_4","OKV-39_4_41_4","OKV-39_4_46_4","OKV-39_4_62_4","OKV-39_4_37_4","OKV-39_4_6_4","OKV-39_4_7_4","OKV-39_4_35_4","OKV-39_phrases_2_4","OKV-39_4_26_4","OKV-39_4_28_4","OKV-39_4_65_4","OKV-39_more_4_4","OKV-39_4_45_4","OKV-39_4_48_4","OKV-39_4_49_4","OKV-39_4_50_4","OKV-39_4_51_4","OKV-39_4_11_4","OKV-39_4_12_4","OKV-39_4_39_4","OKV-39_4_43_4","OKV-39_4_44_4","OKV-39_4_33_4","OKV-39_more_3_4","OKV-39_more_1_4","OKV-39_4_64_4","OKV-39_4_8_4","OKV-39_4_4_4","OKV-39_4_53_4","OKV-39_4_54_4","OKV-39_4_3_4","OKV-39_4_57_4","OKV-39_4_20_4","OKV-39_4_22_4","OKV-39_4_19_4","OKV-39_4_13_4","OKV-39_4_63_4","OKV-39_4_67_4","OKV-39_4_29_4","OKV-39_4_31_4","OKV-39_4_21_4"],["OKV-39_4_35_4","OKV-39_phrases_2_4","OKV-39_4_26_4","OKV-39_4_28_4","OKV-39_4_65_4","OKV-39_more_4_4","OKV-39_4_45_4","OKV-39_4_48_4","OKV-39_4_49_4","OKV-39_4_50_4","OKV-39_4_51_4","OKV-39_4_11_4","OKV-39_4_12_4","OKV-39_4_39_4","OKV-39_4_43_4","OKV-39_4_44_4","OKV-39_4_33_4","OKV-39_more_3_4","OKV-39_more_1_4","OKV-39_4_64_4","OKV-39_4_8_4","OKV-39_4_4_4","OKV-39_4_53_4","OKV-39_4_54_4","OKV-39_4_3_4","OKV-39_4_57_4","OKV-39_4_20_4","OKV-39_4_22_4","OKV-39_4_19_4","OKV-39_4_13_4","OKV-39_4_63_4","OKV-39_4_67_4","OKV-39_4_29_4","OKV-39_4_31_4","OKV-39_4_21_4","OKV-39_4_5_4","OKV-39_more_2_4","OKV-39_4_15_4","OKV-39_4_16_4","OKV-39_4_18_4","OKV-39_4_58_4","OKV-39_4_59_4","OKV-39_4_60_4","OKV-39_4_52_4","OKV-39_4_10_4","OKV-39_4_9_4","OKV-39_4_41_4","OKV-39_4_46_4","OKV-39_4_62_4","OKV-39_4_37_4","OKV-39_4_6_4","OKV-39_4_7_4"]],"OKV-40":[["OKV-40_more_1_4","OKV-40_4_2_4","OKV-40_4_5_4","OKV-40_4_1_4","OKV-40_4_3_4","OKV-40_phrases_2_4","OKV-40_phrases_1_4","OKV-40_more_2_4","OKV-40_4_4_4"],["OKV-40_4_1_4","OKV-40_4_3_4","OKV-40_phrases_2_4","OKV-40_phrases_1_4","OKV-40_more_2_4","OKV-40_4_4_4","OKV-40_more_1_4","OKV-40_4_2_4","OKV-40_4_5_4"],["OKV-40_phrases_1_4","OKV-40_more_2_4","OKV-40_4_4_4","OKV-40_more_1_4","OKV-40_4_2_4","OKV-40_4_5_4","OKV-40_4_1_4","OKV-40_4_3_4","OKV-40_phrases_2_4"]],"OKV-42":[["OKV-42_phrases_2_4","OKV-42_4_4_4","OKV-42_4_5_4","OKV-42_4_2_4","OKV-42_4_1_4","OKV-42_more_2_4","OKV-42_phrases_1_4","OKV-42_4_3_4","OKV-42_plus_1_4"],["OKV-42_4_2_4","OKV-42_4_1_4","OKV-42_more_2_4","OKV-42_phrases_1_4","OKV-42_4_3_4","OKV-42_plus_1_4","OKV-42_phrases_2_4","OKV-42_4_4_4","OKV-42_4_5_4"],["OKV-42_phrases_1_4","OKV-42_4_3_4","OKV-42_plus_1_4","OKV-42_phrases_2_4","OKV-42_4_4_4","OKV-42_4_5_4","OKV-42_4_2_4","OKV-42_4_1_4","OKV-42_more_2_4"]],"OKV-44":[["OKV-44_more_1_4","OKV-44_4_2_4","OKV-44_4_4_4","OKV-44_4_1_4","OKV-44_4_5_4","OKV-44_phrases_2_4","OKV-44_more_2_4","OKV-44_4_3_4","OKV-44_plus_1_4"],["OKV-44_4_1_4","OKV-44_4_5_4","OKV-44_phrases_2_4","OKV-44_more_2_4","OKV-44_4_3_4","OKV-44_plus_1_4","OKV-44_more_1_4","OKV-44_4_2_4","OKV-44_4_4_4"],["OKV-44_more_2_4","OKV-44_4_3_4","OKV-44_plus_1_4","OKV-44_more_1_4","OKV-44_4_2_4","OKV-44_4_4_4","OKV-44_4_1_4","OKV-44_4_5_4","OKV-44_phrases_2_4"]],"OKV-47":[["OKV-47_more_1_5","OKV-47_5_3_5","OKV-47_5_5_5","OKV-47_5_1_5","OKV-47_5_2_5","OKV-47_more_2_5","OKV-47_phrases_1_5","OKV-47_phrases_2_5","OKV-47_plus_1_5"],["OKV-47_5_1_5","OKV-47_5_2_5","OKV-47_more_2_5","OKV-47_phrases_1_5","OKV-47_phrases_2_5","OKV-47_plus_1_5","OKV-47_more_1_5","OKV-47_5_3_5","OKV-47_5_5_5"],["OKV-47_phrases_1_5","OKV-47_phrases_2_5","OKV-47_plus_1_5","OKV-47_more_1_5","OKV-47_5_3_5","OKV-47_5_5_5","OKV-47_5_1_5","OKV-47_5_2_5","OKV-47_more_2_5"]],"OKV-48":[["OKV-48_more_1_5","OKV-48_5_5_5","OKV-48_5_2_5","OKV-48_phrases_2_5","OKV-48_phrases_1_5","OKV-48_more_2_5","OKV-48_5_1_5"],["OKV-48_5_2_5","OKV-48_phrases_2_5","OKV-48_phrases_1_5","OKV-48_more_2_5","OKV-48_5_1_5","OKV-48_more_1_5","OKV-48_5_5_5"],["OKV-48_phrases_1_5","OKV-48_more_2_5","OKV-48_5_1_5","OKV-48_more_1_5","OKV-48_5_5_5","OKV-48_5_2_5","OKV-48_phrases_2_5"]],"OKV-49":[["OKV-49_phrases_2_5","OKV-49_5_3_5","OKV-49_5_5_5","OKV-49_more_1_5","OKV-49_5_2_5","OKV-49_phrases_1_5","OKV-49_5_1_5","OKV-49_more_2_5"],["OKV-49_more_1_5","OKV-49_5_2_5","OKV-49_phrases_1_5","OKV-49_5_1_5","OKV-49_more_2_5","OKV-49_phrases_2_5","OKV-49_5_3_5","OKV-49_5_5_5"],["OKV-49_phrases_1_5","OKV-49_5_1_5","OKV-49_more_2_5","OKV-49_phrases_2_5","OKV-49_5_3_5","OKV-49_5_5_5","OKV-49_more_1_5","OKV-49_5_2_5"]],"OKV-52":[["OKV-52_more_1_5","OKV-52_5_2_5","OKV-52_5_53_5","OKV-52_5_52_5","OKV-52_5_8_5","OKV-52_5_61_5","OKV-52_5_17_5","OKV-52_5_18_5","OKV-52_5_20_5","OKV-52_5_65_5","OKV-52_more_4_5","OKV-52_5_35_5","OKV-52_5_36_5","OKV-52_5_37_5","OKV-52_5_19_5","OKV-52_5_55_5","OKV-52_5_24_5","OKV-52_5_21_5","OKV-52_5_22_5","OKV-52_5_23_5","OKV-52_5_15_5","OKV-52_5_54_5","OKV-52_5_34_5","OKV-52_more_2_5","OKV-52_phrases_2_5","OKV-52_5_40_5","OKV-52_5_42_5","OKV-52_5_7_5","OKV-52_5_5_5","OKV-52_5_4_5","OKV-52_5_38_5","OKV-52_5_25_5","OKV-52_5_26_5","OKV-52_5_28_5","OKV-52_5_29_5","OKV-52_5_51_5","OKV-52_5_68_5","OKV-52_5_27_5","OKV-52_5_49_5","OKV-52_5_50_5","OKV-52_5_48_5","OKV-52_5_62_5","OKV-52_5_63_5","OKV-52_5_64_5","OKV-52_more_3_5","OKV-52_phrases_1_5","OKV-52_5_13_5","OKV-52_5_14_5","OKV-52_5_16_5","OKV-52_5_9_5","OKV-52_5_10_5","OKV-52_5_11_5","OKV-52_5_12_5","OKV-52_5_39_5","OKV-52_5_43_5","OKV-52_5_44_5","OKV-52_5_46_5","OKV-52_5_45_5","OKV-52_5_47_5","OKV-52_5_30_5","OKV-52_5_31_5","OKV-52_5_32_5","OKV-52_5_33_5","OKV-52_5_57_5","OKV-52_5_60_5","OKV-52_5_58_5","OKV-52_5_41_5","OKV-52_5_66_5"],["OKV-52_more_2_5","OKV-52_phrases_2_5","OKV-52_5_40_5","OKV-52_5_42_5","OKV-52_5_7_5","OKV-52_5_5_5","OKV-52_5_4_5","OKV-52_5_38_5","OKV-52_5_25_5","OKV-52_5_26_5","OKV-52_5_28_5","OKV-52_5_29_5","OKV-52_5_51_5","OKV-52_5_68_5","OKV-52_5_27_5","OKV-52_5_49_5","OKV-52_5_50_5","OKV-52_5_48_5","OKV-52_5_62_5","OKV-52_5_63_5","OKV-52_5_64_5","OKV-52_more_3_5","OKV-52_phrases_1_5","OKV-52_5_13_5","OKV-52_5_14_5","OKV-52_5_16_5","OKV-52_5_9_5","OKV-52_5_10_5","OKV-52_5_11_5","OKV-52_5_12_5","OKV-52_5_39_5","OKV-52_5_43_5","OKV-52_5_44_5","OKV-52_5_46_5","OKV-52_5_45_5","OKV-52_5_47_5","OKV-52_5_30_5","OKV-52_5_31_5","OKV-52_5_32_5","OKV-52_5_33_5","OKV-52_5_57_5","OKV-52_5_60_5","OKV-52_5_58_5","OKV-52_5_41_5","OKV-52_5_66_5","OKV-52_more_1_5","OKV-52_5_2_5","OKV-52_5_53_5","OKV-52_5_52_5","OKV-52_5_8_5","OKV-52_5_61_5","OKV-52_5_17_5","OKV-52_5_18_5","OKV-52_5_20_5","OKV-52_5_65_5","OKV-52_more_4_5","OKV-52_5_35_5","OKV-52_5_36_5","OKV-52_5_37_5","OKV-52_5_19_5","OKV-52_5_55_5","OKV-52_5_24_5","OKV-52_5_21_5","OKV-52_5_22_5","OKV-52_5_23_5","OKV-52_5_15_5","OKV-52_5_54_5","OKV-52_5_34_5"],["OKV-52_phrases_1_5","OKV-52_5_13_5","OKV-52_5_14_5","OKV-52_5_16_5","OKV-52_5_9_5","OKV-52_5_10_5","OKV-52_5_11_5","OKV-52_5_12_5","OKV-52_5_39_5","OKV-52_5_43_5","OKV-52_5_44_5","OKV-52_5_46_5","OKV-52_5_45_5","OKV-52_5_47_5","OKV-52_5_30_5","OKV-52_5_31_5","OKV-52_5_32_5","OKV-52_5_33_5","OKV-52_5_57_5","OKV-52_5_60_5","OKV-52_5_58_5","OKV-52_5_41_5","OKV-52_5_66_5","OKV-52_more_1_5","OKV-52_5_2_5","OKV-52_5_53_5","OKV-52_5_52_5","OKV-52_5_8_5","OKV-52_5_61_5","OKV-52_5_17_5","OKV-52_5_18_5","OKV-52_5_20_5","OKV-52_5_65_5","OKV-52_more_4_5","OKV-52_5_35_5","OKV-52_5_36_5","OKV-52_5_37_5","OKV-52_5_19_5","OKV-52_5_55_5","OKV-52_5_24_5","OKV-52_5_21_5","OKV-52_5_22_5","OKV-52_5_23_5","OKV-52_5_15_5","OKV-52_5_54_5","OKV-52_5_34_5","OKV-52_more_2_5","OKV-52_phrases_2_5","OKV-52_5_40_5","OKV-52_5_42_5","OKV-52_5_7_5","OKV-52_5_5_5","OKV-52_5_4_5","OKV-52_5_38_5","OKV-52_5_25_5","OKV-52_5_26_5","OKV-52_5_28_5","OKV-52_5_29_5","OKV-52_5_51_5","OKV-52_5_68_5","OKV-52_5_27_5","OKV-52_5_49_5","OKV-52_5_50_5","OKV-52_5_48_5","OKV-52_5_62_5","OKV-52_5_63_5","OKV-52_5_64_5","OKV-52_more_3_5"]],"OKV-53":[["OKV-53_more_1_6","OKV-53_6_19_6","OKV-53_6_16_6","OKV-53_6_18_6","OKV-53_6_35_6","OKV-53_6_15_6","OKV-53_more_2_6","OKV-53_6_37_6","OKV-53_6_24_6","OKV-53_6_23_6","OKV-53_6_22_6","OKV-53_6_30_6","OKV-53_6_2_6","OKV-53_6_36_6","OKV-53_6_42_6","OKV-53_6_47_6","OKV-53_6_13_6","OKV-53_6_49_6","OKV-53_6_3_6","OKV-53_6_33_6","OKV-53_6_6_6","OKV-53_6_11_6","OKV-53_6_12_6","OKV-53_6_38_6","OKV-53_6_63_6","OKV-53_6_56_6","OKV-53_6_57_6","OKV-53_6_21_6","OKV-53_6_26_6","OKV-53_6_64_6","OKV-53_6_54_6","OKV-53_6_10_6","OKV-53_more_3_6","OKV-53_6_34_6","OKV-53_6_44_6","OKV-53_6_45_6","OKV-53_more_4_6","OKV-53_phrases_1_6","OKV-53_6_53_6","OKV-53_6_52_6","OKV-53_6_39_6","OKV-53_6_40_6","OKV-53_6_4_6","OKV-53_6_41_6","OKV-53_6_61_6","OKV-53_6_55_6","OKV-53_6_17_6","OKV-53_6_50_6","OKV-53_6_67_6","OKV-53_6_9_6","OKV-53_6_8_6","OKV-53_6_65_6","OKV-53_6_46_6","OKV-53_6_27_6","OKV-53_6_66_6"],["OKV-53_6_3_6","OKV-53_6_33_6","OKV-53_6_6_6","OKV-53_6_11_6","OKV-53_6_12_6","OKV-53_6_38_6","OKV-53_6_63_6","OKV-53_6_56_6","OKV-53_6_57_6","OKV-53_6_21_6","OKV-53_6_26_6","OKV-53_6_64_6","OKV-53_6_54_6","OKV-53_6_10_6","OKV-53_more_3_6","OKV-53_6_34_6","OKV-53_6_44_6","OKV-53_6_45_6","OKV-53_more_4_6","OKV-53_phrases_1_6","OKV-53_6_53_6","OKV-53_6_52_6","OKV-53_6_39_6","OKV-53_6_40_6","OKV-53_6_4_6","OKV-53_6_41_6","OKV-53_6_61_6","OKV-53_6_55_6","OKV-53_6_17_6","OKV-53_6_50_6","OKV-53_6_67_6","OKV-53_6_9_6","OKV-53_6_8_6","OKV-53_6_65_6","OKV-53_6_46_6","OKV-53_6_27_6","OKV-53_6_66_6","OKV-53_more_1_6","OKV-53_6_19_6","OKV-53_6_16_6","OKV-53_6_18_6","OKV-53_6_35_6","OKV-53_6_15_6","OKV-53_more_2_6","OKV-53_6_37_6","OKV-53_6_24_6","OKV-53_6_23_6","OKV-53_6_22_6","OKV-53_6_30_6","OKV-53_6_2_6","OKV-53_6_36_6","OKV-53_6_42_6","OKV-53_6_47_6","OKV-53_6_13_6","OKV-53_6_49_6"],["OKV-53_phrases_1_6","OKV-53_6_53_6","OKV-53_6_52_6","OKV-53_6_39_6","OKV-53_6_40_6","OKV-53_6_4_6","OKV-53_6_41_6","OKV-53_6_61_6","OKV-53_6_55_6","OKV-53_6_17_6","OKV-53_6_50_6","OKV-53_6_67_6","OKV-53_6_9_6","OKV-53_6_8_6","OKV-53_6_65_6","OKV-53_6_46_6","OKV-53_6_27_6","OKV-53_6_66_6","OKV-53_more_1_6","OKV-53_6_19_6","OKV-53_6_16_6","OKV-53_6_18_6","OKV-53_6_35_6","OKV-53_6_15_6","OKV-53_more_2_6","OKV-53_6_37_6","OKV-53_6_24_6","OKV-53_6_23_6","OKV-53_6_22_6","OKV-53_6_30_6","OKV-53_6_2_6","OKV-53_6_36_6","OKV-53_6_42_6","OKV-53_6_47_6","OKV-53_6_13_6","OKV-53_6_49_6","OKV-53_6_3_6","OKV-53_6_33_6","OKV-53_6_6_6","OKV-53_6_11_6","OKV-53_6_12_6","OKV-53_6_38_6","OKV-53_6_63_6","OKV-53_6_56_6","OKV-53_6_57_6","OKV-53_6_21_6","OKV-53_6_26_6","OKV-53_6_64_6","OKV-53_6_54_6","OKV-53_6_10_6","OKV-53_more_3_6","OKV-53_6_34_6","OKV-53_6_44_6","OKV-53_6_45_6","OKV-53_more_4_6"]],"OKV-54":[["OKV-54_more_1_6","OKV-54_6_1_6","OKV-54_6_3_6","OKV-54_phrases_1_6","OKV-54_more_2_6","OKV-54_6_5_6","OKV-54_6_2_6","OKV-54_phrases_2_6","OKV-54_6_4_6"],["OKV-54_phrases_1_6","OKV-54_more_2_6","OKV-54_6_5_6","OKV-54_6_2_6","OKV-54_phrases_2_6","OKV-54_6_4_6","OKV-54_more_1_6","OKV-54_6_1_6","OKV-54_6_3_6"],["OKV-54_6_2_6","OKV-54_phrases_2_6","OKV-54_6_4_6","OKV-54_more_1_6","OKV-54_6_1_6","OKV-54_6_3_6","OKV-54_phrases_1_6","OKV-54_more_2_6","OKV-54_6_5_6"]]},units={"OKV-01":440,"OKV-02":62,"OKV-03":74,"OKV-05":63,"OKV-06":77,"OKV-07":77,"OKV-08":72,"OKV-09":76,"OKV-10":65,"OKV-11":79,"OKV-12":66,"OKV-13":79,"OKV-14":464,"OKV-15":80,"OKV-16":77,"OKV-17":75,"OKV-18":81,"OKV-19":80,"OKV-20":73,"OKV-22":74,"OKV-23":64,"OKV-24":72,"OKV-25":79,"OKV-26":88,"OKV-27":76,"OKV-28":80,"OKV-30":466,"OKV-31":73,"OKV-33":76,"OKV-34":68,"OKV-35":68,"OKV-36":67,"OKV-37":64,"OKV-38":59,"OKV-39":418,"OKV-40":70,"OKV-42":68,"OKV-44":71,"OKV-47":74,"OKV-48":52,"OKV-49":63,"OKV-52":587,"OKV-53":472,"OKV-54":74},timing={"OKV-01_more_4_1":[5335,1300],"OKV-01_1_3_1":[5678,1300],"OKV-01_1_46_1":[5795,1300],"OKV-01_1_5_1":[5625,1300],"OKV-01_1_6_1":[6136,1300],"OKV-01_1_29_1":[5656,1300],"OKV-01_1_30_1":[7435,1300],"OKV-01_1_32_1":[7465,2150],"OKV-01_1_31_1":[5955,1650],"OKV-01_1_40_1":[6355,1650],"OKV-01_1_38_1":[5242,920],"OKV-01_1_39_1":[6635,1650],"OKV-01_1_68_1":[7815,2150],"OKV-01_1_12_1":[7075,1650],"OKV-01_1_35_1":[6185,1650],"OKV-01_1_24_1":[7365,1650],"OKV-01_1_8_1":[5815,1300],"OKV-01_1_9_1":[5327,1300],"OKV-01_1_55_1":[5795,2150],"OKV-01_1_33_1":[5535,1300],"OKV-01_1_28_1":[5925,1650],"OKV-01_1_14_1":[6131,1300],"OKV-01_1_15_1":[5847,1300],"OKV-01_1_16_1":[6045,1300],"OKV-01_1_7_1":[5235,1300],"OKV-01_1_37_1":[6126,1300],"OKV-01_1_25_1":[6005,920],"OKV-01_1_26_1":[6155,1650],"OKV-01_1_36_1":[6625,2150],"OKV-01_1_53_1":[5800,920],"OKV-01_1_54_1":[6425,1650],"OKV-01_1_22_1":[5552,1300],"OKV-01_1_23_1":[6125,1300],"OKV-01_1_47_1":[6475,2150],"OKV-01_1_49_1":[6255,1650],"OKV-01_1_10_1":[6395,2150],"OKV-01_1_11_1":[5552,1300],"OKV-01_more_1_1":[5275,1300],"OKV-01_phrases_1_1":[5465,1300],"OKV-01_1_62_1":[6305,920],"OKV-01_1_63_1":[5805,1300],"OKV-01_1_56_1":[5551,920],"OKV-01_1_57_1":[5548,1300],"OKV-01_1_17_1":[5836,2150],"OKV-01_1_18_1":[6035,1300],"OKV-01_1_19_1":[7135,1650],"OKV-01_1_34_1":[6555,2150],"OKV-01_more_3_1":[4874,1300],"OKV-01_1_42_1":[5547,920],"OKV-01_1_43_1":[7095,1300],"OKV-01_1_20_1":[5553,1300],"OKV-01_1_21_1":[6775,1650],"OKV-01_phrases_2_1":[6265,2150],"OKV-01_1_66_1":[6365,1650],"OKV-01_1_67_1":[5957,1650],"OKV-01_1_58_1":[6885,1650],"OKV-01_1_59_1":[5885,1650],"OKV-01_1_50_1":[6015,1300],"OKV-02_more_1_1":[4845,1300],"OKV-02_more_2_1":[5383,1300],"OKV-02_phrases_2_1":[4305,2150],"OKV-02_1_1_1":[5553,1300],"OKV-02_1_4_1":[5515,1300],"OKV-02_1_5_1":[5925,2150],"OKV-02_phrases_1_1":[4241,1300],"OKV-02_1_2_1":[5645,1300],"OKV-02_1_3_1":[6815,1300],"OKV-03_plus_1_1":[6045,1300],"OKV-03_more_2_1":[6115,1300],"OKV-03_1_5_1":[5964,2150],"OKV-03_more_1_1":[5835,1300],"OKV-03_1_1_1":[6655,1300],"OKV-03_1_4_1":[6755,1300],"OKV-03_phrases_1_1":[5505,1300],"OKV-03_1_3_1":[5507,1300],"OKV-03_phrases_2_1":[5855,1300],"OKV-03_1_2_1":[5842,1300],"OKV-05_phrases_2_1":[4045,1300],"OKV-05_more_2_1":[5045,1300],"OKV-05_1_5_1":[6126,2150],"OKV-05_more_1_1":[6195,1300],"OKV-05_1_2_1":[5551,1300],"OKV-05_1_1_1":[6385,1300],"OKV-05_phrases_1_1":[5305,1300],"OKV-05_1_3_1":[5837,1300],"OKV-05_1_4_1":[6125,1300],"OKV-06_1_3_1":[8035,1300],"OKV-06_plus_1_1":[5895,1300],"OKV-06_phrases_2_1":[5765,2150],"OKV-06_more_1_1":[5805,1300],"OKV-06_1_1_1":[7265,1650],"OKV-06_1_2_1":[5549,1300],"OKV-06_1_5_1":[5935,2150],"OKV-06_phrases_1_1":[5005,1300],"OKV-06_more_2_1":[6115,1300],"OKV-06_1_4_1":[6115,1300],"OKV-07_t4_feat2":[6132,2150],"OKV-07_more_2_1":[5505,1300],"OKV-07_1_5_1":[6115,2150],"OKV-07_1_1_1":[6395,1300],"OKV-07_phrases_2_1":[6295,1300],"OKV-07_1_2_1":[5725,1300],"OKV-07_phrases_1_1":[5415,1300],"OKV-07_1_3_1":[7645,1650],"OKV-07_1_4_1":[6245,1650],"OKV-07_more_1_1":[6255,1300],"OKV-08_more_1_1":[4965,1300],"OKV-08_1_3_1":[6475,1300],"OKV-08_1_5_1":[6835,2150],"OKV-08_1_1_1":[7335,1300],"OKV-08_1_2_1":[6025,1650],"OKV-08_1_4_1":[5656,1300],"OKV-08_phrases_1_1":[7255,1300],"OKV-08_more_2_1":[7425,1300],"OKV-08_phrases_2_1":[5935,2150],"OKV-09_more_1_1":[4771,1300],"OKV-09_1_3_1":[7295,1650],"OKV-09_1_5_1":[5842,2150],"OKV-09_1_1_1":[7045,1650],"OKV-09_more_2_1":[5535,1300],"OKV-09_phrases_2_1":[5445,2150],"OKV-09_phrases_1_1":[6495,1300],"OKV-09_1_2_1":[5551,1300],"OKV-09_1_4_1":[5366,1300],"OKV-09_t4_feat2":[6388,2150],"OKV-10_more_1_1":[4935,1300],"OKV-10_1_3_1":[6385,1300],"OKV-10_1_5_1":[6585,2150],"OKV-10_1_2_1":[6585,1300],"OKV-10_1_4_1":[5839,1300],"OKV-10_phrases_2_1":[5135,1300],"OKV-10_phrases_1_1":[5235,1300],"OKV-10_more_2_1":[4955,1300],"OKV-10_1_1_1":[6895,1650],"OKV-11_more_1_1":[5215,1300],"OKV-11_1_2_1":[6255,1650],"OKV-11_1_3_1":[6845,1650],"OKV-11_phrases_1_1":[5925,1300],"OKV-11_phrases_2_1":[6975,1300],"OKV-11_1_4_1":[6275,1650],"OKV-11_plus_1_1":[5494,2150],"OKV-11_1_5_1":[6445,1650],"OKV-11_1_1_1":[6405,1650],"OKV-11_more_2_1":[6895,1650],"OKV-12_more_1_1":[5965,1300],"OKV-12_1_5_1":[6145,2150],"OKV-12_phrases_2_1":[4785,2150],"OKV-12_1_1_1":[5168,1300],"OKV-12_1_3_1":[5575,1300],"OKV-12_1_4_1":[7135,1650],"OKV-12_phrases_1_1":[6825,1300],"OKV-12_1_2_1":[5547,1300],"OKV-12_more_2_1":[4975,1300],"OKV-13_2_1_2":[7805,1650],"OKV-13_2_5_2":[6125,2150],"OKV-13_plus_1_2":[6395,1650],"OKV-13_more_1_2":[5481,1300],"OKV-13_more_2_2":[7110,1300],"OKV-13_2_2_2":[7595,1300],"OKV-13_phrases_1_2":[8726,1650],"OKV-13_2_3_2":[7335,1650],"OKV-13_2_4_2":[7720,1650],"OKV-14_more_1_2":[6325,1300],"OKV-14_2_19_2":[6835,1650],"OKV-14_2_18_2":[6128,1650],"OKV-14_2_4_2":[7646,2150],"OKV-14_2_5_2":[7828,1650],"OKV-14_2_39_2":[10008,1650],"OKV-14_2_29_2":[5621,2150],"OKV-14_2_31_2":[6735,1300],"OKV-14_2_27_2":[6125,1300],"OKV-14_2_58_2":[7185,1650],"OKV-14_2_12_2":[8839,1650],"OKV-14_2_53_2":[6665,1650],"OKV-14_2_16_2":[6417,2150],"OKV-14_2_56_2":[7415,1650],"OKV-14_2_68_2":[7348,1300],"OKV-14_2_37_2":[7485,1650],"OKV-14_2_38_2":[6419,1300],"OKV-14_2_33_2":[8897,1650],"OKV-14_2_11_2":[5825,1300],"OKV-14_2_48_2":[6425,1650],"OKV-14_2_49_2":[7775,1650],"OKV-14_2_28_2":[6635,1650],"OKV-14_2_32_2":[6285,1650],"OKV-14_2_67_2":[6423,2150],"OKV-14_2_41_2":[8088,1650],"OKV-14_2_42_2":[8341,1300],"OKV-14_2_52_2":[8185,2150],"OKV-14_2_51_2":[8474,1650],"OKV-14_2_14_2":[7776,1300],"OKV-14_2_6_2":[7937,1650],"OKV-14_2_43_2":[7027,1300],"OKV-14_2_25_2":[6865,1650],"OKV-14_2_26_2":[6175,1300],"OKV-14_2_21_2":[6415,1300],"OKV-14_2_65_2":[6275,1650],"OKV-14_phrases_1_2":[5500,1300],"OKV-14_2_34_2":[6935,1650],"OKV-14_2_64_2":[8132,1650],"OKV-14_2_20_2":[7195,2150],"OKV-14_2_17_2":[7495,1300],"OKV-14_2_50_2":[7975,2150],"OKV-14_2_22_2":[6055,1300],"OKV-14_more_3_2":[7115,1650],"OKV-14_phrases_2_2":[7255,1650],"OKV-14_2_9_2":[6435,1650],"OKV-14_2_46_2":[7295,1300],"OKV-14_2_47_2":[6855,1650],"OKV-14_2_55_2":[6303,2150],"OKV-14_more_4_2":[5735,1300],"OKV-14_2_61_2":[8496,1650],"OKV-14_2_59_2":[5795,1650],"OKV-14_2_35_2":[8645,1650],"OKV-14_2_36_2":[8189,1650],"OKV-15_more_1_2":[7099,1300],"OKV-15_2_5_2":[7545,2150],"OKV-15_2_4_2":[7235,1650],"OKV-15_2_1_2":[6455,1300],"OKV-15_2_2_2":[9485,1650],"OKV-15_phrases_2_2":[7426,1650],"OKV-15_phrases_1_2":[5475,1300],"OKV-15_2_3_2":[7930,1300],"OKV-15_more_2_2":[7782,1300],"OKV-16_more_1_2":[6875,1300],"OKV-16_more_2_2":[6905,1300],"OKV-16_2_5_2":[6665,2150],"OKV-16_2_2_2":[5090,1300],"OKV-16_2_3_2":[9702,1650],"OKV-16_2_1_2":[6715,1300],"OKV-16_phrases_1_2":[7274,1300],"OKV-16_2_4_2":[7595,1650],"OKV-16_phrases_2_2":[6985,1300],"OKV-17_more_1_2":[7600,1650],"OKV-17_plus_1_2":[6735,1650],"OKV-17_phrases_2_2":[5685,1300],"OKV-17_2_1_2":[7555,1300],"OKV-17_2_3_2":[7766,1650],"OKV-17_2_2_2":[6945,1650],"OKV-17_phrases_1_2":[6418,1300],"OKV-17_more_2_2":[4915,1300],"OKV-17_2_4_2":[8032,1650],"OKV-18_more_1_2":[6745,1300],"OKV-18_2_2_2":[8329,1650],"OKV-18_2_5_2":[7415,2150],"OKV-18_2_1_2":[8155,1650],"OKV-18_more_2_2":[7331,1300],"OKV-18_phrases_2_2":[6075,2150],"OKV-18_phrases_1_2":[5740,1300],"OKV-18_2_4_2":[7894,1650],"OKV-18_2_3_2":[8190,1650],"OKV-19_more_1_2":[6579,1300],"OKV-19_2_5_2":[6755,2150],"OKV-19_2_3_2":[7895,1650],"OKV-19_2_1_2":[8869,1650],"OKV-19_2_2_2":[7695,1650],"OKV-19_more_2_2":[7838,1300],"OKV-19_phrases_1_2":[5735,1300],"OKV-19_2_4_2":[5625,1300],"OKV-19_phrases_2_2":[8296,2150],"OKV-20_more_1_2":[4671,1300],"OKV-20_2_4_2":[7325,1650],"OKV-20_2_5_2":[6565,2150],"OKV-20_plus_1_2":[6137,1650],"OKV-20_more_2_2":[9623,1300],"OKV-20_phrases_2_2":[6005,2150],"OKV-20_phrases_1_2":[5315,1300],"OKV-20_2_2_2":[6485,1300],"OKV-20_2_1_2":[6415,1650],"OKV-22_more_1_2":[4985,1300],"OKV-22_2_4_2":[5895,1650],"OKV-22_2_5_2":[6795,2150],"OKV-22_phrases_1_2":[6644,1300],"OKV-22_more_2_2":[7368,1300],"OKV-22_2_3_2":[8353,1650],"OKV-22_2_1_2":[6365,1650],"OKV-22_2_2_2":[5985,1300],"OKV-22_phrases_2_2":[8140,1300],"OKV-23_more_1_3":[5995,1650],"OKV-23_3_2_3":[7725,1650],"OKV-23_3_5_3":[5895,2150],"OKV-23_more_2_3":[5935,1650],"OKV-23_3_3_3":[6835,1300],"OKV-23_phrases_2_3":[6105,2150],"OKV-23_phrases_1_3":[5775,1300],"OKV-23_3_4_3":[5995,1650],"OKV-24_more_1_3":[5525,1300],"OKV-24_more_2_3":[5545,1300],"OKV-24_3_4_3":[6595,2150],"OKV-24_3_1_3":[8075,1650],"OKV-24_3_2_3":[6705,1300],"OKV-24_phrases_2_3":[5775,1300],"OKV-24_phrases_1_3":[6325,1300],"OKV-24_3_3_3":[7475,1650],"OKV-24_plus_1_3":[6935,1300],"OKV-25_more_1_3":[5085,1300],"OKV-25_3_2_3":[8065,1650],"OKV-25_3_5_3":[8005,2150],"OKV-25_3_3_3":[7665,1650],"OKV-25_3_1_3":[8945,1650],"OKV-25_phrases_2_3":[5315,2150],"OKV-25_phrases_1_3":[8055,1650],"OKV-25_more_2_3":[6705,1300],"OKV-25_3_4_3":[6475,1650],"OKV-26_more_1_3":[4885,1300],"OKV-26_3_2_3":[7665,2150],"OKV-26_3_3_3":[7675,2150],"OKV-26_3_4_3":[8955,1650],"OKV-26_t3_feat1":[6965,1650],"OKV-26_3_5_3":[8355,1650],"OKV-26_t7_life":[7385,2150],"OKV-26_phrases_1_3":[6285,1300],"OKV-26_more_2_3":[6785,1650],"OKV-26_phrases_2_3":[5915,1300],"OKV-27_more_1_3":[5775,1300],"OKV-27_more_2_3":[5345,1300],"OKV-27_3_3_3":[6645,2150],"OKV-27_3_1_3":[11235,1650],"OKV-27_3_5_3":[6985,2150],"OKV-27_phrases_2_3":[5815,1300],"OKV-27_phrases_1_3":[5235,1300],"OKV-27_3_2_3":[6535,1650],"OKV-27_3_4_3":[8215,1650],"OKV-28_more_1_3":[6135,1300],"OKV-28_3_4_3":[6365,1300],"OKV-28_3_5_3":[6027,2150],"OKV-28_3_1_3":[9085,1650],"OKV-28_more_2_3":[6535,1650],"OKV-28_phrases_2_3":[6325,2150],"OKV-28_phrases_1_3":[7175,1300],"OKV-28_3_2_3":[7175,1650],"OKV-28_3_3_3":[9965,1650],"OKV-30_more_1_3":[4385,1300],"OKV-30_3_58_3":[7955,1650],"OKV-30_3_37_3":[6255,2150],"OKV-30_3_11_3":[6045,1300],"OKV-30_3_19_3":[5835,1300],"OKV-30_3_22_3":[7215,1650],"OKV-30_3_24_3":[5655,2150],"OKV-30_3_20_3":[4757,1300],"OKV-30_3_21_3":[6945,1650],"OKV-30_3_33_3":[6315,1650],"OKV-30_3_32_3":[6055,1650],"OKV-30_3_30_3":[6925,1650],"OKV-30_3_49_3":[7345,1650],"OKV-30_3_4_3":[8305,1300],"OKV-30_3_53_3":[7335,1650],"OKV-30_3_52_3":[9975,2150],"OKV-30_3_62_3":[6135,1650],"OKV-30_3_16_3":[5445,2150],"OKV-30_3_29_3":[8035,1650],"OKV-30_more_2_3":[5605,1300],"OKV-30_3_12_3":[7275,1650],"OKV-30_3_14_3":[6105,1650],"OKV-30_3_15_3":[6498,2150],"OKV-30_3_47_3":[6485,1650],"OKV-30_3_46_3":[9845,1650],"OKV-30_3_18_3":[8335,1650],"OKV-30_3_42_3":[6424,1650],"OKV-30_3_44_3":[7695,2150],"OKV-30_3_7_3":[6675,1300],"OKV-30_3_8_3":[7555,1650],"OKV-30_3_9_3":[7125,2150],"OKV-30_more_3_3":[6455,1300],"OKV-30_3_35_3":[6325,1300],"OKV-30_3_60_3":[7035,1650],"OKV-30_3_63_3":[5841,2150],"OKV-30_3_64_3":[5808,1650],"OKV-30_3_26_3":[9055,1650],"OKV-30_phrases_1_3":[6055,1300],"OKV-30_3_57_3":[6705,1650],"OKV-30_3_59_3":[7000,2150],"OKV-30_3_38_3":[7345,1650],"OKV-30_3_51_3":[5855,1300],"OKV-30_3_48_3":[7125,1650],"OKV-30_more_4_3":[7575,1300],"OKV-30_3_13_3":[8105,1650],"OKV-30_3_23_3":[7025,1650],"OKV-30_3_54_3":[6785,2150],"OKV-30_3_55_3":[6505,1300],"OKV-30_3_56_3":[6605,2150],"OKV-30_3_10_3":[6955,1300],"OKV-30_3_36_3":[6565,1300],"OKV-30_3_5_3":[6515,2150],"OKV-30_3_31_3":[7035,1650],"OKV-30_3_68_3":[6055,1650],"OKV-30_3_25_3":[6265,1300],"OKV-31_more_1_3":[6315,1300],"OKV-31_more_2_3":[6335,1300],"OKV-31_3_2_3":[7175,2150],"OKV-31_3_1_3":[7325,1300],"OKV-31_3_3_3":[6275,1650],"OKV-31_3_5_3":[6745,1300],"OKV-31_phrases_1_3":[4505,1300],"OKV-31_3_4_3":[8305,1650],"OKV-31_phrases_2_3":[5955,2150],"OKV-33_more_1_3":[6775,1300],"OKV-33_3_3_3":[6126,1650],"OKV-33_phrases_2_3":[7045,2150],"OKV-33_more_2_3":[7505,1300],"OKV-33_3_4_3":[6545,1650],"OKV-33_3_2_3":[7235,2150],"OKV-33_phrases_1_3":[5415,1300],"OKV-33_3_1_3":[6875,1650],"OKV-33_3_5_3":[7935,1650],"OKV-34_more_1_4":[5175,1300],"OKV-34_4_1_4":[6035,2150],"OKV-34_4_4_4":[6595,1650],"OKV-34_more_2_4":[5275,1300],"OKV-34_4_3_4":[6805,1650],"OKV-34_plus_1_4":[6755,1650],"OKV-34_phrases_1_4":[5922,1300],"OKV-34_4_2_4":[5535,1300],"OKV-34_phrases_2_4":[5063,2150],"OKV-35_more_1_4":[5095,1300],"OKV-35_4_5_4":[5698,2150],"OKV-35_4_2_4":[5686,2150],"OKV-35_4_1_4":[6711,1650],"OKV-35_4_3_4":[6315,1300],"OKV-35_phrases_2_4":[5325,1300],"OKV-35_phrases_1_4":[6295,1300],"OKV-35_more_2_4":[5995,1300],"OKV-35_4_4_4":[6705,1650],"OKV-36_more_1_4":[5215,1300],"OKV-36_4_4_4":[5836,2150],"OKV-36_4_5_4":[6875,1300],"OKV-36_plus_1_4":[6085,1300],"OKV-36_4_3_4":[6305,1650],"OKV-36_phrases_2_4":[6455,1300],"OKV-36_phrases_1_4":[4755,1300],"OKV-36_4_2_4":[6712,1650],"OKV-36_more_2_4":[5705,1300],"OKV-37_t1_intro":[6865,1650],"OKV-37_more_2_4":[5345,1300],"OKV-37_phrases_2_4":[7165,1650],"OKV-37_4_1_4":[6235,1650],"OKV-37_4_2_4":[7065,1650],"OKV-37_4_5_4":[6365,1650],"OKV-37_phrases_1_4":[5995,1300],"OKV-37_4_3_4":[6365,1650],"OKV-38_more_1_4":[5355,1300],"OKV-38_phrases_2_4":[5645,1300],"OKV-38_4_3_4":[6133,1650],"OKV-38_4_4_4":[6175,1300],"OKV-38_4_2_4":[6032,2150],"OKV-38_phrases_1_4":[6295,1300],"OKV-38_more_2_4":[5615,1300],"OKV-38_4_5_4":[5752,1650],"OKV-39_more_1_4":[6028,1300],"OKV-39_4_64_4":[8213,1650],"OKV-39_4_8_4":[4995,1300],"OKV-39_4_4_4":[5838,2150],"OKV-39_4_53_4":[6707,1650],"OKV-39_4_54_4":[7835,1650],"OKV-39_4_3_4":[6132,1300],"OKV-39_4_57_4":[7525,1650],"OKV-39_4_20_4":[6301,2150],"OKV-39_4_22_4":[6195,1650],"OKV-39_4_19_4":[6285,1650],"OKV-39_4_13_4":[6131,1650],"OKV-39_4_63_4":[5825,1650],"OKV-39_4_67_4":[6735,1650],"OKV-39_4_29_4":[5331,2150],"OKV-39_4_31_4":[6465,1650],"OKV-39_4_21_4":[5545,1650],"OKV-39_4_5_4":[7065,1650],"OKV-39_more_2_4":[5264,1300],"OKV-39_4_15_4":[6025,1650],"OKV-39_4_16_4":[5981,1650],"OKV-39_4_18_4":[6085,1650],"OKV-39_4_58_4":[6875,2150],"OKV-39_4_59_4":[6165,1300],"OKV-39_4_60_4":[7645,1650],"OKV-39_4_52_4":[6255,1650],"OKV-39_4_10_4":[7365,1650],"OKV-39_4_9_4":[5846,1300],"OKV-39_4_41_4":[6165,1300],"OKV-39_4_46_4":[6365,1650],"OKV-39_4_62_4":[6707,2150],"OKV-39_4_37_4":[6745,1650],"OKV-39_4_6_4":[6005,1300],"OKV-39_4_7_4":[6127,2150],"OKV-39_4_35_4":[5995,1650],"OKV-39_phrases_2_4":[5995,2150],"OKV-39_4_26_4":[7145,1650],"OKV-39_4_28_4":[6130,1650],"OKV-39_4_65_4":[5795,1650],"OKV-39_more_4_4":[5985,1650],"OKV-39_4_45_4":[7105,1650],"OKV-39_4_48_4":[6745,1650],"OKV-39_4_49_4":[6127,1650],"OKV-39_4_50_4":[6175,2150],"OKV-39_4_51_4":[6735,1650],"OKV-39_4_11_4":[6425,1650],"OKV-39_4_12_4":[6418,1650],"OKV-39_4_39_4":[6205,1300],"OKV-39_4_43_4":[6615,1300],"OKV-39_4_44_4":[6424,1650],"OKV-39_4_33_4":[7585,1650],"OKV-39_more_3_4":[5345,1300],"OKV-40_more_1_4":[5145,1300],"OKV-40_4_2_4":[5544,1300],"OKV-40_4_5_4":[6955,2150],"OKV-40_4_1_4":[6165,1650],"OKV-40_4_3_4":[6555,1650],"OKV-40_phrases_2_4":[5705,2150],"OKV-40_phrases_1_4":[6115,1300],"OKV-40_more_2_4":[5535,1300],"OKV-40_4_4_4":[7475,1650],"OKV-42_phrases_2_4":[5365,1300],"OKV-42_4_4_4":[6275,1650],"OKV-42_4_5_4":[6127,2150],"OKV-42_4_2_4":[6175,1650],"OKV-42_4_1_4":[6395,1650],"OKV-42_more_2_4":[4995,1300],"OKV-42_phrases_1_4":[4995,1300],"OKV-42_4_3_4":[7075,1650],"OKV-42_plus_1_4":[6215,2150],"OKV-44_more_1_4":[6065,1300],"OKV-44_4_2_4":[6126,1650],"OKV-44_4_4_4":[6619,2150],"OKV-44_4_1_4":[5844,1650],"OKV-44_4_5_4":[5775,1300],"OKV-44_phrases_2_4":[5685,2150],"OKV-44_more_2_4":[7155,1300],"OKV-44_4_3_4":[7895,1650],"OKV-44_plus_1_4":[5837,1300],"OKV-47_more_1_5":[7120,1300],"OKV-47_5_3_5":[6922,1300],"OKV-47_5_5_5":[5838,2150],"OKV-47_5_1_5":[7286,1650],"OKV-47_5_2_5":[6335,1300],"OKV-47_more_2_5":[5945,1300],"OKV-47_phrases_1_5":[6482,1300],"OKV-47_phrases_2_5":[6575,1650],"OKV-47_plus_1_5":[7825,1650],"OKV-48_more_1_5":[5965,1300],"OKV-48_5_5_5":[6420,2150],"OKV-48_5_2_5":[5595,1300],"OKV-48_phrases_2_5":[5285,1300],"OKV-48_phrases_1_5":[6876,1300],"OKV-48_more_2_5":[6212,1300],"OKV-48_5_1_5":[6135,1300],"OKV-49_phrases_2_5":[6779,1300],"OKV-49_5_3_5":[7075,1650],"OKV-49_5_5_5":[6335,2150],"OKV-49_more_1_5":[5535,1300],"OKV-49_5_2_5":[6765,1300],"OKV-49_phrases_1_5":[5655,1300],"OKV-49_5_1_5":[6205,1300],"OKV-49_more_2_5":[7234,1300],"OKV-52_more_1_5":[4835,1300],"OKV-52_5_2_5":[6585,1650],"OKV-52_5_53_5":[8895,1650],"OKV-52_5_52_5":[6418,1650],"OKV-52_5_8_5":[6002,1650],"OKV-52_5_61_5":[6967,1650],"OKV-52_5_17_5":[5262,1300],"OKV-52_5_18_5":[7565,2150],"OKV-52_5_20_5":[6735,1300],"OKV-52_5_65_5":[7035,1650],"OKV-52_more_4_5":[6175,1650],"OKV-52_5_35_5":[7065,1650],"OKV-52_5_36_5":[6835,1650],"OKV-52_5_37_5":[7981,1650],"OKV-52_5_19_5":[7325,1650],"OKV-52_5_55_5":[8645,1650],"OKV-52_5_24_5":[5555,2150],"OKV-52_5_21_5":[6785,1650],"OKV-52_5_22_5":[5848,1650],"OKV-52_5_23_5":[6637,1650],"OKV-52_5_15_5":[6745,1650],"OKV-52_5_54_5":[7869,1300],"OKV-52_5_34_5":[8298,1650],"OKV-52_more_2_5":[6165,1300],"OKV-52_phrases_2_5":[6365,1650],"OKV-52_5_40_5":[6235,1650],"OKV-52_5_42_5":[7755,1650],"OKV-52_5_7_5":[7575,1650],"OKV-52_5_5_5":[8465,2150],"OKV-52_5_4_5":[6419,1650],"OKV-52_5_38_5":[8075,1650],"OKV-52_5_25_5":[8275,1650],"OKV-52_5_26_5":[7995,1650],"OKV-52_5_28_5":[6705,1650],"OKV-52_5_29_5":[7155,1650],"OKV-52_5_51_5":[6205,1650],"OKV-52_5_68_5":[7095,2150],"OKV-52_5_27_5":[6945,1650],"OKV-52_5_49_5":[7168,1650],"OKV-52_5_50_5":[8555,2150],"OKV-52_5_48_5":[6915,1650],"OKV-52_5_62_5":[6135,1650],"OKV-52_5_63_5":[5825,1650],"OKV-52_5_64_5":[7605,1650],"OKV-52_more_3_5":[5915,1300],"OKV-52_phrases_1_5":[6570,1300],"OKV-52_5_13_5":[7435,1650],"OKV-52_5_14_5":[6155,1650],"OKV-52_5_16_5":[6710,2150],"OKV-52_5_9_5":[6495,1650],"OKV-52_5_10_5":[7115,1650],"OKV-52_5_11_5":[6905,1650],"OKV-52_5_12_5":[6555,1650],"OKV-52_5_39_5":[9292,1650],"OKV-52_5_43_5":[6655,1300],"OKV-52_5_44_5":[7496,1650],"OKV-52_5_46_5":[6655,1650],"OKV-52_5_45_5":[7735,1650],"OKV-52_5_47_5":[7015,1650],"OKV-52_5_30_5":[7921,1650],"OKV-52_5_31_5":[6955,1650],"OKV-52_5_32_5":[6485,2150],"OKV-52_5_33_5":[6424,1300],"OKV-52_5_57_5":[7015,1650],"OKV-52_5_60_5":[6845,2150],"OKV-52_5_58_5":[6175,1650],"OKV-52_5_41_5":[6735,1650],"OKV-52_5_66_5":[7265,1650],"OKV-53_more_1_6":[6355,1300],"OKV-53_6_19_6":[7265,1650],"OKV-53_6_16_6":[6424,1300],"OKV-53_6_18_6":[8287,1650],"OKV-53_6_35_6":[8075,1650],"OKV-53_6_15_6":[6815,2150],"OKV-53_more_2_6":[4835,1300],"OKV-53_6_37_6":[6416,1650],"OKV-53_6_24_6":[6715,1650],"OKV-53_6_23_6":[6715,2150],"OKV-53_6_22_6":[8085,1650],"OKV-53_6_30_6":[8829,1650],"OKV-53_6_2_6":[6515,1300],"OKV-53_6_36_6":[6715,1300],"OKV-53_6_42_6":[7515,1650],"OKV-53_6_47_6":[6945,2150],"OKV-53_6_13_6":[6785,1300],"OKV-53_6_49_6":[7169,1650],"OKV-53_6_3_6":[6272,2150],"OKV-53_6_33_6":[6132,1650],"OKV-53_6_6_6":[5263,1300],"OKV-53_6_11_6":[6435,1650],"OKV-53_6_12_6":[6105,1650],"OKV-53_6_38_6":[5836,1300],"OKV-53_6_63_6":[6555,1650],"OKV-53_6_56_6":[9245,1650],"OKV-53_6_57_6":[6675,1650],"OKV-53_6_21_6":[6795,1650],"OKV-53_6_26_6":[7045,1650],"OKV-53_6_64_6":[6595,1650],"OKV-53_6_54_6":[7050,1650],"OKV-53_6_10_6":[6422,1650],"OKV-53_more_3_6":[7165,1300],"OKV-53_6_34_6":[5837,2150],"OKV-53_6_44_6":[6485,1650],"OKV-53_6_45_6":[7525,1650],"OKV-53_more_4_6":[6194,1300],"OKV-53_phrases_1_6":[6795,1300],"OKV-53_6_53_6":[6685,1650],"OKV-53_6_52_6":[7965,1650],"OKV-53_6_39_6":[8182,1300],"OKV-53_6_40_6":[8406,2150],"OKV-53_6_4_6":[8045,1650],"OKV-53_6_41_6":[6248,1650],"OKV-53_6_61_6":[7745,1650],"OKV-53_6_55_6":[6131,1650],"OKV-53_6_17_6":[9040,1650],"OKV-53_6_50_6":[9479,1650],"OKV-53_6_67_6":[5836,1650],"OKV-53_6_9_6":[6129,1650],"OKV-53_6_8_6":[6335,1650],"OKV-53_6_65_6":[7965,2150],"OKV-53_6_46_6":[5945,1300],"OKV-53_6_27_6":[7395,2150],"OKV-53_6_66_6":[5845,1300],"OKV-54_more_1_6":[6848,1300],"OKV-54_6_1_6":[6535,1650],"OKV-54_6_3_6":[5515,1300],"OKV-54_phrases_1_6":[6875,1300],"OKV-54_more_2_6":[6655,1300],"OKV-54_6_5_6":[8321,1650],"OKV-54_6_2_6":[8571,1650],"OKV-54_phrases_2_6":[5705,1300],"OKV-54_6_4_6":[6565,1300]};
- const make=(key,ids)=>({key,ids,code:'',saved:null,offer:null,busy:false,previous:0,clock:null});
- const tables=[make('A',[1,2,3]),make('B',[4,5,6])];
+ const key=id=>'desk.v66.post.'+id;
+ const make=id=>({id,desk:id<4?'A':'B',pick:'',next:'',code:'',saved:null,offer:null,busy:false,previous:0,clock:null});
+ const posts=Array.from({length:6},(_,i)=>make(i+1));
+ const groups=['A','B'].map(key=>({key,posts:posts.filter(p=>p.desk===key)}));
+ const at=id=>posts[id-1],pad=id=>String(id).padStart(2,'0');
+ const part=(t,k)=>$('dt-'+k+'-'+t.id);
+ const esc=escapeHtml,desc=p=>p?L(p.productName,p.shortFr||p.productNameLocal||p.productName):'';
+ const active=t=>ensurePlayer(t.id).playing;
+ const selected=t=>byCode(t.pick)||byCode(t.code);
+ const short=p=>p.takes.length<60;
+ const title=t=>L('机位 ','Poste ')+pad(t.id);
  let visible=false;
- const at=id=>tables[id<4?0:1],pad=id=>String(id).padStart(2,'0');
- const esc=escapeHtml, desc=p=>p?L(p.productName,p.shortFr||p.productNameLocal||p.productName):'';
- const part=(t,tag)=>$('dt-'+t.key+'-'+tag);
  function text(el,value){if(el&&el.textContent!==String(value))el.textContent=value;}
- const role=id=>[L('全景','Plan large'),L('手部特写','Gros plan'),L('俯拍','Vue de dessus')][(id-1)%3];
  const byRole=(prod,id)=>{
   const indices=roleIndex[prod?.code]?.[(id-1)%3]||[];
   return indices.map(key=>prod.takes.find(t=>t.id===key)).filter(x=>x?.audioUrl&&x.audioStatus==='matched'&&!x.audioStaleForUpdatedText);
  };
  const inTable=id=>visible&&!!at(id).code;
  const taking=id=>visible&&at(id).offer?.stage==='draining';
- const eligible=prod=>valid(prod.code)&&roleIndex[prod.code]?.length===3&&[1,2,3].every(id=>byRole(prod,id).length>=2);
+ const eligible=prod=>!!prod&&valid(prod.code)&&roleIndex[prod.code]?.length===3&&[1,2,3].every(id=>byRole(prod,id).length>=2);
  function plan(p,prod){
   p.programmes??=new Map();
   let state=p.programmes.get(prod.code);
@@ -2044,25 +2049,20 @@ const tableDesk=(()=>{
   const s=OKAudio.status(id);
   if(!s.bound||!s.sinkId||s.sinkId==='@default')return L('请选择独立声卡','Sélectionnez une sortie');
   if(s.fault)return explain(s.fault);
-  if(s.simulation&&at(id).ids.some(i=>{const out=OKAudio.status(i);return out.bound&&!out.simulation;}))
-   return L('无声模拟，请检查此路','Simulation muette · vérifiez la sortie');
   if(s.routeScanUnknown&&!s.simulation)return L('重新识别声卡','Vérifiez la sortie');
   return '';
  }
  function problem(t,o,id){
   const prod=byCode(o.code);
   if(!prod||o.build!==appState.buildId||prod.pid!==o.pid||!allowed(id,o.code)||byRole(prod,id).length<2)return L('缺少讲解','Série indisponible');
-  if(o.failed.has(id))return L('音频未就绪','Audio à recharger');
-  if(o.bound&&o.bound[id]!==OKAudio.status(id).sinkId)return L('声卡已更换，请取消后重新核对','Sortie modifiée · annulez puis vérifiez');
-  if(o.live?.has(id)&&(!ensurePlayer(id).playing||!OKAudio.status(id).running))return L('请恢复或取消','Relancez ou annulez');
+  if(o.failed)return L('音频未就绪','Audio à recharger');
+  if(o.bound&&o.bound!==OKAudio.status(id).sinkId)return L('声卡已更换，请取消后重新核对','Sortie modifiée · annulez puis vérifiez');
+  if(o.live&&(!ensurePlayer(id).playing||!OKAudio.status(id).running))return L('请恢复或取消','Relancez ou annulez');
   return laneIssue(id);
  }
- function settled(id){
-  const p=ensurePlayer(id);
-  return !p.playing||p.state==='hold';
- }
+
  function canConfirm(t,o){
-  return t.offer===o&&o?.stage==='draining'&&t.ids.every(id=>settled(id)&&!problem(t,o,id));
+  return t.offer===o&&o?.stage==='draining'&&(!o.live||ensurePlayer(t.id).state==='hold')&&!problem(t,o,t.id);
  }
  function hold(p,b){
   if(!taking(p.id)||!p.playing)return false;
@@ -2071,43 +2071,34 @@ const tableDesk=(()=>{
   updateTeleprompter(p.id,{badge:L('收句完成','Phrase terminée')},p.spokenCount);
   render();return true;
  }
+
  function cancel(t,resume=true){
   const o=t.offer;if(!o)return;
   t.offer=null;o.abort?.abort();
-  if(resume)for(const id of t.ids){
-   const p=ensurePlayer(id);
-   if(p.playing&&p.state==='hold'){
-    p.state='gap';p.countedAt=performance.now();schedule(p,120);
-   }
+  const p=ensurePlayer(t.id);
+  if(resume&&p.playing&&p.state==='hold'){
+   p.state='gap';p.countedAt=performance.now();schedule(p,120);
   }
   render();
  }
  async function prepare(t){
-  const o=t.offer;
+  const o=t.offer,id=t.id,p=ensurePlayer(id);
   if(!o||o.stage!=='select')return;
-  o.stage='checking';o.failed.clear();o.abort=new AbortController();
-  o.bound=Object.fromEntries(t.ids.map(i=>[i,OKAudio.status(i).sinkId]));render();
+  o.stage='checking';o.failed=false;o.abort=new AbortController();
+  o.bound=OKAudio.status(id).sinkId;render();
   const signal=o.abort.signal;
   try{
    await OKAudio.checkRoutes();
    if(t.offer!==o||signal.aborted)return;
-   if(t.ids.some(id=>problem(t,o,id))){o.stage='select';o.bound=null;return;}
+   if(problem(t,o,id)){o.stage='select';o.bound=null;return;}
    const item=byCode(o.code);
-   // Pre-decode each actual opening before asking any running line to wait.
-   await Promise.all(t.ids.map(async id=>{
-    const p=ensurePlayer(id);
-    const clip=(t.code&&p.programmes?.get(o.code)?.pending[0])||byRole(item,id)[0];
-    try{await OKAudio.prime(clip.audioUrl,signal);}catch{if(!signal.aborted)o.failed.add(id);}
-   }));
+   const clip=(t.code&&p.programmes?.get(o.code)?.pending[0])||byRole(item,id)[0];
+   await OKAudio.prime(clip.audioUrl,signal);
    if(t.offer!==o||signal.aborted)return;
-   if(t.ids.some(id=>problem(t,o,id))){o.stage='select';o.bound=null;return;}
-   o.live=new Set(t.ids.filter(id=>ensurePlayer(id).playing));
+   if(problem(t,o,id)){o.stage='select';o.bound=null;return;}
    o.stage='draining';
-   for(const id of t.ids){
-    const p=ensurePlayer(id);
-    if(p.playing&&!p.starting&&['gap','retry','hold'].includes(p.state))hold(p,booth(id));
-   }
-  }catch{if(t.offer===o){o.stage='select';o.bound=null;o.failed=new Set(t.ids);}}
+   if(p.playing&&!p.starting&&['gap','retry','hold'].includes(p.state))hold(p,booth(id));
+  }catch{if(t.offer===o){o.stage='select';o.bound=null;o.failed=true;}}
   finally{if(t.offer===o)render();}
  }
  function clearQuestions(id){
@@ -2116,67 +2107,53 @@ const tableDesk=(()=>{
   const q=$('dt-question-'+id);if(q)q.value='';
   text($('dt-answer-'+id),'');showAnswerPreview(id);
  }
+
  function confirmChange(t){
   const o=t.offer;
   if(!o||!canConfirm(t,o))return;
-  const item=byCode(o.code), rows=t.ids.map(id=>[booth(id),ensurePlayer(id)]);
-  // No await in the commit. Invalidate the whole old table before scheduling any new clip.
-  if(!t.saved)t.saved=rows.map(([b,p])=>({
+  const item=byCode(o.code),b=booth(t.id),p=ensurePlayer(t.id);
+  if(!t.saved)t.saved={
    fields:{primaryCode:b.primaryCode,secondaryCode:b.secondaryCode,activeSlot:b.activeSlot,
     displayMode:b.displayMode,rotationEnabled:b.rotationEnabled,product:b.product},
    plans:p.programmes,time:p.itemTime,last:p.lastLine,segments:p.segmentsOnProduct
-  }));
-  for(const [b,p] of rows){
-   pauseClock(p);cancelVoice(p);p.queue=[];p.itemTime=null;p.lastLine=null;p.segmentsOnProduct=0;p.countedAt=performance.now();
-   if(!t.code)p.programmes=new Map();
-   b.offer=null;b.product=item;b.primaryCode=o.code;b.secondaryCode='';b.activeSlot=1;b.displayMode='single';b.rotationEnabled=false;
-  }
-  if(t.clock)t.previous=(t.previous||0)+clock(t).elapsed;
-  t.pick=o.code;storage.setItem('desk.v64.'+t.key,o.code);
-  t.code=o.code;t.offer=null;t.clock={spent:0,since:null,targetRound:Math.max(...rows.map(([,p])=>{const st=p.programmes?.get(o.code);return st?st.round+Number(!st.pending.length):1;}))};
-
-  for(const [b,p] of rows){
-   clearQuestions(b.id);updateBoothProductHeaderDom(b.id);
-   if(p.playing&&!p.starting)schedule(p,80);
-  }
+  };
+  if(t.clock)t.previous+=clock(t).elapsed;
+  pauseClock(p);cancelVoice(p);p.queue=[];p.itemTime=null;p.lastLine=null;p.segmentsOnProduct=0;p.countedAt=performance.now();
+  if(!t.code)p.programmes=new Map();
+  b.offer=null;b.product=item;b.primaryCode=o.code;b.secondaryCode='';b.activeSlot=1;b.displayMode='single';b.rotationEnabled=false;
+  t.pick=t.code=o.code;if(t.next===o.code)t.next='';
+  t.offer=null;save(t);
+  const plan=p.programmes.get(o.code);
+  t.clock={first:plan?plan.round+Number(!plan.pending.length):1,extra:0,override:0};
+  clearQuestions(b.id);updateBoothProductHeaderDom(b.id);
+  if(p.playing&&!p.starting){p.state='gap';schedule(p,80);}
   updateCache();render();
  }
  function stop(t){
-  t.ticket=(t.ticket||0)+1;t.busy=false;cancel(t,false);
-  for(const id of t.ids)stopBooth(id);
-  render();
+  t.busy=false;cancel(t,false);stopBooth(t.id);render();
  }
  function stoppedAll(){
   if(!visible)return;
   closePicker();
-  for(const t of tables){t.ticket=(t.ticket||0)+1;t.busy=false;cancel(t,false);}
- }
- async function start(t){
-  if(!t.code||t.offer||t.busy||t.ids.some(id=>laneIssue(id)))return;
-
-  t.ticket=(t.ticket||0)+1;const key=t.ticket;
-  t.busy=true;render();
-  try{await Promise.allSettled(t.ids.filter(id=>!ensurePlayer(id).playing).map(startBooth));}
-  finally{if(t.ticket===key){t.busy=false;render();}}
+  for(const t of posts){t.busy=false;cancel(t,false);}
  }
  function exit(){
   if(!visible)return;
-  if(tables.some(t=>t.code&&t.ids.some(id=>ensurePlayer(id).playing))&&
-     !confirm(L('是否停止已联动的机位并恢复原排品？','Arrêter les postes groupés et retrouver les sélections individuelles ?')))return;
-  for(const t of tables){
-   if(!t.saved){cancel(t);continue;}
-   stop(t);
-   t.ids.forEach((id,i)=>{
-    const b=booth(id),p=ensurePlayer(id),s=t.saved[i];
+  if(posts.some(t=>active(t)||t.offer||t.busy)&&
+     !confirm(L('停止当前播音并回到原控制台的选品？','Arrêter les voix et retrouver les articles de la régie classique ?')))return;
+  for(const t of posts){
+   cancel(t,false);
+   if(t.saved){
+    const id=t.id,b=booth(id),p=ensurePlayer(id),s=t.saved;
+    stop(t);
     Object.assign(b,s.fields);
     p.programmes=s.plans;p.itemTime=s.time;p.lastLine=s.last;p.segmentsOnProduct=s.segments;
     p.queue=[];clearQuestions(id);updateBoothProductHeaderDom(id);
-   });
-   Object.assign(t,make(t.key,t.ids));
+   }
+   Object.assign(t,make(t.id));
   }
   visible=false;closePicker();
   document.querySelector('.topbar-right').prepend(document.querySelector('.lang-switch'));
-  
   document.body.classList.remove('two-tables');
   $('table-board').replaceChildren();
   $('toggle-tables').setAttribute('aria-pressed','false');
@@ -2213,7 +2190,7 @@ function alternate(id,prod,failed){
   const prod=booth(id).product,raw=$('dt-question-'+id).value.trim();
   const answer=raw&&prod?replyClip(id,prod,answerKey(prod,raw)):null;
   text($('dt-answer-'+id),answer?L('待播 · ','Réponse prévue · ')+L(answer.zh,answer.text):'');
-  showRow(at(id),id,!!at(id).ids.some(n=>ensurePlayer(n).playing));
+  renderPost(at(id));
  }
 
 // Audio shown here is local. TikTok is sampled separately by the private control room.
@@ -2242,99 +2219,84 @@ function alternate(id,prod,failed){
   text($('dt-next-'+id),L('下一句 · ','Ensuite · ')+L(v.next.zh||v.next.text,v.next.text));
   text($('dt-path-'+id),(s.sinkLabel||pad(id))+' · '+L('本轮还剩约 ','Fin du tour dans ≈ ')+mmss(Math.ceil(v.remaining/1000)));
  }
- function reminder(t) {
-  const prod=byCode(t.code);
-  const before=short(prod)?14000:40000;
-  const parts=t.ids.map(id=>ensurePlayer(id)).filter(p=>p.playing&&p.state!=='hold').map(p=>progress(p,prod));
-  // Remind on the leading lane. Paused booths, manual replies and late starts do not advance the counter.
-  const dueAt=t.clock.targetRound||1;
-  const left=parts.map(v=>v.remaining+(dueAt-v.round)*units[t.code]*1000-before);
-  return left.length?Math.min(...left):units[t.code]*1000-before;
- }
- function extendRound(t){
-  const rounds=t.ids.map(id=>ensurePlayer(id).programmes?.get(t.code)?.round||1);
-  t.clock.targetRound=Math.max(...rounds)+1;
- }
 
-const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
- const short=p=>p.takes.length<60;
- const title=t=>L(t.key+' 桌','Table '+t.key);
- const selected=t=>byCode(t.pick)||byCode(t.code);
- const minKey='desk.v64.minutes';
- const duration=Number(storage.getItem(minKey));
- let minutes=duration>=1&&duration<=360&&Number.isInteger(duration)?duration:55;
- let mode=storage.getItem('desk.v65.rappel')||(storage.getItem('desk.v64.manual')==='1'?'manual':duration>0&&duration!==55?'auto':'round');
- let manual=mode==='manual';
- let scope=new URLSearchParams(location.search).get('desk')||storage.getItem('desk.v64.focus');
- if(!['A','B','AB'].includes(scope))scope='AB';
- let picker=null,language='';
  function clock(t){
   if(!t.clock)return null;
-  const c=t.clock,now=performance.now();
-  const going=t.ids.some(id=>{
-   const p=ensurePlayer(id);
-   return p.playing&&p.itemTime?.since!=null&&p.itemTime.code===t.code&&p.state!=='hold';
-  });
-  if(going)c.since??=now;
-  else if(c.since!=null){c.spent+=now-c.since;c.since=null;}
-  const elapsed=c.spent+(c.since==null?0:now-c.since);
-  const brief=short(byCode(t.code));
-  const byRound=mode==='round'||brief;
-  const left=byRound?reminder(t):(c.override||minutes*60000)-elapsed;
-  return {elapsed,going,short:brief,byRound,left,due:!manual&&left<=0};
+  const p=ensurePlayer(t.id),c=t.clock,base=p.itemTime;
+  const elapsed=base?.code===t.code?base.played+(base.since==null?0:Math.max(0,performance.now()-base.since)):0;
+  const prod=byCode(t.code),brief=short(prod);
+  const byRound=t.mode==='round';
+  let left=(c.override||t.minutes*60000)-elapsed;
+  if(byRound){
+   const v=progress(p,prod);
+   const dueAt=c.first+t.rounds-1+c.extra;
+   left=v.remaining+(dueAt-v.round)*units[t.code]*1000-(brief?14000:40000);
+  }
+  return {elapsed,short:brief,byRound,left,due:t.mode!=='manual'&&left<=0};
  }
+ function extend(t){
+  const tm=clock(t);
+  if(!tm?.due||t.offer||!active(t))return;
+  if(tm.byRound){
+   const v=progress(ensurePlayer(t.id),byCode(t.code));
+   t.clock.extra=Math.max(t.clock.extra+1,v.round-t.clock.first-t.rounds+2);
+  }else t.clock.override=tm.elapsed+t.minutes*60000;
+ }
+
+let scope=new URLSearchParams(location.search).get('desk')||storage.getItem('desk.v64.focus');
+ if(!['A','B','AB'].includes(scope))scope='AB';
+ let picker=null,planning=false,language='';
+ const elsewhere=(t,code)=>posts.filter(x=>x!==t&&scope.includes(x.desk)&&(x.pick===code||x.offer?.code===code)).map(x=>pad(x.id)).join(', ');
+ const save=t=>write(key(t.id),{pick:t.pick,next:t.next,mode:t.mode,minutes:t.minutes,rounds:t.rounds});
+ const bounded=(n,max,fallback)=>Number.isInteger(n)&&n>=1&&n<=max?n:fallback;
  function updateCache(){
   if(!visible)return;
-  const rows=appState.booths.map(b=>{
-   const product=selected(at(b.id));
+  OKOffline.select(appState.booths.map(b=>{
+   const t=at(b.id),product=selected(t);
    return product?{...b,product,primaryCode:product.code,secondaryCode:''}:b;
-  });
-  OKOffline.select(rows);
-  for(const t of tables)if(scope.includes(t.key))prioritize(t,selected(t));
- }
- function prioritize(t,p){
-  if(p)OKOffline.prioritize?.(t.ids.map(id=>byRole(p,id)[0].audioUrl));
+  }));
+  OKOffline.prioritize?.(posts.filter(t=>scope.includes(t.desk)).flatMap(t=>[selected(t),byCode(t.next)].filter(Boolean).map(prod=>byRole(prod,t.id)[0].audioUrl)));
  }
  function makeOffer(t,item,initial){
-  const o={code:item.code,pid:item.pid,build:appState.buildId,stage:'select',failed:new Set(),initial};
-  t.offer=o;
-  prioritize(t,item);return o;
+  const o={code:item.code,pid:item.pid,build:appState.buildId,stage:'select',failed:false,initial,live:active(t)};
+  t.offer=o;OKOffline.prioritize?.([byRole(item,t.id)[0].audioUrl]);return o;
  }
- // Before playback a selection is just a choice. No sound, no interruption, no change to the original board.
- async function choose(t,code){
+ async function choose(t,code,reserve=false){
   const item=byCode(code);
-  if(!visible||!item||!eligible(item)||t.busy||t.offer||t.pick===code)return;
+  if(!visible||!eligible(item)||t.busy||t.offer||t.pick===code)return;
+  if(reserve){t.next=code;save(t);updateCache();render();return;}
   if(!active(t)){
-   t.pick=item.code;
-   storage.setItem('desk.v64.'+t.key,item.code);
-   updateCache();render();return;
+   t.pick=code;if(t.next===code)t.next='';
+   clearQuestions(t.id);save(t);updateCache();render();return;
   }
-  if(t.ids.some(id=>ensurePlayer(id).starting))return;
+  if(ensurePlayer(t.id).starting)return;
   makeOffer(t,item,false);
   await prepare(t);
  }
+ const available=t=>!t.offer&&!t.busy&&!active(t)&&!laneIssue(t.id)&&!OKAudio.status(t.id).preview&&!!selected(t);
  async function begin(t){
-  if(t.offer||t.busy||active(t)||t.ids.some(id=>laneIssue(id)||OKAudio.status(id).preview))return;
+  if(!available(t))return;
   const item=selected(t);
-  if(!item||!eligible(item))return;
-  if(t.ids.some(id=>!OKAudio.status(id).simulation)&&!requireHandover())return;
+  if(!eligible(item)||(!OKAudio.status(t.id).simulation&&!requireHandover()))return;
   const o=makeOffer(t,item,true);
   await prepare(t);
   if(!visible||t.offer!==o)return;
   if(!canConfirm(t,o)){o.stage='select';render();return;}
   if(t.code===o.code)t.offer=null;
   else confirmChange(t);
-  await start(t);
+  t.busy=true;
+  try{await startBooth(t.id);}
+  finally{t.busy=false;render();}
+ }
+ function groupReady(g){
+  return g.posts.every(available)&&new Set(g.posts.map(t=>OKAudio.status(t.id).simulation)).size===1;
  }
  function setScope(key){
-  if(tables.some(t=>!key.includes(t.key)&&(active(t)||t.offer||t.busy||t.ids.some(id=>OKAudio.status(id).preview)))){
+  if(posts.some(t=>!key.includes(t.desk)&&(active(t)||t.offer||t.busy||OKAudio.status(t.id).preview))){
    showToast(L('正在使用的桌子会保留在屏幕上。','La table en cours reste visible.'));return;
   }
   scope=key;storage.setItem('desk.v64.focus',key);
-  for(const t of tables){
-   const panel=part(t,'panel');panel.hidden=!scope.includes(t.key);
-
-  }
+  for(const g of groups)$('dt-'+g.key+'-panel').hidden=!scope.includes(g.key);
   $('table-board').dataset.scope=key;
   for(const el of document.querySelectorAll('button[data-scope]'))el.setAttribute('aria-pressed',String(el.dataset.scope===scope));
   updateCache();render();
@@ -2344,10 +2306,17 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
   if(appState.booths.some(b=>b.offer)||$('btn-sync-manifest').disabled)return showToast(L('请先处理换品或同步。','Terminez le changement ou la synchronisation.'));
   if(appState.booths.some(b=>ensurePlayer(b.id).playing||OKAudio.status(b.id).preview))
    return showToast(L('请先暂停原控制台的播放和试听。','Arrêtez les lectures et les tests de la régie avant de changer de vue.'));
-  for(const t of tables){
-   const saved=byCode(storage.getItem('desk.v64.'+t.key));
-   const mine=appState.catalog.filter(p=>t.ids.includes(Number(p.boothGroup))&&eligible(p));
-   t.pick=(saved&&eligible(saved)?saved:mine.find(p=>!short(p))||mine[0]||appState.catalog.find(eligible))?.code;
+  const saved=posts.map(t=>read(key(t.id),{}));
+  const used=new Set(saved.map(o=>o.pick).filter(Boolean));
+  for(const t of posts){
+   const conf=saved[t.id-1],savedItem=byCode(conf.pick);
+   const mine=appState.catalog.filter(p=>Number(p.boothGroup)===t.id&&eligible(p));
+   const choices=[booth(t.id).product,mine.find(p=>!short(p)),...mine,...appState.catalog].filter(eligible);
+   t.pick=(eligible(savedItem)?savedItem:choices.find(p=>!used.has(p.code))||choices[0]).code;
+   used.add(t.pick);
+   t.next=conf.next!==t.pick&&eligible(byCode(conf.next))?conf.next:'';
+   t.minutes=bounded(conf.minutes,360,15);t.rounds=bounded(conf.rounds,99,1);
+   t.mode=['manual','round','auto'].includes(conf.mode)?conf.mode:'round';
   }
   visible=true;language='';
   document.body.classList.remove('team-view');document.body.classList.add('two-tables');
@@ -2360,25 +2329,23 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
   if(!visible)return;
   text($('btn-unlock-audio'),L('识别声卡','Détecter les sorties'));
   if(language===appState.uiLang)return;
-  const drafts=tables.flatMap(t=>t.ids).map(id=>[$('dt-question-'+id)?.value,$('dt-extra-'+id)?.open]);
+  const drafts=posts.map(({id})=>[$('dt-question-'+id)?.value,$('dt-extra-'+id)?.open,$('dt-settings-'+id)?.open]);
   closePicker();language=appState.uiLang;
-  $('table-board').innerHTML=toolbar()+tables.map(layout).join('')+dialogHTML();
+  $('table-board').innerHTML=toolbar()+groups.map(layout).join('')+dialogHTML();
   $('dt-products').addEventListener('click',e=>{if(e.target!==$('dt-products'))return;const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closePicker();});
   $('dt-products').addEventListener('close',()=>{if(!$('dt-products')?.open)picker=null;});
-  for(const t of tables){
-   for(const id of t.ids){
-    fillOutput(id);
-    const [value,open]=drafts[id-1];
-    if(open)$('dt-extra-'+id).open=true;
-    if(value){$('dt-question-'+id).value=value;preview(id);}
-   }
-
+  for(const t of posts){
+   const id=t.id;fillOutput(id);
+   const [value,open,settings]=drafts[id-1];
+   if(open)part(t,'extra').open=true;
+   if(settings)part(t,'settings').open=true;
+   if(value){part(t,'question').value=value;preview(id);}
   }
   setScope(scope);
  }
  function refreshDevices(){
   if(!visible)return;
-  for(const t of tables)for(const id of t.ids)fillOutput(id);
+  for(const t of posts)fillOutput(t.id);
   render();
  }
  const normal=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-_,.。·/ ]+/g,' ');
@@ -2387,80 +2354,91 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
   const words=normal($('dt-query').value).trim().split(/\s+/);
   const items=appState.catalog.filter(p=>eligible(p)&&words.every(w=>normal([p.code,p.pid,p.shortFr,p.productName,p.rawTitleFr,p.productNameLocal,p.specFr,p.specZh,p.regularPrice,p.category].join(' ')).includes(w)));
   const digits=words.length===1&&/^\d{1,2}$/.test(words[0])?Number(words[0]):null;
-  const tried=p=>picker.ids.some(id=>ensurePlayer(id).programmes?.get(p.code)?.recent.length);
-  const rank=p=>digits!==null&&Number(p.code.slice(-2))===digits?-1:Number(short(p))*4+2*Number(tried(p))+Number(!picker.ids.includes(Number(p.boothGroup)));
+  const tried=p=>ensurePlayer(picker.id).programmes?.get(p.code)?.recent.length;
+  const rank=p=>digits!==null&&Number(p.code.slice(-2))===digits?-1:Number(short(p))*4+2*Number(tried(p))+Number(picker.id!==Number(p.boothGroup))+10*Number(!!elsewhere(picker,p.code));
   items.sort((a,b)=>rank(a)-rank(b)||a.code.localeCompare(b.code));
   const list=$('dt-results');
   list.innerHTML=items.map(p=>{
-   const current=p.code===picker.pick;
-   return `<button type="button" data-product="${esc(p.code)}" ${current?'data-current="true"':tried(p)?'data-seen="true"':''}><span class="ds-code">${esc(p.code)}</span>
+   const current=p.code===picker.pick,used=elsewhere(picker,p.code);
+   return `<button type="button" data-product="${esc(p.code)}" ${current?'disabled':''} ${current?'data-current="true"':tried(p)?'data-seen="true"':''}><span class="ds-code">${esc(p.code)}</span>
     <span><strong>${esc(desc(p))}</strong><small>${esc(p.pid)} · ${esc(p.regularPrice||'')} · ${lengthLabel(p.code)}</small></span>
-    <em>${current?L('当前','Actuel'):tried(p)?L('讲过','Déjà présenté'):short(p)?L('短款','Court'):L('主推','Principal')}</em></button>`;
+    <em>${used?L('机位 ','Poste ')+used:current?L('当前','Actuel'):tried(p)?L('讲过','Déjà présenté'):short(p)?L('短款','Court'):L('主推','Principal')}</em></button>`;
   }).join('')||`<p>${L('没有找到，试试商品编号或换个关键词。','Aucun résultat. Essayez le code ou un autre mot.')}</p>`;
   list.scrollTop=0;
  }
+
  function closePicker(){
   const dialog=$('dt-products');
   if(dialog?.open)dialog.close();
   picker=null;
  }
- function showPicker(t){
+ function showPicker(t,reserve=false){
   if(t.offer||t.busy||picker)return;
-  picker=t;
-  text($('dt-dialog-title'),title(t)+' · '+(active(t)?L('换商品','Changer d’article'):L('选商品','Choisir un article')));
-  text($('dt-dialog-tip'),active(t)?L('选好后，三路会先讲完当前这句。','Après le choix, chaque voix termine sa phrase.'):L('选好后还不会出声。','La lecture ne démarre pas à la sélection.'));
+  picker=t;planning=reserve;
+  text($('dt-dialog-title'),title(t)+' · '+(reserve?L('预选下一款','Prévoir la suite'):active(t)?L('换商品','Changer d’article'):L('选商品','Choisir un article')));
+  text($('dt-dialog-tip'),reserve?L('只记下下一款，当前播放不变。','La lecture continue. Vous lancerez le changement vous-même.'):active(t)?L('只等本机讲完这一句，其他机位继续。','Seul ce poste attendra en fin de phrase. Les autres continuent.'):L('选好后还不会出声。','La sélection ne lance pas la lecture.'));
   $('dt-query').value='';listProducts();$('dt-products').showModal();$('dt-query').focus();
+ }
+ function changePace(t,el){
+  if(el===part(t,'style'))t.mode=el.value;
+  else {
+   const k=t.mode==='round'?'rounds':'minutes',v=Number(el.value),max=k==='rounds'?99:360;
+   if(!Number.isInteger(v)||v<1||v>max)showToast(L('请输入 1 到 ','Saisissez un nombre de 1 à ')+max);
+   else t[k]=v;
+  }
+  if(t.clock){t.clock.override=0;t.clock.extra=0;}
+  const num=part(t,'time');
+  num.max=t.mode==='round'?99:360;num.value=t.mode==='round'?t.rounds:t.minutes;
+  save(t);render();
  }
  async function handle(e){
   if(!visible)return;
   const el=e.target.closest('button,select,input');
   if(!el||el.disabled)return;
-  const t=tables.find(x=>x.key===el.closest('[data-table]')?.dataset.table);
-  const id=Number(el.dataset.lane||el.id.split('-').pop());
+  const id=Number(el.closest('[data-post]')?.dataset.post),t=at(id);
   try{
    if(e.type==='input'){
     if(el.id==='dt-query')listProducts();
     else if(el.id.startsWith('dt-question-'))preview(id);
+    else if(el.id.startsWith('dt-volume-')){await action('voice',id,Number(el.value));text(part(t,'pct'),el.value+'%');}
     return;
    }
-   if(e.type==='change'){
-    if(el.id==='dt-time'||el.id==='dt-style'){
-     const num=Number($('dt-time').value);
-     if(Number.isInteger(num)&&num>=1&&num<=360)minutes=num;
-     else showToast(L('请输入 1 到 360 分钟。','Choisissez entre 1 et 360 minutes.'));
-     $('dt-time').value=minutes;mode=$('dt-style').value;manual=mode==='manual';storage.setItem('desk.v65.rappel',mode);
-     storage.setItem(minKey,String(minutes));storage.setItem('desk.v64.manual',manual?'1':'0');
-     for(const x of tables)if(x.clock)x.clock.override=0;
-    }
-    if(el.id.startsWith('dt-sink-')){
-     try{await applySink(id,el.value);}finally{refreshDevices();}
-    }
+   if(e.type==='change'&&t){
+    if(el===part(t,'time')||el===part(t,'style'))changePace(t,el);
+    if(el===part(t,'sink')){try{await applySink(id,el.value);}finally{refreshDevices();}}
    }
    if(e.type!=='click'||el.tagName!=='BUTTON')return;
    if(el.dataset.scope){setScope(el.dataset.scope);return;}
    if(el.id==='dt-help'){const box=$('dt-public');box.hidden=!box.hidden;el.setAttribute('aria-expanded',String(!box.hidden));return;}
    if(el.id==='dt-close'){closePicker();return;}
    if(el.dataset.product&&picker){
-    const target=picker;closePicker();await choose(target,el.dataset.product);return;
+    const target=picker,reserve=planning;closePicker();await choose(target,el.dataset.product,reserve);return;
+   }
+   if(el.dataset.batch){
+    const g=groups.find(v=>v.key===el.dataset.batch);
+    if(el.dataset.do==='stop')g.posts.forEach(stop);
+    else if(groupReady(g)){
+     if(!OKAudio.status(g.posts[0].id).simulation&&!requireHandover())return;
+     await Promise.allSettled(g.posts.map(begin));
+    }
+    return;
    }
    if(!t)return;
    switch(el.dataset.do){
     case 'pick':showPicker(t);break;
+    case 'plan':showPicker(t,true);break;
+    case 'clear':t.next='';save(t);updateCache();break;
+    case 'advance':await choose(t,t.next);break;
     case 'start':await begin(t);break;
     case 'cancel':cancel(t);break;
     case 'retry':if(t.offer?.initial){cancel(t);await begin(t);}else await prepare(t);break;
     case 'confirm':confirmChange(t);break;
     case 'stop':stop(t);break;
-    case 'extend':{
-     const tm=clock(t);
-     if(tm?.due&&!t.offer){if(tm.byRound)extendRound(t);else t.clock.override=tm.elapsed+900000;}
-     break;
-    }
+    case 'extend':extend(t);break;
     case 'test':$('booth-card-'+id).querySelector('[data-action="find"]').click();break;
-    case 'lane':if(ensurePlayer(id).playing)stopBooth(id);else if(t.code&&active(t))await startBooth(id);break;
     case 'answer':{
-     const input=$('dt-question-'+id),q=input.value.trim();
-     if(!q||!t.code||!ensurePlayer(id).playing||taking(id))break;
+     const input=part(t,'question'),q=input.value.trim();
+     if(!q||!t.code||!active(t)||t.offer)break;
      await triggerQuickInterject(id,answerKey(booth(id).product,q),q);
      if(input.value.trim()===q)input.value='';
      preview(id);break;
@@ -2473,7 +2451,7 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
   // Use the existing voice analyser. No separate input stream or capture device.
   setInterval(()=>{
    if(!visible||document.hidden)return;
-   for(const t of tables)if(scope.includes(t.key))for(const id of t.ids){
+   for(const {id,desk} of posts)if(scope.includes(desk)){
     const bar=$('dt-meter-'+id);
     if(!bar||bar.hidden)continue;
     const level=OKAudio.status(id).levels.voice;
@@ -2487,7 +2465,7 @@ const active=t=>t.ids.some(id=>ensurePlayer(id).playing);
     const options=$('dt-results').querySelectorAll('button:enabled');
     if(options.length===1&&!e.isComposing){e.preventDefault();options[0].click();}
    }
-   if(e.key==='Enter'&&e.target.id==='dt-time')e.target.blur();
+   if(e.key==='Enter'&&e.target.id.startsWith('dt-time-'))e.target.blur();
   });
 
  }
@@ -2496,11 +2474,7 @@ function toolbar(){
   return `<section class="dt-bar" id="dt-toolbar">
    <div class="dt-tabs" aria-label="${L('显示哪桌','Affichage')}">
    ${['AB','A','B'].map(k=>`<button type="button" data-scope="${k}">${k==='AB'?L('双桌','A + B'):L(k+' 桌','Table '+k)}</button>`).join('')}</div>
-   <div class="dt-duration"><select id="dt-style" aria-label="${L('提醒方式','Mode de rappel')}">
-     <option value="round" ${mode==='round'?'selected':''}>${L('一轮将结束时提醒','Rappel en fin de tour')}</option><option value="auto" ${mode==='auto'?'selected':''}>${L('主推定时','Minuteur principal')}</option><option value="manual" ${manual?'selected':''}>${L('只手动','Sans rappel')}</option></select>
-    <label id="dt-period"><input id="dt-time" aria-label="${L('主推分钟数','Durée du produit principal')}" type="number" min="1" max="360" step="1" value="${minutes}"> ${L('分钟','min')}</label>
-   </div>
-   <span class="dt-explain" id="dt-explain"></span>
+   <span class="dt-explain" id="dt-explain">${L('每台独立选品和换品，到点只提醒。','Un article et un rappel par poste. Changement manuel.')}</span>
    <div class="dt-insight"><span>${L('音量条显示电脑输出','Niveaux du PC')}</span> · <button type="button" id="dt-help" aria-expanded="false" aria-controls="dt-public">${L('观众端巡检','Retour du direct')}</button></div>
   </section>
   <section id="dt-public" hidden>${L('音量条只显示这台电脑的人声。观众端的声音、画面和飞书状态请看管理电脑上的「直播巡检」。没有检测结果时，用另一台设备打开直播间回听。','Les barres indiquent la voix émise par cet ordinateur. Sur le poste de supervision, ouvrez le contrôle du direct pour vérifier le son et l’image reçus sur TikTok. Sans résultat, écoutez le direct sur un autre appareil.')}
@@ -2513,141 +2487,175 @@ function toolbar(){
    <section id="dt-results"></section>
   </dialog>`;
  }
- function layout(t){
-  const id=key=>'dt-'+t.key+'-'+key;
-  const button=(op,name,cls)=>`<button type="button" data-do="${op}" class="dt-button ${cls||''}" id="${id(op)}">${name}</button>`;
-  return `<article class="dt-panel" data-table="${t.key}" id="${id('panel')}">
-   <header class="dt-top"><h2>${L('<b>'+t.key+'</b>桌','Table <b>'+t.key+'</b>')}</h2>
-    <span class="dt-state" id="${id('state')}"></span>
-    <span class="dt-session" id="${id('session')}"></span>
-    ${button('stop',L('停止本桌','Arrêter la table'),'dt-stop')}
+
+ function layout(g){
+  const key=g.key;
+  return `<section id="dt-${key}-panel" class="dt-group" data-table="${key}">
+   <header class="dt-top"><h2>${L('<b>'+key+'</b> 桌','Table <b>'+key+'</b>')}</h2>
+    <span class="dt-summary" id="dt-${key}-state"></span>
+    <button type="button" data-batch="${key}" data-do="start" id="dt-${key}-start" class="dt-button">${L('启动本桌','Démarrer la table')}</button>
+    <button type="button" data-batch="${key}" data-do="stop" id="dt-${key}-stop" class="dt-button dt-stop" hidden>${L('停止本桌','Arrêter la table')}</button>
+   </header>
+   <div class="dt-grid">${g.posts.map(postCard).join('')}</div></section>`;
+ }
+ function postCard(t){
+  const id=t.id,range=t.mode==='round',hint=pad(id)+' · ';
+  const btn=(op,label,cls='',hidden=false)=>`<button type="button" data-do="${op}" id="dt-${op==='answer'?'answerBtn':op}-${id}" class="dt-button ${cls}" ${hidden?'hidden':''}>${label}</button>`;
+  return `<article class="dt-panel" data-post="${id}" id="dt-row-${id}">
+   <header class="dt-head"><h3>${L('机位','Poste')} <b>${pad(id)}</b></h3>
+    <progress id="dt-meter-${id}" max="60" value="0" class="dt-meter" aria-label="${hint+L('电脑人声音量','Niveau de voix du PC')}" hidden></progress>
+    <span class="dt-state" id="dt-status-${id}"></span>
+    ${btn('start',L('启动','Démarrer'),'dt-go') }${btn('stop',L('暂停','Pause'),'dt-stop',true)}
    </header>
    <div class="dt-body">
-    <section class="dt-main">
-     <button type="button" class="dt-product" id="${id('pick')}" data-do="pick" aria-haspopup="dialog">
-      <span><small id="${id('kind')}"></small><strong id="${id('title')}"></strong><small id="${id('pid')}"></small></span>
-      <b><span id="${id('change')}"></span> <i>⌄</i></b>
-     </button>
-     <div id="${id('offer')}" class="dt-offer" role="status" hidden>
-      <strong id="${id('proposal')}"></strong><small id="${id('nextid')}"></small><p id="${id('progress')}"></p>
-      <div>${button('confirm',L('已换好，继续讲','Reprendre avec cet article'),'dt-go')}
-       ${button('retry',L('重新检查','Réessayer'),'dt-go')}${button('cancel',L('取消','Annuler'))}</div>
-     </div>
-     <div class="dt-focus" id="${id('cue')}" hidden>
-      <strong id="${id('now')}"></strong><span id="${id('then')}"></span>
-     </div>
-     <div id="${id('rhythm')}" class="dt-rhythm" hidden><span id="${id('watch')}"></span><b id="${id('note')}"></b>${button('extend','')}</div>
+    <button type="button" class="dt-product" data-do="pick" id="dt-pick-${id}" aria-haspopup="dialog">
+     <span class="dt-kind"><span id="dt-kind-${id}"></span><b id="dt-change-${id}"></b></span>
+     <strong id="dt-title-${id}"></strong><small id="dt-pid-${id}"></small>
+    </button>
+    <div id="dt-same-${id}" class="dt-warning" hidden></div>
+    <section id="dt-offer-${id}" class="dt-offer" role="status" hidden>
+     <strong id="dt-proposal-${id}"></strong><small id="dt-nextid-${id}"></small>
+     <p id="dt-progress-${id}"></p><div>${btn('confirm',L('已换好，继续讲','Reprendre'),'dt-go',true)}${btn('retry',L('重试','Réessayer'),'',true)}${btn('cancel',L('取消','Annuler'))}</div>
     </section>
-    <section class="dt-lines" id="${id('lanes')}">
-     <div class="dt-sethead">${L('② 选声卡，逐台测音','② Choisir et tester les sorties')}</div>
-     ${t.ids.map(i=>`<section id="dt-row-${i}" class="dt-row">
-      <div class="dt-strip">
-       <b class="dt-role"><span>${pad(i)}</span> ${role(i)}</b>
-       <div class="dt-routing" id="dt-route-${i}">
-        <select id="dt-sink-${i}" aria-label="${pad(i)} · ${L('选声卡','Sortie audio')}"></select>
-        <button type="button" class="dt-button" id="dt-test-${i}" data-lane="${i}" data-do="test">${L('测音','Tester')}</button>
-       </div>
-       <progress id="dt-meter-${i}" max="60" value="0" class="dt-meter" aria-label="${L('电脑人声音量','Niveau de la voix sur cet ordinateur')}" hidden></progress>
-       <span id="dt-status-${i}" class="dt-status"></span>
-       <small class="dt-count" id="dt-count-${i}" hidden></small>
-       <button type="button" id="dt-play-${i}" data-do="lane" data-lane="${i}" class="dt-button"></button>
-      </div>
-      <div id="dt-speech-${i}" class="dt-speech" lang="fr"></div>
-      <details id="dt-extra-${i}" class="dt-extra">
-       <summary>${L('下一句和回应','Suite et réponse')}</summary>
-       <div id="dt-path-${i}" class="dt-path"></div>
-       <div id="dt-next-${i}" class="dt-next"></div>
-       <div><input id="dt-question-${i}" maxlength="300" placeholder="${L('粘贴法语问题','Question en français')}" aria-label="${pad(i)} · ${L('法语问题','Question')}">
-       <button type="button" id="dt-reply-${i}" data-lane="${i}" data-do="answer" class="dt-button">${L('播放回应','Lire la réponse')}</button></div>
-       <div id="dt-answer-${i}"></div>
-      </details>
-     </section>`).join('')}
+    <div class="dt-upcoming" id="dt-upcoming-${id}">
+     ${btn('plan',L('＋ 预选下一款','＋ Prévoir la suite'),'dt-link')}
+     ${btn('advance',L('换这款','Passer à cet article'),'',true)}
+     ${btn('clear','×','dt-clear',true)}
+    </div>
+    <section class="dt-routing" id="dt-route-${id}">
+     <select id="dt-sink-${id}" aria-label="${hint+L('选声卡','Sortie audio')}"></select>
+     ${btn('test',L('测音','Tester'))}
     </section>
-    <section class="dt-launch" id="${id('launch')}"><p id="${id('prompt')}"></p>
-     ${button('start',L('启动本桌','Démarrer la table'),'dt-go')}</section>
-
-   </div>
-  </article>`;
+    <p id="dt-error-${id}" class="dt-warning" hidden></p>
+    <section id="dt-onair-${id}" class="dt-onair" hidden>
+     <div class="dt-livehead"><span id="dt-counter-${id}"></span><span id="dt-count-${id}" class="dt-count"></span></div>
+     <div class="dt-speech" lang="fr" id="dt-speech-${id}"></div>
+     <div class="dt-cue" id="dt-tip-${id}"></div>
+    </section>
+    <section id="dt-rhythm-${id}" class="dt-rhythm">
+     <div class="dt-controls">
+      <select id="dt-style-${id}" aria-label="${hint+L('提醒方式','Rappel')}">
+       ${[['round',L('按轮提醒','Par tour')],['auto',L('定时提醒','Minuteur')],['manual',L('只手动','Sans rappel')]].map(([k,name])=>`<option value="${k}" ${t.mode===k?'selected':''}>${name}</option>`).join('')}
+      </select>
+      <label id="dt-period-${id}"><input type="number" min="1" step="1" max="${range?99:360}" value="${range?t.rounds:t.minutes}" id="dt-time-${id}" aria-label="${hint+L('提醒数值','Valeur du rappel')}"> <span id="dt-unit-${id}"></span></label>
+      <span class="dt-length" id="dt-length-${id}"></span>
+     </div>
+     <div class="dt-countdown"><span id="dt-note-${id}"></span>${btn('extend','','',true)}</div>
+    </section>
+    <details id="dt-extra-${id}" class="dt-extra" hidden>
+     <summary>${L('下一句和回应','Suite et réponse')}</summary>
+     <div id="dt-path-${id}" class="dt-path"></div>
+     <div id="dt-next-${id}" class="dt-next"></div>
+     <div><input id="dt-question-${id}" maxlength="300" placeholder="${L('粘贴法语问题','Question en français')}" aria-label="${hint+L('法语问题','Question')}">
+      ${btn('answer',L('播放回应','Répondre'))}</div>
+     <div id="dt-answer-${id}"></div>
+    </details>
+    <details id="dt-settings-${id}" class="dt-extra">
+     <summary>${L('本机音量和声卡','Volume et sortie')}</summary>
+     <div><label for="dt-volume-${id}">${L('人声','Voix')}</label><input id="dt-volume-${id}" type="range" min="30" max="150" step="5" value="${OKAudio.status(id).voicePct}">
+      <b id="dt-pct-${id}"></b></div>
+     <div class="dt-path" id="dt-output-${id}"></div><div id="dt-session-${id}"></div>
+    </details>
+   </div></article>`;
  }
- function showRow(t,id,live){
-  const p=ensurePlayer(id),s=OKAudio.status(id),o=t.offer,row=$('dt-row-'+id);
+ function renderPost(t){
+  const id=t.id,p=ensurePlayer(id),s=OKAudio.status(id),prod=selected(t),o=t.offer;
+  if(!prod)return;
+  const node=k=>part(t,k),put=(k,v)=>text(node(k),v);
+  const live=p.playing,ready=o&&canConfirm(t,o),changing=!!o,issue=laneIssue(id),busy=t.busy||p.starting||!!s.preview;
+  const fault=(s.fault||p.fault)?explain(s.fault||p.fault):s.bound&&issue?issue:'';
+  const tm=t.clock&&t.code===prod.code?clock(t):null;
+  const sim=s.simulation,paused=!live&&!!tm;
   lineInfo(t,p,s,live);
-  const issue=laneIssue(id);
-  const error=s.fault?explain(s.fault):p.fault?explain(p.fault):s.bound?issue:live?issue:'';
-  const msg=error||(s.preview?L('测音中','Test'):!p.playing?(live?L('已暂停','En pause'):''):p.state==='hold'?L('已讲完','Prêt'):
-   p.state==='retry'?L('重试中','Nouvel essai'):p.state==='gap'?L('句间','Respiration'):p.heard?L('播放中','En cours'):L('加载中','Chargement'));
-  row.dataset.error=String(!!error);
-  text($('dt-status-'+id),(s.simulation?L('无声演练 ','Simulation '):'')+msg);
-  const btn=$('dt-play-'+id);
-  btn.hidden=!live;btn.disabled=!!t.busy||!!o||(!p.playing&&(!!issue||!!s.preview));
-  text(btn,p.playing?L('暂停','Pause'):L('恢复','Reprendre'));
-  $('dt-route-'+id).hidden=p.playing;
-  $('dt-sink-'+id).disabled=p.playing||!!o&&o.stage!=='select'||!!t.busy;
-  $('dt-test-'+id).disabled=live||!!o||!!t.busy||!!issue||s.simulation||!!s.preview;
-  $('dt-extra-'+id).hidden=!p.playing||!!o;
-  $('dt-reply-'+id).disabled=!p.playing||!!o||!t.code||!$('dt-question-'+id).value.trim();
-  const line=p.playing&&(p.heard&&p.seg?p.seg.text:p.state==='gap'&&p.lastLine?.code===t.code?p.lastLine.text:'');
-  text($('dt-speech-'+id),line||'');
+  const state=fault?L('请检查','À vérifier'):s.preview?L('测音中','Test'):ready?L('等你换品','À changer'):o?.stage==='draining'?L('正在收句','Fin de phrase'):
+    o?.stage==='checking'?L('检查中','Vérification'):!live?(paused?L('已暂停','En pause'):issue?L('未接线','À connecter'):sim?L('无声演练','Simulation'):L('已就绪','Prêt')):
+    sim?L('无声演练','Simulation'):p.state==='retry'?L('重试中','Nouvel essai'):p.state==='gap'?L('句间','Respiration'):p.heard?L('播放中','En cours'):L('加载中','Chargement');
+  put('status',state);
+  node('row').dataset.state=fault?'error':o||live&&tm?.due?'attention':live?'live':'idle';
+  node('error').hidden=!fault;put('error',fault);
+  node('start').hidden=live||changing;node('start').disabled=!available(t);
+  put('start',sim?L('演练','Simuler'):paused?L('恢复','Reprendre'):L('启动','Démarrer'));
+  node('stop').hidden=!live;node('stop').disabled=busy;
+  node('route').hidden=live;
+  node('sink').disabled=busy||changing&&o.stage!=='select';
+  node('test').disabled=busy||!!issue||sim||changing;
+  node('pick').disabled=busy||changing;
+  put('kind',prod.code+' · '+(short(prod)?L('短款','Série courte'):L('主推','Principal')));
+  put('title',desc(prod));put('pid',L('参考价 ','Prix indicatif ')+prod.regularPrice+' · ID '+prod.pid);
+  put('change',o?L('当前','En place'):(live?L('换商品','Changer'):L('选商品','Choisir'))+'  ⌄');
+  const also=elsewhere(t,prod.code);
+  node('same').hidden=!also;
+  put('same',L('同款也在机位 ','Même article au poste ')+also);
+  node('offer').hidden=!o;
+  if(o){
+   const item=byCode(o.code),bad=problem(t,o,id);
+   put('proposal',(o.initial?L('准备播放','Démarrage'):L('下一款','À suivre'))+' · '+o.code+' '+desc(item));
+   put('nextid','ID '+item.pid+' · '+item.regularPrice);
+   put('progress',bad|| (o.stage==='select'?L('检查声卡和音频后重试。','Vérifiez la sortie et réessayez.'):
+    o.stage==='checking'?L('检查音频中…','Vérification du son…'):
+    ready?L('本机已收句。换好这台的实物和商品卡后再继续。','Voix en pause. Changez le produit et sa fiche sur ce téléphone avant de reprendre.'):
+    L('本机还在讲，先保留原商品。','Laissez l’article en place jusqu’à la fin de la phrase.')));
+   node('offer').dataset.ready=String(!!ready);
+   node('confirm').hidden=!ready||o.initial;node('confirm').disabled=!ready;
+   node('retry').hidden=o.stage!=='select';node('retry').disabled=busy||!!issue||!!o.live&&!live;
+  }
+  node('upcoming').hidden=changing;
+  const next=byCode(t.next);
+  put('plan',next?L('下款 · ','Ensuite · ')+next.code+' '+desc(next):L('＋ 预选下一款','＋ Prévoir la suite'));
+  node('plan').disabled=busy;node('plan').title=next?desc(next):'';
+  node('clear').hidden=node('advance').hidden=!next;node('advance').disabled=busy;
+  node('clear').title=L('清除预选','Effacer la sélection');
+  put('advance',live?L('换这款','Passer à la suite'):L('选这款','Choisir'));
+  node('onair').hidden=!live||!!ready;
+  if(live&&tm){
+   put('counter',L('本款 ','Article ')+mmss(Math.floor(tm.elapsed/1000)));
+   const line=p.heard&&p.seg?p.seg.text:p.state==='gap'&&p.lastLine?.code===t.code?p.lastLine.text:'';
+   put('speech',line||state);put('tip',displayTips(prod,tm)[0]);
+  }
+  node('rhythm').hidden=!!o;
+  node('period').hidden=t.mode==='manual';
+  put('unit',t.mode==='round'?L('轮',t.rounds>1?'tours':'tour'):L('分钟','min'));
+  put('length',lengthLabel(prod.code));
+  const due=live&&tm?.due;
+  node('rhythm').dataset.due=String(!!due);
+  node('extend').hidden=!due;
+  put('extend',t.mode==='round'?L('再讲一轮','Encore un tour'):'＋ '+t.minutes+' min');
+  const lead=short(prod)?14:40;
+  const before=t.mode==='round'?units[prod.code]*t.rounds-lead:t.minutes*60;
+  const remain=tm?Math.ceil(tm.left/1000):before;
+  put('note',t.mode==='manual'?L('手动换品，语音循环','Lecture en boucle, sans rappel'):
+   due?L('可以换品了，语音会继续','Vous pouvez changer d’article'):
+   paused?L('提醒已暂停','Rappel en pause'):
+   (live?L('约 ','Rappel dans ≈ '):L('开始后约 ','Rappel après ≈ '))+mmss(Math.max(0,remain))+L(' 后提醒',''));
+  node('extra').hidden=!live||changing;
+  node('answer').hidden=!node('answer').textContent;
+  node('answerBtn').disabled=!live||changing||!node('question').value.trim();
+  if(document.activeElement!==node('volume'))node('volume').value=s.voicePct;
+  put('pct',s.voicePct+'%');put('output',s.sinkLabel||issue||state);
+  put('session',L('本机累计 ','Durée du poste ')+fmtHms(Math.floor((t.previous+((tm||clock(t))?.elapsed??0))/1000)));
  }
  function render(){
-  if(!visible||!part(tables[1],'panel'))return;
-  $('dt-period').hidden=mode!=='auto';
-  text($('dt-explain'),manual?L('随时手动换商品','Changez quand vous voulez'):L('只提醒，等你换品','Vous décidez quand changer'));
-  for(const t of tables){
-   const node=k=>part(t,k),put=(k,v)=>text(node(k),v);
-   const live=active(t),o=t.offer,prod=selected(t),tm=clock(t);
-   const missing=t.ids.filter(id=>laneIssue(id));
-   const ready=!!o&&canConfirm(t,o),moving=o?.stage==='draining';
-   const waiting=t.busy||t.ids.some(id=>ensurePlayer(id).starting||OKAudio.status(id).preview);
-   const speaking=t.ids.filter(id=>ensurePlayer(id).playing).length;
-   const sim=t.ids.every(id=>OKAudio.status(id).simulation);
-   node('panel').dataset.live=String(live);
-   put('state',ready?L('等你换好','À vous de changer'):moving?L('正在收尾','Fin de phrase'):live&&missing.length?L('检查声卡','Vérifiez les sorties'):live?(sim?L('无声演练','Simulation'):L('播音中 ','Lecture ')+speaking+'/3'):missing.length?L('声卡 ','Sorties ')+(3-missing.length)+'/3':L('已就绪','Prête'));
-   node('state').dataset.partial=String(live&&!o&&(speaking!==3||missing.length>0));
-   put('session',tm?L('本场 ','Session ')+fmtHms(Math.floor(((t.previous||0)+tm.elapsed)/1000)):'');
-   node('stop').hidden=!live&&!t.busy;
-   node('launch').hidden=live||!!o;
-   node('start').disabled=!!missing.length||waiting||!prod||!!o;
-   put('start',sim?L('开始无声演练','Démarrer la simulation'):L('启动本桌','Démarrer la table'));
-   put('prompt',missing.length?(!appState.audioOutputs.length?L('先点上方「识别声卡」，允许麦克风权限。','Cliquez sur « Détecter les sorties » et autorisez le micro.'):
-     L('请给 ','Choisissez une sortie pour ')+missing.map(pad).join(L('、',', '))+L(' 号选独立声卡。','.')):
-     waiting?L('请稍等…','Un instant…'):sim?L('仅演练，手机不会收到声音。','Simulation sans son sur les téléphones.'):
-     L('③ 核对实物和三台手机的商品卡。','③ Vérifiez l’article et les trois fiches.'));
-   node('pick').disabled=!!o||waiting;
-   put('kind',(ready?L('原商品','Article précédent'):live?L('正在讲','En cours'):L('① 选商品','① Choisir un article'))+'    ·    '+(short(prod)?L('短款','Série courte'):L('主推','Principal'))+'    ·    '+lengthLabel(prod.code));
-   put('title',prod.code+'  '+desc(prod));
-   put('pid',L('参考价 ','Prix indicatif ')+prod.regularPrice+'     ·     '+L('商品编号 ','ID ')+prod.pid);
-   put('change',live?L('换商品','Changer'):L('选商品','Choisir'));
-   node('cue').hidden=!live||!!o;
-   node('rhythm').hidden=!live||!!o;
-   if(tm&&live){
-    const [now,then]=displayTips(byCode(t.code),tm);
-    put('now',L('现在 · ','Maintenant · ')+now);put('then',L('随后 · ','Puis · ')+then);
-    put('watch',L('本款 ','Article ')+fmtHms(Math.floor(tm.elapsed/1000)));
-    put('note',manual?L('手动换品','Changement manuel'):tm.due?(tm.byRound?L('这轮快结束或已循环，可以换品','Fin du tour · Article suivant ?'):L('可以继续讲或换商品','Continuer ou changer d’article')):L('距离提醒约 ','Rappel dans ≈ ')+mmss(Math.ceil(tm.left/1000)));
-    node('rhythm').dataset.due=String(tm.due);node('extend').hidden=!tm.due;
-    put('extend',tm.byRound?L('再讲一轮','Encore un tour'):L('再讲 15 分钟','+ 15 min'));
-   }
-   node('offer').hidden=!o;node('panel').dataset.ready=String(ready);
-   if(o){
-    const item=byCode(o.code),bad=t.ids.find(i=>problem(t,o,i)),count=t.ids.filter(settled).length;
-    put('proposal',(o.initial?L('准备播放','Démarrage'):L('下一款','Prochain article'))+' · '+item.code+' '+desc(item));
-    put('nextid',L('商品编号 ','ID ')+item.pid+'  ·  '+item.regularPrice);
-    put('progress',bad?pad(bad)+' · '+problem(t,o,bad):
-     o.stage==='select'?L('检查声卡或缓存后重试。','Vérifiez les sorties et le cache.'):
-     !moving?L('正在检查三路音频…','Vérification des trois pistes…'):
-     ready?(speaking<3?L('3/3 已就绪。暂停的机位仍会暂停。请换实物和三张卡。','3/3 · Les postes en pause le restent. Changez l’article et les trois fiches.'):L('3/3 都讲完了。换实物和三张商品卡，再继续。','3/3 · Changez l’article et les trois fiches avant de reprendre.')):
-     count+'/3 · '+L('还在讲，请先留着原商品。','Laissez l’article actuel en place.'));
-    node('offer').dataset.ready=String(ready);
-    node('confirm').hidden=!ready||o.initial;node('confirm').disabled=!ready;
-    node('retry').hidden=o.stage!=='select';
-    node('retry').disabled=!!missing.length||waiting;
-   }
-   for(const id of t.ids)showRow(t,id,live);
+  if(!visible||!$('dt-B-panel'))return;
+  for(const g of groups){
+   const playing=g.posts.filter(active).length,waiting=g.posts.some(t=>t.offer||t.busy);
+   const started=playing>0||waiting;
+   const held=g.posts.filter(t=>active(t)&&ensurePlayer(t.id).state==='hold').length;
+   const summary=L((playing-held)+' 路播放',(playing-held)+' en lecture')+(held?L(' · '+held+' 路等换品',' · '+held+' en attente'):'');
+   const start=$('dt-'+g.key+'-start');
+   start.hidden=started;start.disabled=!groupReady(g);
+   const sim=g.posts.every(t=>OKAudio.status(t.id).simulation);
+   text(start,sim?L('整桌演练','Simuler la table'):L('启动本桌','Démarrer la table'));
+   $('dt-'+g.key+'-stop').hidden=!started;
+   const missing=g.posts.filter(t=>laneIssue(t.id)).length;
+   text($('dt-'+g.key+'-state'),playing?summary:
+    missing?L('先识别声卡，再逐台测音','Détectez et testez les sorties'):
+    L('核对每台的实物和商品卡','Vérifiez chaque produit et sa fiche'));
+   for(const t of g.posts)renderPost(t);
   }
  }
  return {connect,open,labels,inTable,taking,hold,render,plan,alternate,stoppedAll,refreshDevices,
-  participating:id=>!visible||scope.includes(at(id).key),product:id=>visible?selected(at(id)):null,
+  participating:id=>!visible||scope.includes(at(id).desk),product:id=>visible?selected(at(id)):null,
+  next:id=>visible?(at(id).offer?.code||at(id).next||''):'',
   enabled:()=>visible,clips:(id,p)=>byRole(p,id)};
 })();
 
