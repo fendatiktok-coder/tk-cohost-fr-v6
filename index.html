@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex,nofollow" />
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; media-src 'self' blob:; img-src 'self' data:; worker-src 'self'">
-  <title>OKAVOL · 法国六机位助播台 V6.2</title>
+  <title>OKAVOL · 法国六机位助播台 V6.2.1</title>
   <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./console.css?v=20261228-voice2" />
+  <link rel="stylesheet" href="./console.css?v=20261228-equipe1" />
 </head>
 <body>
   <header class="topbar">
@@ -17,8 +17,8 @@
         <span class="brand-dot"></span>
         <div>
           <div class="brand-title-row">
-            <h1 data-i18n="appTitle">OKAVOL 法国实拍语音助播台 · 六路合成语音 v6.2</h1>
-            <span id="engine-pill" class="engine-pill">🔵 六路语音 v6.2 加载中…</span>
+            <h1 data-i18n="appTitle">OKAVOL 法国实拍语音助播台 · 六路合成语音 v6.2.1</h1>
+            <span id="engine-pill" class="engine-pill">🔵 六路语音 v6.2.1 加载中…</span>
             <span id="version-pill" class="version-pill" title="当前线上话术库打包时间">话术版本：--</span>
           </div>
           <div class="sub" data-i18n="appSub">每台绑定一张独立声卡 · 现场展示实物 · 耳机监听</div>
@@ -57,6 +57,10 @@
   <section class="action-bar">
     <div class="action-group">
       <button id="btn-unlock-audio" class="btn btn-amber" data-i18n="btnUnlock">🔓 第 1 步：识别全部 USB 声卡线</button>
+      <button type="button" class="btn btn-outline" id="toggle-crew" aria-pressed="false">Vue équipe</button>
+      <label class="reminder-setting"><span id="reminder-label">Rappel produit</span><select id="reminder-minutes"><option value="1">Découverte · 1 tour</option><option value="2">Standard · 2 tours</option><option value="3" selected>Conseillé · 3 tours</option><option value="30">30 min</option><option value="60">60 min</option></select></label>
+      <span id="crew-note"></span>
+      <button type="button" class="btn btn-outline" id="crew-help">Mode d’emploi</button>
       <button id="btn-start-all" class="btn btn-primary" data-i18n="btnStartAll">▶ 全部开始</button>
       <button id="btn-stop-all" class="btn btn-ghost" data-i18n="btnStopAll">⏸ 全部暂停</button>
       <button id="btn-sync-manifest" class="btn btn-outline" data-i18n="btnSyncManifest" title="在后台获取最新话术；未完成时保留当前版本">🔄 同步最新话术</button>
@@ -104,9 +108,9 @@
     <button class="btn btn-outline" id="importV5">单向导入 V5 设置和台账</button>
     <button class="btn btn-outline" id="btn-diagnose">导出故障记录</button>
   </div>
-  <script src="./offline.js?v=20261228-voice2"></script>
-  <script src="./engine.js?v=20261228-voice2"></script>
-  <script src="./console.js?v=20261228-voice2"></script>
-  <script src="./app.js?v=20261228-voice2"></script>
+  <script src="./offline.js?v=20261228-equipe1"></script>
+  <script src="./engine.js?v=20261228-equipe1"></script>
+  <script src="./console.js?v=20261228-equipe1"></script>
+  <script src="./app.js?v=20261228-equipe1"></script>
 </body>
 </html>

@@ -242,7 +242,7 @@ const appState = {
   apiBase: '',
   buildId: '',
   generatedAt: '',
-  goalHours: Number(storage.getItem('cohost_goal_hours') || 12),
+  goalHours: Number(storage.getItem('cohost_goal_hours') || 6),
   booths: [],
   catalog: [],
   catalogMap: new Map(),
@@ -368,7 +368,7 @@ function splitSeconds(now,delta,add){
 const runtimeDays={};
 for(const [day,row] of Object.entries(read('ok6.runtime',{})))mergeDay(runtimeDays,day,row);
 function countRuntime(p){
- if(!p.playing)return;
+ if(!p.playing||p.state==='hold')return;
  const now=performance.now(),delta=(now-p.countedAt)/1000;p.countedAt=now;
  if(!(delta>0))return;
  splitSeconds(Date.now(),delta,(day,sec)=>{
@@ -426,21 +426,21 @@ function formatManifestTimeShort(isoStr) {
 }
 const L=(zh,fr)=>appState.uiLang==='fr'?fr:zh;
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.2',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
+ appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.2.1',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
  btnStop:'⏸ 播报中',btnFindCable:'🔊 测音（需录像拔线听）',btnGuide:'📖 接线与防违规指南',volLabel:'🔊 音量',
- idleMeta:'纯线上 v6.2 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
+ idleMeta:'纯线上 v6.2.1 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
  guideTitle:'现场操作',guideSub:'一次只测试一根线，先录手机回放，再确认开播。',
- engineStatic:'🔵 纯线上高稳版 v6.2（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
+ engineStatic:'🔵 纯线上高稳版 v6.2.1（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
  dualOptFast:'每 10 句',dualOptMed:'每 20 句',dualOptSlow:'每 40 句',
  toastNoPerm:'未获得音频权限。请在浏览器授权后再点识别。',toastUnlocked:'设备列表已更新，请逐台核对声卡。',
  toastSyncing:'正在安全下载新版，继续使用现有资源…',toastSyncFail:'未能更新，请检查网络或可用空间。未覆盖当前话术。'
 });
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.2',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
+ appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.2.1',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
  btnStop:'⏸ En cours',btnFindCable:'🔊 Tester ce câble',btnGuide:'📖 Guide câblage & conformité',volLabel:'🔊 Vol.',
- idleMeta:'En ligne v6.2 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
+ idleMeta:'En ligne v6.2.1 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
  guideTitle:'Mode d’emploi',guideSub:'Testez un câble à la fois. Vérifiez l’enregistrement sur le téléphone avant le direct.',
- engineStatic:'🔵 Mode En Ligne Natif v6.2 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
+ engineStatic:'🔵 Mode En Ligne Natif v6.2.1 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
  dualOptFast:'10 phrases',dualOptMed:'20 phrases',dualOptSlow:'40 phrases',
  toastUnlocked:'Liste actualisée. Vérifiez chaque sortie.',toastSyncing:'Téléchargement en cours. La version actuelle reste disponible.',toastSyncFail:'Mise à jour impossible. Vérifiez la connexion et l’espace disque. Version actuelle conservée.'
 });
@@ -479,14 +479,14 @@ const issues={
 };
 const explain=err=>(issues[err?.message||err]||issues.playback_failed)[appState.uiLang==='fr'?1:0];
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL · Régie audio 6 postes · V6.2',engineStatic:'6 sorties USB · Voix de synthèse',
+ appTitle:'OKAVOL · Régie audio 6 postes · V6.2.1',engineStatic:'6 sorties USB · Voix de synthèse',
  appSub:'Un câble par téléphone · Vérifiez les articles et votre autorisation pour la voix IA préenregistrée',
  btnStop:'⏸ Pause',idleBadge:'Prêt',btnGuide:'Guide de câblage',guideSub:'Contrôlez chaque sortie avec un enregistrement sur le téléphone.',
  idleFr:'Choisissez une sortie USB et un article, puis cliquez sur Démarrer.',idleZh:'Le texte de la voix apparaît ici.',
  dualIntervalLabel:'Alternance',modeDual:'Duo sur table',turntableTip:(code,name)=>'Détail à montrer · '+code+' · '+name
 });
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL · 六路法语助播台 · V6.2',engineStatic:'六路 USB · 合成语音',
+ appTitle:'OKAVOL · 六路法语助播台 · V6.2.1',engineStatic:'六路 USB · 合成语音',
  appSub:'一台手机对应一张声卡 · 核对实物与商品卡 · 确认授权覆盖预录 AI 讲解',
  btnStop:'⏸ 暂停',btnGuide:'接线与使用说明',idleBadge:'准备就绪',guideSub:'逐路核对，通过手机录音确认实际接收效果。',
  idleFr:'选好独立声卡和商品，点击开始口播。',turntableTip:(code,name)=>'请展示商品细节 · '+code+' · '+name
@@ -546,7 +546,7 @@ function setupManifest(m){
   const first=last?.primaryCode||get('prod'),second=last?.secondaryCode||get('prod2');
   b.primaryCode=(allowed(b.id,first)?first:null)||[src.primaryCode,src.product?.code,...(b.basketCodes||[])].find(c=>valid(c)&&!byCode(c).showcaseUnavailable)||'';
   b.secondaryCode=second!==b.primaryCode&&allowed(b.id,second)?second:getDefaultSecondaryCode(b);
-  b.displayMode=(get('mode')||src.displayMode)==='dual'&&b.primaryCode&&b.secondaryCode?'dual':'single';
+  b.displayMode=!teamView&&(get('mode')||src.displayMode)==='dual'&&b.primaryCode&&b.secondaryCode?'dual':'single';
   b.rotationEnabled=b.displayMode==='dual';
   b.activeSlot=b.rotationEnabled&&last?.activeSlot===2?2:1;
   b.product=byCode(b.activeSlot===2?b.secondaryCode:b.primaryCode);
@@ -555,22 +555,207 @@ function setupManifest(m){
   return b;
  });
 }
+// All six timers are local to the running desk. A reminder never changes the product.
+let teamView=false;
+let pace=Number(storage.getItem('ok6.pace'));
+const choices=[1,2,3,30,60];
+if(!choices.includes(pace))pace=3;
+function suggested(b){
+ const pool=(b.basketCodes||[]).filter(c=>allowed(b.id,c)&&Number(byCode(c)?.boothGroup)===Number(b.id));
+ const main=pool.find(c=>byCode(c).takes.length>=60);
+ if(main&&b.product?.code!==main)return main;
+ const extras=pool.filter(c=>c!==main&&c!==b.product?.code);
+ return extras.length?extras[(extras.indexOf(ensurePlayer(b.id).lastShortCode)+1)%extras.length]:'';
+}
+function itemClock(p,b,now=performance.now()){
+ const code=b.product?.code;
+ if(!p.itemTime||p.itemTime.code!==code)p.itemTime={code,played:0,since:null,extended:0,steps:0,goal:0};
+ const t=p.itemTime;
+ const elapsed=t.played+(t.since===null?0:Math.max(0,now-t.since));
+ const length=b.product?.takes?.length||1;
+ const targetRounds=length<30?Math.min(pace,2):pace;
+ const byRound=targetRounds<=3;
+ const goal=t.goal||targetRounds*length;
+ const remaining=byRound?goal-t.steps:pace*60000+t.extended-elapsed;
+ const soon=remaining<=(byRound?(length>=60?10:Math.min(5,Math.floor(length/2))):300000);
+ const due=remaining<=0;
+ if(due)t.dueAt??=now;else t.dueAt=null;
+ if(soon)t.prepareAt??=now;else t.prepareAt=null;
+ return {t,elapsed,remaining,byRound,length,due,soon,goal,targetRounds};
+}
+function showPriority(){
+ const pending=appState.booths.find(b=>b.offer&&ensurePlayer(b.id).playing&&b.displayMode==='single');
+ const priority=pending||appState.booths.filter(b=>b.displayMode==='single'&&ensurePlayer(b.id).playing&&!b.offer&&ensurePlayer(b.id).itemTime?.prepareAt!=null)
+ .sort((a,b)=>{
+  const x=ensurePlayer(a.id).itemTime,y=ensurePlayer(b.id).itemTime;
+  return (x.dueAt??Infinity)-(y.dueAt??Infinity)||x.prepareAt-y.prepareAt||a.id-b.id;
+ })[0];
+ for(const b of appState.booths){
+  const c=$('booth-card-'+b.id);
+  if(c)c.dataset.first=b===priority?'yes':'no';
+ }
+ const label=priority?L('优先看 ','Priorité · ')+L('机位 ','Poste ')+priority.id+' · '+(priority.offer?.code||priority.product.code):
+  L('单品手动 · 提醒不会自动切换','1 produit · Changement manuel');
+ if($('crew-note').textContent!==label)$('crew-note').textContent=label;
+}
+function pauseClock(p){
+ const t=p.itemTime;
+ if(t?.since!=null){
+  t.played+=Math.max(0,performance.now()-t.since);
+  t.since=null;
+ }
+}
+function showTiming(b){
+ const p=ensurePlayer(b.id),el=$('pace-'+b.id);
+ if(!el)return;
+ const {t,elapsed,remaining,byRound,length,due,soon,goal,targetRounds}=itemClock(p,b);
+ const dual=b.displayMode==='dual';
+ const phase=dual?'duo':b.offer?'change':due?'due':soon?'soon':'on';
+ el.dataset.phase=phase;
+ const seconds=Math.floor(elapsed/1000);
+ const timer=seconds>=3600?fmtHms(seconds):fmtHms(seconds).slice(-5);
+ const time=$('item-time-'+b.id);
+ time.textContent=L('本款 ','Article ')+timer;
+ const extend=$('extend-'+b.id);
+ extend.hidden=dual||!due||!!b.offer;
+ extend.textContent=byRound?L('再讲一轮','+ 1 tour'):L('再讲 ','Prolonger ')+pace+' min';
+ const note=$('pace-note-'+b.id);
+ const suggestion=teamView?suggested(b):'';
+ const idea=suggestion?' · '+suggestion:'';
+ const step=t.goal?length-remaining:t.steps;
+ const tour=t.goal?L('加讲','Tour en plus'):L('第 ','Tour ')+(1+Math.floor(step/length))+'/'+targetRounds;
+ const next=$('prepare-'+b.id);
+ if(next){
+  const target=soon&&!b.offer&&suggestion?byCode(suggestion):null;
+  next.hidden=!target;
+  const info=target?L('备好 ','À portée de main · ')+L(target.productName,target.shortFr):'';
+  if(next.textContent!==info)next.textContent=info;
+ }
+ const noteText=dual?L('双品轮播 · ','Duo auto · ')+b.dualIntervalSegments+L(' 句',' phrases'):
+  b.offer?L('等待换品确认','Changement en attente'):
+  due?L('可以换款','Changer ?')+idea:
+  soon?L('准备下一款','Préparer')+idea+' · '+(byRound?remaining+L(' 句',remaining===1?' phrase':' phrases'):Math.ceil(remaining/60000)+' min'):
+  (byRound?tour+' · '+(step%length+1)+'/'+length:L('提醒还有 ','Rappel dans ')+Math.ceil(remaining/60000)+' min')+
+   (length<30?L(' · 短款',' · Court'):'');
+ if(note.textContent!==noteText)note.textContent=noteText;
+ const line=$('crew-state-'+b.id),a=OKAudio.status(b.id);
+ if(line){
+  const state=p.fault||a.fault||p.state==='retry'?L('异常，查看设置','Incident · Réglages'):a.simulation?L('无声演练','Simulation'):
+  !a.bound?L('请先选声卡','Sortie à régler'):p.state==='hold'?L('待确认','À confirmer'):
+  p.playing?L('播放中','En cours'):L('已暂停','En pause');
+  if(line.textContent!==state)line.textContent=state;
+  line.dataset.alert=(!a.bound||p.fault||a.fault||a.simulation)?'yes':'no';
+ }
+}
+function showControls(){
+ document.body.classList.toggle('team-view',teamView);
+ const button=$('toggle-crew');
+ button.textContent=teamView?L('完整控制台','Réglages'):L('兼职简洁版','Vue équipe');
+ button.setAttribute('aria-pressed',String(teamView));
+ $('reminder-label').textContent=L('换品提醒','Rappel produit');
+ const select=$('reminder-minutes');
+ select.options[0].textContent=L('看新品 · 1 轮','Découverte · 1 tour');
+ select.options[1].textContent=L('常规 · 2 轮','Standard · 2 tours');
+ select.options[2].textContent=L('推荐 · 主推 3 轮','Conseillé · 3 tours');
+ select.options[3].textContent=L('主推 · 30 分钟','Principal · 30 min');
+ select.options[4].textContent=L('主推 · 60 分钟','Principal · 60 min');
+ select.title=L('短款最多两轮就提醒，均可手动延长','Série courte · rappel après deux tours au plus, durée prolongeable');
+ select.value=String(pace);
+ $('crew-note').textContent=L('单品手动 · 提醒不会自动切换','1 produit · Changement manuel');
+ $('crew-help').textContent=L('上手指南','Mode d’emploi');
+}
+function setTeamView(on){
+ // Pin the product already on camera, even if it is currently slot two.
+ if(on)for(const b of appState.booths){
+  if(b.displayMode!=='dual')continue;
+  if(b.offer)clearOffer(b);
+  if(b.activeSlot===2)[b.primaryCode,b.secondaryCode]=[b.secondaryCode,b.primaryCode];
+  b.activeSlot=1;b.displayMode='single';b.rotationEnabled=false;
+  storage.setItem('cohost_mode_'+b.id,'single');
+  storage.setItem('cohost_prod_'+b.id,b.primaryCode);
+  storage.setItem('cohost_prod2_'+b.id,b.secondaryCode);
+  ensurePlayer(b.id).segmentsOnProduct=0;
+  updateBoothProductHeaderDom(b.id);
+ }
+ teamView=on;showControls();
+ for(const b of appState.booths){showTiming(b);paintLive(b);}showPriority();
+}
+function holdForSwitch(p,b){
+ if(!b.offer||!p.playing||b.displayMode!=='single')return false;
+ clearTimeout(p.timer);p.timer=null;countRuntime(p);pauseClock(p);
+ p.state='hold';p.seg=null;p.heard=false;
+ updateTeleprompter(b.id,{badge:L('语音已停 · 核对下一款','Voix en pause · Vérifier le produit'),
+  text:'',zh:''},p.spokenCount);
+ renderOffer(b);showTiming(b);
+ return true;
+}
+function previewAfter(b,p){
+ if(b.offer&&b.displayMode==='single')return L('句末暂停','Pause en fin de phrase');
+ if(p.queue.length)return L('接着回答','Puis · Réponse');
+ const switchNext=b.displayMode==='dual'&&!b.offer&&
+  p.segmentsOnProduct+(p.heard&&!p.seg?.isInterject?1:0)>=b.dualIntervalSegments;
+ if(switchNext)return L('下一款 ','Puis · ')+(b.activeSlot===2?b.primaryCode:b.secondaryCode);
+ const todo=p.programmes?.get(b.product?.code)?.pending;
+ const coming=todo?.find(t=>t.id!==p.seg?.id);
+ if(coming)return L('接着 · ','Puis · ')+cueText(coming);
+ return L('下轮 · 同款','Même article · Nouveau tour');
+}
+function paintLive(b){
+ const p=ensurePlayer(b.id);
+ if(p.heard&&p.seg)updateTeleprompter(b.id,p.seg,p.spokenCount);
+ else if(p.state==='hold'&&b.offer)holdForSwitch(p,b);
+ else if(p.playing&&p.state==='gap'&&p.lastLine?.code===b.product?.code)
+  updateTeleprompter(b.id,{...p.lastLine,upcoming:true,badge:nextHint(p,b)},p.spokenCount);
+}
+function connectPace(){
+ $('toggle-crew').addEventListener('click',()=>setTeamView(!teamView));
+ $('crew-help').addEventListener('click',()=>$('wiring-backdrop').classList.remove('hidden'));
+ $('reminder-minutes').addEventListener('change',e=>{
+  const n=Number(e.target.value);
+  if(!choices.includes(n))return;
+  pace=n;storage.setItem('ok6.pace',n);
+  for(const b of appState.booths){
+   const t=itemClock(ensurePlayer(b.id),b).t;
+   t.extended=t.goal=0;t.dueAt=t.prepareAt=null;showTiming(b);
+  }
+  showPriority();
+ });
+}
+
 function proposeProduct(id,slot,code){
  const b=booth(id),item=byCode(code);
  if(!valid(code)){updateBoothProductHeaderDom(id);throw Error('empty');}
  if(code===(slot===1?b.primaryCode:b.secondaryCode)){return clearOffer(b);}
  b.offer={slot,code,pid:item.pid,build:appState.buildId};
- updateBoothProductHeaderDom(id);renderOffer(b);
+ updateBoothProductHeaderDom(id);
+ const p=ensurePlayer(id);
+ if(b.displayMode==='single'&&p.playing&&['gap','hold'].includes(p.state))holdForSwitch(p,b);
+ else{renderOffer(b);paintLive(b);}
 }
 function renderOffer(b){
  const el=$('change-'+b.id);if(!el)return;
+ const next=$('booth-card-'+b.id)?.querySelector('[data-action=next-product]');
+ if(next)next.disabled=!!b.offer&&b.displayMode==='single';
  el.classList.toggle('hidden',!b.offer);
  if(!b.offer)return;
- const t=byCode(b.offer.code);
- el.querySelector('span').textContent='['+t.code+'] '+L(t.productName,t.shortFr)+' · PID '+t.pid+' · '+L('实物和手机商品一致？','Article et fiche vérifiés ?');
+ const t=byCode(b.offer.code),p=ensurePlayer(b.id);
+ const pending=b.displayMode==='single'&&p.playing&&p.state!=='hold';
+ el.querySelector('span').textContent=L('待换 ','À préparer · ')+t.code+' · '+L(t.productName,t.shortFr)+' · PID '+t.pid;
+ el.querySelector('strong').textContent=pending?L('等当前句结束，暂不换实物','Attendez la fin de la phrase avant de changer l’article.'):
+   L('摆好实物，核对手机商品卡，再确认。','Placez l’article et vérifiez la fiche sur le téléphone.');
+ el.querySelector('[data-action=accept-product]').disabled=pending;
 }
-function clearOffer(b){b.offer=null;renderOffer(b);updateBoothProductHeaderDom(b.id);}
+function clearOffer(b){
+ const p=ensurePlayer(b.id),held=p.state==='hold';
+ b.offer=null;renderOffer(b);updateBoothProductHeaderDom(b.id);
+ if(held&&p.playing){
+  p.state='gap';p.countedAt=performance.now();schedule(p,120);
+ }
+ paintLive(b);
+}
 function acceptOffer(b){
+ const p=ensurePlayer(b.id);
+ if(b.displayMode==='single'&&p.playing&&p.state!=='hold')return;
  const x=b.offer;clearOffer(b);
  if(!x||x.build!==appState.buildId||!valid(x.code)||byCode(x.code).pid!==x.pid)return;
  if(b.displayMode==='dual'&&x.code===(x.slot===1?b.secondaryCode:b.primaryCode)){
@@ -579,6 +764,10 @@ function acceptOffer(b){
  editProduct(b.id,x.slot,x.code);
 }
 function nextProduct(b){
+ if(teamView&&!b.offer){
+  const code=suggested(b);
+  if(code)return proposeProduct(b.id,1,code);
+ }
  const list=appState.catalog.filter(p=>Number(p.boothGroup)===b.id&&valid(p.code));
  const cur=b.offer?.code||b.product?.code;
  const idx=list.findIndex(x=>x.code===cur);
@@ -611,6 +800,7 @@ function confirmProduct(id,code){
 }
 function setMode(id,mode){
  const b=booth(id);
+ if(teamView&&mode==='dual')return;
  if(mode===b.displayMode)return;
  clearOffer(b);
  if(mode==='dual'){
@@ -627,7 +817,8 @@ function switchSlot(b,slot){
  const p=ensurePlayer(b.id), old=b.product?.code;
  b.activeSlot=slot;b.product=byCode(slot===2?b.secondaryCode:b.primaryCode);
  if(b.product?.code!==old){
-  p.queue=[];p.segmentsOnProduct=0;
+  if(b.product?.takes?.length<60)p.lastShortCode=b.product.code;
+  p.queue=[];p.segmentsOnProduct=0;p.lastLine=null;p.itemTime=null;
   appState.customerCards[b.id]=[];renderCustomerFeedDom(b.id);
   const input=$('chat-input-'+b.id);if(input)input.value='';
   cancelVoice(p);
@@ -688,13 +879,13 @@ function pickNextStaticSegment(b,p){
  if(!prod?.takes?.length)return;
  if(prod.code!==b.product?.code){
   b.activeSlot=b.activeSlot===2?1:2;
-  b.product=prod;
+  b.product=prod;p.lastLine=null;p.itemTime=null;
   appState.customerCards[b.id]=[];renderCustomerFeedDom(b.id);$('chat-input-'+b.id).value='';
   p.segmentsOnProduct=0;updateBoothProductHeaderDom(b.id);
  }
  const plan=programme(p,prod),clip=plan.pending[0],next=plan.pending[1];
  const question=clip.text.trim().endsWith('?');
- const pauseAfterMs=question?2850:(!next||clip.scene!==next.scene?2010:1050);
+ const pauseAfterMs=question?3400:(!next||clip.scene!==next.scene?2600:1550);
  return {...clip,isInterject:false,pauseAfterMs};
 }
 const cueNames={
@@ -711,7 +902,7 @@ function nextHint(p,b){
  if(!next||!next.takes?.length)return '';
  if(next.code!==b.product?.code)return L('切换到 ','Passer à ')+next.code;
  const plan=p.programmes?.get(next.code);
- if(!plan?.pending.length)return L('本轮讲完 · 可换品','Fin du tour · Changer ?');
+ if(!plan?.pending.length)return L('同款 · 下一轮','Même article · Nouveau tour');
  return L('接下来 · ','Ensuite · ')+cueText(plan.pending[0]);
 }
 
@@ -755,6 +946,7 @@ function schedule(p,delay){
  },delay);
 }
 function onFailed(p,reason){
+ pauseClock(p);
  if(!p.firstFailedAt)p.firstFailedAt=Date.now();
  p.lastFailedAt=Date.now();p.failures++;p.streak++;p.state='retry';
  note(p.id,reason||'playback_failed');
@@ -769,6 +961,7 @@ function recovered(p){
 }
 async function playLoop(p,epoch){
  const b=booth(p.id);
+ if(holdForSwitch(p,b))return;
  if(selected(b).some(code=>!allowed(b.id,code)))return fail(b.id,'product');
  p.queue=p.queue.filter(s=>s.code===b.product?.code);
  const seg=pickNextStaticSegment(b,p);
@@ -782,16 +975,19 @@ async function playLoop(p,epoch){
   const result=await OKAudio.play(p.id,item.audioUrl,{onStart(){
    if(!fresh()||p.seg!==item)return;
    p.heard=true;p.state='speech';recovered(p);
+   itemClock(p,b).t.since??=performance.now();showTiming(b);
    updateTeleprompter(p.id,{...item,badge:appState.uiLang==='fr'?(item.isInterject?'Réponse':'Présentation'):item.badge},p.spokenCount);
   }});
   if(!fresh())return;
   if(result.reason!=='silence')receipt(p,result.progressSec,OKAudio.status(p.id).simulation);
   if(result.ok&&p.heard&&result.progressSec>0){
    recovered(p);p.spokenCount++;
-   if(!item.isInterject&&!item.pivot)p.segmentsOnProduct++;
+   if(!item.isInterject&&!item.pivot){p.segmentsOnProduct++;itemClock(p,b).t.steps++;showTiming(b);showPriority();}
    markPlayed(p,b.product,item);
    p.recentIds.push(item.id);if(p.recentIds.length>24)p.recentIds.shift();
    if(p.spokenCount%100===0)showTurntableAlert(p.id,b.product.code,L(b.product.productName,b.product.shortFr||b.product.productNameLocal));
+   p.lastLine=item;
+   if(holdForSwitch(p,b))return true;
    p.state='gap';
    updateTeleprompter(p.id,{...item,upcoming:true,badge:nextHint(p,b)},p.spokenCount);
    p.seg=null;p.heard=false;
@@ -805,7 +1001,7 @@ async function playLoop(p,epoch){
   if(!fresh())return;
   p.lastReason=result.reason||'playback_failed';return false;
  };
- if(await play(seg)||!fresh())return;
+ if(await play(seg)||!fresh()||holdForSwitch(p,b))return;
  // A missing answer must never be replaced with an unrelated sales line.
  if(seg.isInterject){
   showToast(L('回应音频未播放，请核对后重试。','Réponse indisponible, vérifiez avant de réessayer.'));
@@ -823,6 +1019,7 @@ async function playLoop(p,epoch){
 async function startBooth(id){
  const p=ensurePlayer(id),b=booth(id);
  if(p.playing||p.starting)return;
+ if(b.offer)return showToast(L('请先确认或取消换品','Confirmez ou annulez le changement.'));
  const a=OKAudio.status(id);
  const problem=['route_changed','device_lost','duplicate'].includes(a.fault)&&a.bound?a.fault:selected(b).some(c=>!valid(c))?'empty':needs(b).length?'product':!a.bound?(a.fault||'unbound'):'';
  if(problem){fail(id,problem);if(a.fault&&a.bound)showToast('#'+id+' · '+explain(a.fault)+' '+L('请重新选线。','Sélectionnez de nouveau la sortie.'));return;}
@@ -839,12 +1036,13 @@ async function startBooth(id){
 }
 function stopBooth(id,fault=''){
  const p=ensurePlayer(id);
- if(booth(id)?.offer)clearOffer(booth(id));
+ pauseClock(p);
+ if(booth(id)?.offer){booth(id).offer=null;renderOffer(booth(id));updateBoothProductHeaderDom(booth(id).id);}
  countRuntime(p);if(p.playing)p.runSec=(performance.now()-p.since)/1000;
  p.playing=false;p.starting=false;p.session++;p.queue=[];p.segmentsOnProduct=0;
  if(p.firstFailedAt){p.faultSeconds+=(Date.now()-p.firstFailedAt)/1000;p.firstFailedAt=0;}
  p.fault=fault;p.streak=0;
- cancelVoice(p);OKAudio.stop(id);updateBoothPlayingUi(id,false);
+ cancelVoice(p);OKAudio.stop(id);updateBoothPlayingUi(id,false);if(booth(id))showTiming(booth(id));
  const tip=$('tt-alert-'+id);if(tip){clearTimeout(tip._hideTimer);tip.classList.add('hidden');}
  updateProgressDom(id);saveLedger32d();syncWakeLock();
 }
@@ -860,6 +1058,7 @@ function stopAll(){
 async function triggerQuickInterject(boothId,situationKey,comment=''){
  const p=ensurePlayer(boothId),booth=appState.booths.find(b=>b.id===boothId);
  if(!valid(booth?.product?.code))throw Error('empty');
+ if(booth.offer&&booth.displayMode==='single')throw Error('busy');
 
   const prod = appState.catalogMap.get(booth.product?.code) || booth.product || {};
   const clip=replyClip(boothId,prod,situationKey);
@@ -889,7 +1088,7 @@ async function triggerQuickInterject(boothId,situationKey,comment=''){
  }
  if(p.queue.length>=8)throw Error('full');
  if(p.queue.some(x=>x.id===seg.id||x.replyKey===situationKey)||p.seg?.id===seg.id)return;
- p.queue.push(seg);
+ p.queue.push(seg);paintLive(booth);
  if(p.state==='gap'&&$('tp-badge-'+boothId))$('tp-badge-'+boothId).textContent=nextHint(p,booth);
  showToast(t('toastQueued',boothId));
  if(p.state==='gap'&&p.timer)schedule(p,100);
@@ -940,6 +1139,7 @@ function statusText(p,a){
  if(p.starting)return L('启动中','Démarrage');
  if(p.playing){
   if(p.state==='retry'||p.streak>=3)return L('重试中','Nouvel essai');
+  if(p.state==='hold')return L('等待换品','Changement en attente');
   if(p.state==='gap')return L('换气','Pause');
   if(a.playing&&p.heard)return L('口播中','Voix active');
   return L('载入中','Chargement');
@@ -1101,7 +1301,7 @@ function updateBoothProductHeaderDom(boothId) {
   const isDual = booth.displayMode === 'dual';
   const activeSlot = isDual ? (booth.activeSlot === 2 ? 2 : 1) : 1;
   const prod = booth.product || {};
-  showAnswerPreview(boothId);
+  showAnswerPreview(boothId);showTiming(booth);
   const prodSubEl = document.getElementById(`prod-sub-${boothId}`);
   const priceEl = document.getElementById(`price-badge-${boothId}`);
   const pidEl = document.getElementById(`pid-chip-${boothId}`);
@@ -1156,7 +1356,10 @@ function updateTeleprompter(boothId, seg, count) {
       (seg.isInterject ? L('回应 · ','Réponse · ') : '') + cueText(seg);
     bEl.className = `tp-badge ${seg.isInterject ? 'interject' : ''}`;
   }
-  if (mEl) mEl.textContent = `#${count}`;
+  const row=booth(boothId),p=ensurePlayer(boothId);
+  if (mEl) mEl.textContent = p.heard&&p.seg&&!seg.upcoming?previewAfter(row,p):
+   seg.upcoming?L('上一句 ↓','Phrase précédente ↓'):(row?.product?.code||'');
+  if(bEl&&p.heard&&p.seg&&!seg.upcoming)bEl.textContent=L('现在 · ','En cours · ')+bEl.textContent;
   if (fEl) fEl.textContent = seg.text || '';
   if (zEl) zEl.textContent = seg.zh || '';
 }
@@ -1278,7 +1481,7 @@ function renderStaticI18n() {
   document.getElementById('btn-lang-fr').classList.toggle('active', appState.uiLang === 'fr');
   const goalSel = document.getElementById('goal-hours-select');
   if (goalSel) goalSel.value = String(appState.goalHours);
-  renderGuideContent();
+  showControls();renderGuideContent();
   updateTopKpis();
 }
 function renderBooths() {
@@ -1297,6 +1500,7 @@ function renderBooths() {
             <div class="card-title-line">
               <button type="button" class="live-dot v6-status-dot" data-v6="detail" data-id="${b.id}" aria-controls="v6-dialog" aria-haspopup="dialog" aria-label="${L('运行详情','Détails du poste')}"></button>
               <span class="card-title">${t('phonePrefix')} ${escapeHtml(t('phoneLabel', b.id))}</span>
+              <span id="crew-state-${b.id}" class="crew-state"></span>
               <span class="role-tag ${b.role === 'backup' ? 'role-backup' : 'role-primary'}">${b.role === 'backup' ? t('roleBackup') : t('rolePrimary')}</span>
               <span id="price-badge-${b.id}" class="price-badge">${L('参考 ','Indic. ')}${escapeHtml(prod.regularPrice || '')}</span>
             </div>
@@ -1305,6 +1509,11 @@ function renderBooths() {
           <button id="btn-toggle-${b.id}" class="btn btn-lg ${p.playing ? 'btn-danger' : 'btn-primary'}" data-action="toggle" data-booth="${b.id}">${p.playing ? t('btnStop') : t('btnStart')}</button>
         </div>
 
+        <div class="pace-line" id="pace-${b.id}">
+          <span id="item-time-${b.id}"></span><span id="pace-note-${b.id}" role="status"></span>
+          <button class="btn btn-sm btn-outline" type="button" id="extend-${b.id}" data-action="extend" data-booth="${b.id}" hidden></button>
+          <span id="prepare-${b.id}" class="prepare-label" hidden></span>
+        </div>
         <div class="product-picker-box">
           <div class="tray-mode-bar">
             <div class="mode-seg" role="group">
@@ -1337,7 +1546,7 @@ function renderBooths() {
             </label>
             <button type="button" class="btn btn-sm btn-outline" data-action="swap-dual-now" data-booth="${b.id}">${escapeHtml(t('btnSwapNow'))}</button>
           </div>
-          <div id="change-${b.id}" class="unavail-warn hidden"><span></span> <button class="btn btn-sm btn-primary" data-booth="${b.id}" data-action="accept-product">${L('确认切换','Confirmer')}</button> <button class="btn btn-sm btn-outline" data-booth="${b.id}" data-action="decline-product">${L('取消','Annuler')}</button></div>
+          <div id="change-${b.id}" class="unavail-warn change-confirm hidden" role="status"><span></span><strong></strong> <button class="btn btn-sm btn-primary" data-booth="${b.id}" data-action="accept-product">${L('确认切换','Confirmer')}</button> <button class="btn btn-sm btn-outline" data-booth="${b.id}" data-action="decline-product">${L('取消','Annuler')}</button></div>
           <div id="unavail-warn-${b.id}" class="unavail-warn ${prod.showcaseUnavailable ? '' : 'hidden'}">${escapeHtml(t('unavailWarn'))}</div>
         </div>
 
@@ -1428,7 +1637,7 @@ function renderBooths() {
 
   populateSinkSelectors();
   for (const b of appState.booths) {
-    updateProgressDom(b.id);
+    showTiming(b);updateProgressDom(b.id);
     updateBoothLiveStatusDom(b.id);
     renderCustomerFeedDom(b.id);
   }
@@ -1531,7 +1740,7 @@ async function preflight(){
  add(0,cache.online?'ok':cache.playable?'warn':'error',L('网络','Connexion'),cache.online?L('浏览器在线。','Navigateur connecté.'):L('网络不可用。请确认缓存可离线使用。','Réseau indisponible. Vérifiez le cache local.'));
  add(0,cache.ready?'ok':cache.failed&&!cache.online?'error':'warn',L('缓存与重新打开','Cache et réouverture'),
   cache.done+'/'+cache.total+' · '+(cache.ready?L('可离线重开。','Réouverture hors ligne prête.'):cache.busy?L('下载中，请保持本页打开。','Téléchargement en cours. Gardez cet onglet ouvert.'):L('工具 → 重试缓存；准备完成前别关闭页面。','Outils → relancez le téléchargement. Ne fermez pas l’onglet.')));
- add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.2 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
+ add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V6.2.1 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
  if(!storage.healthy()||OKAudio.status(1).storageError)add(0,'warn',L('配置保存','Stockage des réglages'),explain('storage'));
  add(0,monitorReady?'ok':'warn',L('独立耳机','Casque dédié'),monitorReady?L('已验证电脑端监听输出。','Sortie de contrôle vérifiée.'):explain('no_monitor'));
  const seen=new Set();
@@ -1595,7 +1804,7 @@ function refreshShell(){
   if(draft){$('chat-input-'+id).value=draft;showAnswerPreview(id);}
   if(open)$('booth-card-'+id).querySelector('details').open=true;
   if(p.seg&&p.heard)updateTeleprompter(id,{...p.seg,badge:L(p.seg.badge||'口播','Présentation')},p.spokenCount);
-  updateBoothProductHeaderDom(id);renderOffer(booth(id));
+  updateBoothProductHeaderDom(id);renderOffer(booth(id));paintLive(booth(id));
  }
  V6UI.refresh();
 }
@@ -1619,7 +1828,7 @@ async function syncLatestManifest(){
     cancelVoice(p);p.segmentsOnProduct=0;
     if(p.playing)fail(b.id,'product');
    }else{
-    cancelVoice(p);if(p.playing&&!p.starting)schedule(p,80);
+    p.lastLine=null;p.countedAt=performance.now();cancelVoice(p);if(p.playing&&!p.starting)schedule(p,80);
    }
   }
   OKOffline.select(appState.booths);refreshShell();showToast(t('toastSynced',appState.buildId));
@@ -1630,6 +1839,10 @@ function renderGuideContent(){
  document.title=t('appTitle');
  document.documentElement.lang=L('zh-CN','fr');
  const items=[
+  L('接好声卡后点「兼职简洁版」，每路固定当前商品。回到完整控制台也不会自动恢复双品。','Après le réglage USB, choisissez « Vue équipe ». Chaque poste garde un seul article. Pour réactiver le duo, passez par Réglages.'),
+  L('认机位和 OKV 编号，看深色区域的当前讲解。提示是展示建议，不必每句换手势。','Repérez le téléphone et le code OKV. Le bandeau sombre affiche la phrase en cours. Adaptez vos gestes au produit, sans bouger à chaque phrase.'),
+  L('推荐主推三轮、短款两轮。30 或 60 分钟只对主推生效。先处理高亮机位。只提醒，不会自动切换。','Trois tours pour le produit principal, deux pour les séries courtes. Les rappels de 30 et 60 min concernent le produit principal. Commencez par le poste surligné. Rien ne change tout seul.'),
+  L('点下一款或自选，等语音停下。换实物和手机商品卡，核对后确认。取消继续原商品。','Choisissez Suivant ou la liste et attendez la pause. Changez le produit et sa fiche sur le téléphone. Vérifiez, puis confirmez. Annuler reprend le même article.'),
   L('本网站播放预先合成的法语录音。TikTok Shop 法国站禁止直播使用预录推广音频及 AI 旁白，请仅在允许的场合使用。','La régie diffuse des voix de synthèse préenregistrées. TikTok Shop interdit les enregistrements promotionnels et les voix IA en LIVE. Réservez la diffusion aux usages autorisés.'),
   L('换品请核对实物和商品卡后确认。双品仅限两款同时在镜头内，按所选句数自动交替。','Vérifiez l’article et sa fiche avant de confirmer. En duo, gardez les deux articles visibles ensemble. Les présentations alternent au rythme choisi.'),
   L('V5 和 V6 不得同时出声。先在所有设备暂停 V5，等待 8 秒，再开启 V6。切回时先在 V6 全部暂停。','N’utilisez jamais les sorties des deux versions en même temps. Arrêtez la V5 sur tous les appareils et attendez 8 secondes. Pour revenir à la V5, arrêtez d’abord toute la V6.'),
@@ -1660,6 +1873,7 @@ function snapshot(){
   current:Object.fromEntries(keys.filter(k=>storage.getItem(k)!=null).map(k=>[k,storage.getItem(k)]))});
 }
 function bindEvents(){
+ connectPace();
  const hook=(id,fn,event='click')=>$(id).addEventListener(event,e=>{try{Promise.resolve(fn(e)).catch(err=>report(err));}catch(err){report(err);}});
  for(const lang of ['zh','fr'])hook('btn-lang-'+lang,()=>{
   appState.uiLang=lang;storage.setItem('cohost_ui_lang',lang);refreshShell();
@@ -1703,6 +1917,14 @@ function bindEvents(){
     case 'quick':await triggerQuickInterject(id,type);break;
     case 'set-display-mode':setMode(id,mode);break;
     case 'next-product':nextProduct(b);break;
+    case 'extend':{
+     const p=ensurePlayer(id),clock=itemClock(p,b);
+     if(!b.offer&&clock.due){
+      if(clock.byRound)clock.t.goal=clock.t.steps+clock.length;
+      else clock.t.extended=clock.elapsed;
+     }
+     showTiming(b);showPriority();break;
+    }
     case 'accept-product':acceptOffer(b);break;
     case 'decline-product':clearOffer(b);break;
     case 'swap-dual-now':clearOffer(b);if(b.displayMode==='dual')switchSlot(b,b.activeSlot===1?2:1);break;
@@ -1768,7 +1990,7 @@ function updateMeters(){
 }
 function heartbeat(){
  checkParisDayRollover();updateMeters();
- for(const b of appState.booths)updateProgressDom(b.id);
+ for(const b of appState.booths){showTiming(b);updateProgressDom(b.id);}showPriority();
  updateTopKpis();saveLedger32d();
  $('watchdog-badge').dataset.awake=String(!!appState.wakeLock);
 }
