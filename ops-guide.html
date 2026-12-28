@@ -2,80 +2,108 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>OKAVOL V6 · Fiche régie / 六机位操作卡</title>
+<title>OKAVOL · Guide de la régie</title>
 <style>
 *{box-sizing:border-box}
-:root{--page:#f6f6f1;--ink:#132a33;--sub:#485d64;--green:#05655f;--line:#d8dfdb;--muted:#667477;--gold:#efc15d}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
-html[lang="zh-CN"] span[lang=fr],html[lang=fr] span[lang="zh-CN"]{display:none}
-main{width:min(1120px,calc(100% - 44px));margin:0 auto 60px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--line)}
-.logo{letter-spacing:.15em;font-weight:860;font-size:18px;display:inline-flex;gap:10px;align-items:center}
+:root{--page:#f6f6f1;--ink:#132a33;--sub:#485d64;--green:#05655f;--line:#d8dfdb}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.52 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+html[lang="zh-CN"] [lang="fr"],html[lang="fr"] [lang="zh-CN"]{display:none}
+main{width:min(1080px,calc(100% - 44px));margin:0 auto 50px}
+header,nav,.logo{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{letter-spacing:.15em;font-weight:860;font-size:18px}
 .logo::before{content:"";width:18px;height:16px;background:#bc8008;clip-path:polygon(50% 0,100% 100%,0 100%)}
-nav,.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 button,a{font:inherit;color:var(--green);font-weight:650}
 button{border:1px solid #bed1cd;border-radius:9px;min-height:42px;padding:7px 13px;background:#fff;font-size:14px;cursor:pointer}
 button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
-button:hover,a:hover,summary:hover{box-shadow:inset 0 -2px var(--green)}
+button:hover,a:hover{box-shadow:inset 0 -2px var(--green)}
 :focus-visible{outline:3px solid #3867c1;outline-offset:4px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(29px,5vw,45px);line-height:1.12;letter-spacing:-.025em;margin:28px 0 14px}
-.lead{color:var(--sub);max-width:82ch}
-aside{padding:18px 20px;margin:24px 0;border-left:5px solid #ac372e;background:#fff0e9;color:#702018;display:grid;gap:5px}
-.asideTitle{font-weight:800;font-size:18px}
-nav{gap:7px 20px;margin:16px 0;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-article,details{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;min-width:0}
-h2{display:flex;align-items:flex-start;gap:12px;line-height:1.3;font-size:21px}
-.num{font-variant-numeric:tabular-nums;letter-spacing:.03em;color:var(--green);font-size:18px;margin-top:2px;flex-shrink:0}
-ol{margin:14px 0 0;padding:0 0 0 22px}
-li{padding-left:3px}li+li{margin-top:11px}
-li::marker{font-weight:750;color:var(--green)}
-section,article,details{scroll-margin-top:14px}
-details{margin-top:14px}summary{font-weight:800;color:var(--green);cursor:pointer}
-summary+p{margin:16px 0;color:var(--sub)}
-h3{margin:18px 0 8px;font-size:18px}
-.reference{border-top:1px solid var(--line);padding:15px 0;min-width:0;break-inside:avoid}
-.reftext{white-space:pre-line}
-.reference small,footer{display:block;color:var(--sub);margin:5px 0;font-size:14px}
-.reference .row{gap:10px;margin:10px 0;justify-content:space-between}
-.row>p{flex:1 1 220px;min-width:0}
-.reference img{display:block;min-width:48px;background:#e7efeb;border-radius:50%;object-fit:cover}
-footer{margin:24px 0}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.logo{font-size:16px}main{width:min(610px,100% - 28px)}header{padding:15px 0}h1{margin-top:22px}article,details{padding:17px}h2{font-size:19px}nav{font-size:14px}aside{margin:18px 0;padding:16px}button{padding:7px 11px}}
-@page{size:A4 portrait;margin:14mm}
-@media print{body{font-size:10.2pt;line-height:1.35;background:white;color:#111}main{margin:0;width:auto}header{padding:0 0 3mm}header .row,button,nav,footer{display:none}h1{font-size:19pt;margin:3mm 0}.logo{font-size:11pt}h2{font-size:12pt}.num{font-size:11pt;margin-top:0}.grid{display:block}article,details{padding:3mm 0;break-inside:avoid;border:0;border-top:1px solid #bbb;border-radius:0}ol{margin-top:1.6mm}li+li{margin-top:1mm}aside{padding:2mm 3mm;margin:3mm 0;font-size:10.5pt}.asideTitle{font-size:11pt}details:not([open]){display:none}details[open]{break-before:page;break-inside:auto}.reference{padding:2mm 0}}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.15;letter-spacing:-.025em;margin:24px 0 10px}
+.lead{color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+article{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}
+h2{display:flex;align-items:center;gap:10px;line-height:1.3;font-size:20px}
+.num{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;font-size:16px;background:var(--green);color:white}
+article p,aside p+p{margin-top:10px}
+article b{color:var(--green)}
+aside{background:#fff3df;border-left:4px solid #bc8008;padding:15px 20px;color:#55380e}
+footer{margin-top:18px;font-size:14px;color:var(--sub)}
+footer p{margin-top:10px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{width:min(590px,100% - 28px)}header{padding:13px 0}h1{margin-top:16px}article,aside{padding:16px}h2{font-size:18px}}
+@page{size:A4 portrait;margin:13mm}
+@media print{body{font-size:10.2pt;line-height:1.33;background:white;color:#111}main{margin:0;width:auto}header{padding:0 0 2mm}nav{display:none}h1{font-size:18pt;margin:3mm 0}.logo{font-size:11pt}h2{font-size:12pt}.num{width:auto;height:auto;font-size:11pt;background:transparent;color:var(--green)}.grid{display:block;margin:3mm 0}article{padding:2mm 0;break-inside:avoid;border:0;border-top:1px solid #bbb;border-radius:0}article p,aside p+p,footer p{margin-top:1mm}aside{padding:2mm 3mm;break-inside:avoid}footer{font-size:8pt;margin-top:3mm}}
 </style>
 </head>
-<body><main><header><div class="logo">OKAVOL <small>V6.3</small></div><nav><button data-lang="fr">Français</button><button data-lang="zh-CN">中文</button><button id="print">PDF</button></nav></header>
-<h1><span lang="fr">La régie parle, vous présentez les produits</span><span lang="zh-CN">网页播音，现场展示实物</span></h1><div class="grid">
-<article style="background:white;padding:18px 24px;border-radius:14px">
-<h2><span lang="fr">Deux tables · Présenter un article</span><span lang="zh-CN">两桌模式 · 每桌展示一件实物</span></h2>
-<p><span lang="fr">Après le test des six sorties, ouvrez « Deux tables ». Choisissez la table A (01, 02, 03) ou B (04, 05, 06). Cadrez le même article de face, en gros plan et de dessus.</span><span lang="zh-CN">测完六路声音，进入「Deux tables」。A 桌管 01、02、03，B 桌管 04、05、06。每桌三台手机分别拍同一件实物的正面全景、手部特写和俯视画面。</span></p>
-<p><span lang="fr">Validez le premier article comme indiqué dans la fiche de changement, puis cliquez sur « Démarrer la table ». Montrez l’article sans parler. Les rappels de la table ne changent jamais l’article. « Contrôle d’image » est désactivé par défaut. Il vous avertit sans agir sur le son.</span><span lang="zh-CN">先按换品步骤确认首款，再点「Démarrer la table」启动本桌。只需展示，无需说话。每桌独立提醒，不自动换品。「Contrôle d’image」默认关闭，开启后只提示，不影响播音。</span></p>
-<p><span lang="fr">Pour terminer, cliquez sur « Arrêter la table ». Les étapes 3 à 5 ci-dessous concernent les postes individuels.</span><span lang="zh-CN">结束时点「Arrêter la table」停止本桌。下方第 3 至 5 步适用于单机操作。</span></p>
-</article>
-<article style="background:white;padding:18px 24px;border-radius:14px">
-<h2><span lang="fr">Deux tables · Changer les trois postes ensemble</span><span lang="zh-CN">两桌模式 · 同桌三机一起换品</span></h2>
-<ol>
-<li><span lang="fr">Cliquez sur « Suivant » ou choisissez dans la liste. Vérifiez que la nouvelle fiche est disponible sur chaque téléphone et cochez les trois postes un par un.</span><span lang="zh-CN">点「Suivant」或从列表选款。逐台确认新商品卡可用，分别勾选三个机位。</span></li>
-<li><span lang="fr">Cliquez sur « Préparer ». Gardez l’ancien article en place jusqu’à la fin des trois phrases (3/3).</span><span lang="zh-CN">点「Préparer」。原商品先别动，等三路都讲完当前句（3/3）。</span></li>
-<li><span lang="fr">Placez le nouvel article. Sélectionnez sa fiche sur les trois téléphones. Vérifiez chaque image et chaque fiche, puis cliquez une fois sur « Confirmer ».</span><span lang="zh-CN">换好实物，三台手机都切到新商品卡。逐台核对画面和商品卡，再点一次「Confirmer」。</span></li>
-</ol>
-<p><span lang="fr">« Annuler » permet de continuer avec l’article précédent.</span><span lang="zh-CN">点「Annuler」可继续讲原商品。</span></p>
-</article>
-
-<article style="background:white;padding:18px 24px;border-radius:14px"><h2>1. <span lang="fr">Une sortie par téléphone</span><span lang="zh-CN">一台手机对应一路声音</span></h2><p><span lang="fr">Arrêtez la V5 et attendez huit secondes avant d’utiliser les mêmes sorties. Dans Edge ou Chrome sur ordinateur, autorisez la détection des périphériques. La demande d’accès au micro sert à afficher les noms des cartes. Aucune parole de votre part n’est nécessaire.</span><span lang="zh-CN">使用相同声卡前先停止 V5，等八秒。电脑用 Edge 或 Chrome，点击识别 USB 声卡。麦克风权限用于识别设备名称，现场人员不用开口。</span></p></article>
-<article style="background:white;padding:18px 24px;border-radius:14px"><h2>2. <span lang="fr">Vérifiez les six câbles</span><span lang="zh-CN">逐根确认六条线</span></h2><p><span lang="fr">Sélectionnez une carte USB différente par poste. Hors diffusion, testez un câble à la fois. Enregistrez quelques secondes sur le téléphone correspondant, puis écoutez le résultat. Vérifiez que les cinq autres téléphones restent silencieux. Le casque de la régie ne confirme pas le son reçu sur le téléphone.</span><span lang="zh-CN">每台选择独立 USB 声卡。未开播时逐根测音，每台录下几秒法语再回听，确认另外五台没有串声。耳机监听只能证明电脑输出。</span></p></article>
-<article style="background:white;padding:18px 24px;border-radius:14px"><h2>3. <span lang="fr">Suivez la voix</span><span lang="zh-CN">看机位和当前讲解</span></h2><p><span lang="fr">Choisissez « Vue équipe ». Vérifiez le numéro du poste, le code OKV, le format et la fiche du téléphone. Démarrez le poste. Dans le cadre sombre, « En cours » indique ce que vous pouvez montrer maintenant. « Puis » annonce la suite. Gardez l’article visible, sans changer de geste à chaque phrase. Pour une question, ouvrez « Questions », lisez la réponse avant de la lancer. La régie ne publie aucun commentaire.</span><span lang="zh-CN">选「兼职简洁版」。核对机位、OKV 编号、规格和手机商品卡后启动。深色框显示正在讲的原句、现在适合展示的部位和接下来的提示。实物保持在画面里，无须一句换一个动作。有提问就展开观众问答，看过答复再触发语音，网页不会替你发评论。</span></p></article>
-<article style="background:white;padding:18px 24px;border-radius:14px"><h2>4. <span lang="fr">À quel moment changer ?</span><span lang="zh-CN">什么时候换品</span></h2><p><span lang="fr">Commencez par « Conseillé · 3 tours ». Comptez 30 à 34 min pour le produit principal, puis environ 3 min pour une série courte (deux tours). « Suivant » propose ensuite de revenir au produit principal. « Préparer » invite à prendre le prochain produit. Si plusieurs postes attendent, commencez par celui qui est surligné. Pour continuer, choisissez « + 1 tour ». Un tour suffit pour une découverte. Les rappels de 30 ou 60 min ne concernent que le produit principal. En vue équipe, rien ne change tout seul.</span><span lang="zh-CN">推荐主推款讲三轮约 30 到 34 分钟，短款两轮约 3 分钟，下一款会建议回到主推。看到准备提示就把下一款放在手边。若几路一起提示，先处理高亮机位。还有人在问，可再讲一轮。快速试款选一轮，30 或 60 分钟的定时只对主推款生效。简洁版只提醒，全程手动换。</span></p></article>
-<article style="background:white;padding:18px 24px;border-radius:14px"><h2>5. <span lang="fr">Changez sans couper la phrase</span><span lang="zh-CN">等讲完再换</span></h2><p><span lang="fr">Choisissez « Suivant » ou un article dans la liste. Attendez la pause de la voix. Placez le nouvel article devant la caméra, sélectionnez sa fiche sur le téléphone, vérifiez le numéro et confirmez avec « Confirmer ». « Annuler » reprend la présentation précédente. Si le son ou le produit ne correspond pas, mettez le poste en pause. Dans « Réglages », le duo automatique exige deux articles visibles ensemble. Avant de partir, arrêtez tous les postes.</span><span lang="zh-CN">点下一款或从列表自选。等这句讲完、语音停下。换好实物，手动换手机商品卡，核对编号后点确认才讲新款。取消会接着讲原款。声音或商品不对就先停该路。完整控制台里的双品自动轮播只适合两款同时在镜头中。离开前全部暂停。</span></p></article>
-<article style="background:white;padding:18px 24px;border-radius:14px"><h2>6. <span lang="fr">Usages autorisés</span><span lang="zh-CN">适用范围</span></h2><p><span lang="fr">Cette régie diffuse des enregistrements de synthèse. Sur TikTok Shop France, les enregistrements promotionnels et la narration IA sont interdits en LIVE par les règles générales. Vérifiez que votre autorisation couvre le compte, le format et ces usages précis. Sinon, restez en répétition.</span><span lang="zh-CN">本台播放合成录音。法国 TikTok Shop 通用规则禁止直播预录推广声音和 AI 旁白。请核实白名单明确覆盖当前账号、形式及用途，未覆盖时仅限排练。</span></p></article>
-</div><footer><a href="https://seller-fr.tiktok.com/university/essay?knowledge_id=6747589524195093&amp;lang=fr" target="_blank" rel="noreferrer">TikTok Shop France · Règles LIVE</a><p><small>Voix synthétiques créées et mixées pour OKAVOL avec <a href="https://huggingface.co/kyutai/tts-1.6b-en_fr">Kyutai TTS 1.6B</a> · <a href="https://huggingface.co/kyutai/tts-voices">Kyutai TTS Voices</a>, Unmute (développeuse, Fabien, CC0) et CML-TTS français (12977, 2465, 4482, 1770, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Timbres adaptés, débit et niveaux ajustés.</small></p></footer></main>
+<body>
+<main>
+<header>
+  <div class="logo">OKAVOL <small>V6</small></div>
+  <nav>
+    <button data-lang="fr">Français</button>
+    <button data-lang="zh-CN">中文</button>
+    <button id="print"><span lang="fr">Imprimer</span><span lang="zh-CN">打印</span></button>
+  </nav>
+</header>
+<h1><span lang="fr">Un article, trois téléphones</span><span lang="zh-CN">一件商品，三台手机</span></h1>
+<p class="lead" lang="fr">Les deux tables s’affichent à l’ouverture. Pour essayer avec trois téléphones, choisissez <b>A</b>. Cadrez le produit de face sur le 01, en gros plan sur le 02 et de dessus sur le 03. La régie parle à votre place.</p>
+<p class="lead" lang="zh-CN">打开网页就能看到两桌。先试一桌，点上方的 <b>A</b>。01 拍全景，02 拍手部细节，03 从上往下拍。你只管展示商品，声音由网页播放。</p>
+<div class="grid">
+  <article>
+    <h2><span class="num">1</span><span lang="fr">Branchez les trois sorties</span><span lang="zh-CN">给每台手机选一张声卡</span></h2>
+    <p lang="fr">Arrêtez le son et les écoutes de la V5. Attendez huit secondes. Cliquez sur <b>Détecter les sorties</b> et autorisez le micro pour afficher les noms des cartes.</p>
+    <p lang="fr">Sélectionnez une carte USB différente sur chaque ligne. Pour la table B, utilisez 04, 05 et 06. Pour voir les deux tables, choisissez <b>A+B</b>.</p>
+    <p lang="zh-CN">先停掉 V5 的播音和试听，等八秒。点<b>识别声卡</b>。浏览器询问麦克风权限时，点允许，这样就能看到声卡名称。</p>
+    <p lang="zh-CN">给 01、02、03 各选一张不同的 USB 声卡。用 B 桌就选 04、05、06。想同时看两桌，点 <b>A+B</b>。</p>
+  </article>
+  <article>
+    <h2><span class="num">2</span><span lang="fr">Écoutez sur les téléphones</span><span lang="zh-CN">录一段，听听接对了没有</span></h2>
+    <p lang="fr">Hors diffusion, lancez la vidéo sur les trois téléphones. Cliquez sur <b>Tester</b> pour le 01 uniquement. Arrêtez les vidéos, puis écoutez-les. Seul le 01 doit avoir enregistré le bip.</p>
+    <p lang="fr">Si besoin, débranchez l’adaptateur après l’enregistrement pour écouter, puis rebranchez-le. Faites de même pour le 02 et le 03.</p>
+    <p lang="zh-CN">先别开直播。三台手机一起录像，电脑上只点 01 的<b>测音</b>。停掉三台录像，打开相册回放。只有 01 录到了短音，就接对了。</p>
+    <p lang="zh-CN">手机外放没声音，可以在录像保存后拔下转接头再听。听完插回去，照样测 02 和 03。</p>
+  </article>
+  <article>
+    <h2><span class="num">3</span><span lang="fr">Choisissez l’article et démarrez</span><span lang="zh-CN">选好商品，试播两句</span></h2>
+    <p lang="fr">Cliquez sur le nom de l’article. Tapez son nom ou sa référence, puis sélectionnez-le. Vérifiez que les trois fiches correspondent au produit sur la table, y compris le format.</p>
+    <p lang="fr">Une fois le chargement terminé, filmez à nouveau et cliquez sur <b>Démarrer la table</b>. Après deux phrases, cliquez sur <b>Arrêter la table</b>. Écoutez les trois vidéos. Les phrases peuvent varier, mais le produit doit être le même.</p>
+    <p lang="zh-CN">点商品名，输入名称或编号，选中桌上这款。看一眼三台手机的商品卡，确认品名、规格都跟实物一样。</p>
+    <p lang="zh-CN">等缓存完成，再用三台手机录像。点<b>启动本桌</b>，播完两句点<b>停止本桌</b>。停掉录像再听。三台可以讲不同的话，但都要讲桌上这件商品。</p>
+  </article>
+  <article>
+    <h2><span class="num">4</span><span lang="fr">Attendez 3/3 avant de changer</span><span lang="zh-CN">换商品，看到 3/3 再动手</span></h2>
+    <p lang="fr">Pendant la lecture, cliquez sur <b>Changer</b> et choisissez le prochain article. Laissez le premier en place pendant que chaque voix termine sa phrase.</p>
+    <p lang="fr">À <b>3/3</b>, changez le produit et les trois fiches. Cliquez une fois sur <b>Reprendre avec cet article</b>. Si vous changez d’avis, remettez le produit et les fiches d’origine avant de cliquer sur <b>Annuler</b>.</p>
+    <p lang="zh-CN">播放时点<b>换商品</b>，选下一款。先别拿走原商品，等三路各自讲完这句话。</p>
+    <p lang="zh-CN">看到 <b>3/3</b>，再换桌上的实物和三台手机的商品卡。点一次<b>已换好，继续讲</b>。临时不换了，就先放回原商品、换回原来的三张卡，再点<b>取消</b>。</p>
+  </article>
+</div>
+<aside>
+  <p lang="fr"><b>Quand changer d’article ?</b> Le rappel arrive après 55 minutes pour un article principal et environ 3 minutes pour une présentation courte. Vous pouvez ajuster le délai principal ou passer en mode manuel. Les phrases se répètent. Vous pouvez donc changer plus tôt. Le rappel ne change jamais l’article.</p>
+  <p lang="fr"><b>Pour arrêter.</b> Utilisez <b>Arrêter la table</b> pour les trois voix ou le bouton rouge pour couper le son de toute la page. Pour terminer le direct, arrêtez la diffusion sur chaque téléphone.</p>
+  <p lang="zh-CN"><b>什么时候换商品？</b> 主推款默认 55 分钟提醒，短款约 3 分钟。主推时间可以改，也可以选手动。语音会循环，展示完就能提前换。到点只提醒，不会自己换。</p>
+  <p lang="zh-CN"><b>想停下来，</b>点<b>停止本桌</b>就能停这三路。要停整页播音，点红色按钮。结束直播还要在每台手机上操作。</p>
+</aside>
+<footer>
+  <p lang="fr">Pour régler chaque poste séparément, revenez à la console d’origine. Le contrôle d’image est facultatif et n’agit pas sur le son.</p>
+  <p lang="zh-CN">需要单独操作某个机位，可回到<b>原控制台</b>。观察镜头可以不开，开了也只提醒画面问题，不会控制声音。</p>
+  <p lang="fr">Ces voix sont préenregistrées et générées par IA. Pour TikTok Shop LIVE, restez en répétition sauf si une autorisation explicite couvre les comptes, l’usage promotionnel de ces voix et le format prévu. <a href="https://seller-fr.tiktok.com/university/essay?knowledge_id=6747589524195093&amp;lang=fr" target="_blank" rel="noreferrer">Règles de TikTok Shop France</a></p>
+  <p lang="zh-CN">网页播放预录的人工智能语音。用于 TikTok Shop 直播前，先核实授权明确覆盖所用账号、预录语音推广和展示方式。没确认前，只做录像排练。<a href="https://seller-fr.tiktok.com/university/essay?knowledge_id=6747589524195093&amp;lang=fr" target="_blank" rel="noreferrer">法国站直播规则</a></p>
+  <p><small><span lang="fr">Voix créées et mixées pour OKAVOL avec</span><span lang="zh-CN">OKAVOL 语音合成及混音使用</span> <a href="https://huggingface.co/kyutai/tts-1.6b-en_fr">Kyutai TTS 1.6B</a> · <a href="https://huggingface.co/kyutai/tts-voices">Kyutai TTS Voices</a> · Unmute (développeuse, Fabien, CC0) · CML-TTS (12977, 2465, 4482, 1770, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <span lang="fr">Timbres, débit et niveaux ajustés.</span><span lang="zh-CN">已调整音色、语速和音量。</span></small></p>
+</footer>
+</main>
 <script>
-function choose(v){document.documentElement.lang=v;for(const b of document.querySelectorAll('[data-lang]')){b.setAttribute('aria-pressed',b.dataset.lang===v);b.onclick=()=>choose(b.dataset.lang)}}
-choose(new URLSearchParams(location.search).get('lang')==='zh'?'zh-CN':'fr');document.getElementById('print').onclick=()=>window.print()
-</script></body></html>
+function choose(lang){
+  document.documentElement.lang=lang;
+  document.title=lang==='fr'?'OKAVOL · Guide de la régie':'OKAVOL · 工作台上手指南';
+  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
+}
+for(const b of document.querySelectorAll('[data-lang]'))b.addEventListener('click',()=>choose(b.dataset.lang));
+choose(new URLSearchParams(location.search).get('lang')?.startsWith('zh')?'zh-CN':'fr');
+document.getElementById('print').onclick=()=>window.print();
+</script>
+</body>
+</html>
