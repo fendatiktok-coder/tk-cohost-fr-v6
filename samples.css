@@ -1,0 +1,33 @@
+#table-board .atelier-link{font:600 13px/1.3 inherit;color:#135c58;border:1px solid #a3d3c7;background:#ecfaf4;border-radius:9px;padding:9px 14px;cursor:pointer;letter-spacing:0}
+#table-board .atelier-link.one{font-size:13px;justify-content:center;padding:7px 10px;min-height:34px;margin-top:-4px}
+#table-board .atelier-link:hover{background:#d2f1e6}
+#table-board .atelier-link[hidden]{display:none}
+#sample-dialog{margin:auto;padding:0;border:0;border-radius:19px;width:min(94vw,586px);background:#fff;color:#18384c;box-shadow:0 21px 90px #13293447;max-height:94dvh;overflow:auto;text-align:left;font:14px/1.48 "Segoe UI",Arial,sans-serif}
+#sample-dialog::backdrop{background:#0c213959;backdrop-filter:blur(2px)}
+#sample-dialog header,.room-controls,.room-reference,.room-tail,.room-menu{display:flex;gap:12px;align-items:center;justify-content:space-between}
+#sample-dialog header{padding:20px 24px 16px;border-bottom:1px solid #e7eeef}
+#sample-dialog h2{font-size:21px;line-height:1.35;margin:4px 0 0;letter-spacing:-.5px;color:#152f43}
+#sample-dialog small{font-size:11px;letter-spacing:1.3px;color:#137568;font-weight:750}
+#sample-dialog button,#sample-dialog select{color:#214358;background:#fff;cursor:pointer;letter-spacing:0;border:1px solid #ccdade;font:600 14px/1.35 inherit;padding:9px 12px;border-radius:9px;max-width:100%;min-width:0;min-height:38px}
+#sample-dialog button:disabled,#sample-dialog select:disabled{opacity:.58;cursor:default}
+#sample-dialog button:not(:disabled):hover{filter:brightness(.94)}
+#sample-dialog :focus-visible{outline:3px solid #00a384;outline-offset:2px}
+#sample-dialog .room-body{padding:18px 24px 20px}
+#sample-dialog #sample-product{width:100%;font-weight:650;font-size:15px;text-overflow:ellipsis}
+.room-reference{margin:8px 1px 12px;color:#4a6876;font-size:12px;gap:4px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+#sample-card{color:#106659;font-weight:650}
+#sample-hint{font-size:13px;color:#415d6c;margin:0 0 14px}
+#sample-hint.pending{color:#83501c;background:#fff4d9;border-radius:8px;padding:9px 12px}
+#sample-dialog section{padding:18px;background:#eef7f5;border-radius:13px;border:1px solid #d5e8e3}
+#sample-dialog h3{margin:6px 0 10px;color:#133d41;line-height:1.3;font-size:17px;font-weight:680}
+#sample-dialog #sample-line{min-height:4.8em;line-height:1.6;font-size:15.5px;margin:0 0 15px;color:#22494c}
+#sample-dialog #sample-play{background:#12685e;color:#fff;border:0;min-width:92px;font-size:14px;font-weight:650}
+#sample-dialog input{accent-color:#10695c;cursor:pointer}
+#sample-progress{flex:1;min-width:40px;height:18px}
+#sample-clock{color:#284e52;font-variant-numeric:tabular-nums;font-size:12px}
+.room-menu{margin:16px 0 11px;font-size:13px;font-weight:650}
+#sample-chapter{flex:1;text-overflow:ellipsis}
+.room-tail label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px}
+.room-tail input{width:16px;height:16px}
+#sample-note{border-top:1px solid #dbe7eb;padding-top:12px;margin-top:14px;font-size:12px;color:#4b6572}
+@media(max-width:520px){#sample-dialog .room-body,#sample-dialog header{padding:14px}#sample-dialog section{padding:12px}.room-tail,.room-controls{flex-wrap:wrap;gap:6px}#sample-dialog #sample-play{min-width:72px}.room-reference{font-size:11px}.room-menu{gap:6px}}
