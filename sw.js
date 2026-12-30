@@ -51,7 +51,8 @@ async function serve(req,k) {
 self.addEventListener('fetch',event=>{
   const req=event.request;
   if (req.method!=='GET'||req.headers.get('X-OKV-Direct')||!req.url.startsWith(base)) return;
-  const u=new URL(req.url), k=u.pathname.slice(new URL(base).pathname.length)||'index.html';
+  const u=new URL(req.url), route=u.pathname.slice(new URL(base).pathname.length)||'index.html';
+  const k=route==='ops-guide'&&(location.hostname==='okavol-regie-fr.pages.dev'||location.hostname.endsWith('.okavol-regie-fr.pages.dev'))?'ops-guide.html':route;
   if(!allowed(k)) return;
   event.respondWith(serve(req,k));
 });

@@ -42,8 +42,8 @@ const recentV5=()=>performance.now()-lastV5Signal<8000;
 function requireHandover(){
  if(!isPrimary || recentV5()){report('v5_running');return false;}
  if(!releasedForSound)releasedForSound=confirm(L(
-  '切换到 V6 前，请先在所有电脑和浏览器中停止 V5 输出和试听。预录推广不用于 TikTok Shop LIVE。确认 V5 已停止、声卡已空闲？点「取消」不发声。',
-  'Avant de passer à la V6, arrêtez la V5 et ses écoutes dans tous les navigateurs et sur tous les ordinateurs. Pas de promotion préenregistrée en LIVE TikTok Shop. Confirmez-vous que la V5 est arrêtée et les sorties libres ? Annuler : aucun son.'
+  '仅供排练。其他工作台已停止、声卡已空闲吗？',
+  'Hors direct uniquement. Les autres régies sont-elles arrêtées et les sorties libres ?'
  ));
  return releasedForSound;
 }
@@ -1873,7 +1873,7 @@ function renderGuideContent(){
   L('台账只记录电脑端非演练口播进度，不含换气、故障和纯音乐；旧版历史保留原口径，并非 TikTok 直播时长。','Le registre ajoute uniquement la voix diffusée sur ordinateur, hors simulation, pauses, incidents et musique seule. L’historique conserve son ancien calcul. Ce n’est pas la durée TikTok.')
  ];
  const visibleItems=tableDesk.enabled()?[L('点样品试听，选实物并核对规格。电脑耳机听长讲解，声卡用于独立机位测试。','Ouvrez Écouter les échantillons, vérifiez la variante et écoutez au casque avant de brancher les téléphones. Le test USB est une série distincte.'),...items.slice(0,4),items[7],items[9]]:items.slice(3);
- $('guide-body').innerHTML='<ol>'+visibleItems.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+'</ol><p><a href="./ops-guide.html?v=1798656080824&lang='+appState.uiLang+'" target="_blank" rel="noopener">'+L('完整中法指南','Guide complet en français et en chinois')+'</a></p>';
+ $('guide-body').innerHTML='<ol>'+visibleItems.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+'</ol><p><a href="./ops-guide.html?v=1798656478628&lang='+appState.uiLang+'" target="_blank" rel="noopener">'+L('完整中法指南','Guide complet en français et en chinois')+'</a></p>';
  const goals={12:L('12h 长播','12 h'),8:L('8h 进阶','8 h'),6:L('6h 保底','6 h')};
  for(const opt of $('goal-hours-select').options)opt.textContent=goals[opt.value];
  $('btn-snapshot').textContent=L('备份配置和台账','Sauvegarder les réglages et le registre');
@@ -2076,7 +2076,7 @@ const usbDesk=(()=>{
  function cancel(){scan++;clearTimeout(timeout);if(probe){const id=probe;probe=0;OKAudio.stopPreview(id);reset(id)}}
  function invalidate(){
    cancel();
-   for(const id of ids){const s=OKAudio.status(id),r=item(id);if(r.stage==='ok'||r.stage==='ask'||s.bound&&!s.simulation&&!ensurePlayer(id).playing){reset(id);hint(id,L('设备已变动，请核对声卡，重新试音。','Sorties modifiées. Vérifiez la carte et refaites le test.'))}}
+   for(const id of ids){const s=OKAudio.status(id),r=item(id);if(r.stage==='taken'){reset(id);render(id)}else if(r.stage==='ok'||r.stage==='ask'||s.bound&&!s.simulation&&!ensurePlayer(id).playing){reset(id);hint(id,L('设备已变动，请核对声卡，重新试音。','Sorties modifiées. Vérifiez la carte et refaites le test.'))}}
  }
  async function test(id){
   if(probe||ensurePlayer(id).playing)return;
@@ -2095,12 +2095,13 @@ const usbDesk=(()=>{
    if(same(d,OKAudio.monitorSink())){hint(id,L('该设备用作监听，另选一张声卡。','Sortie réservée au casque. Choisissez une autre carte.'));return}
    const other=holder(d,id);
    if(other){
-    hint(id,L('已分配给机位 ','Déjà affectée au poste ')+fmt(other)+L('。若该机位闲置，先在该机位取消选择。',' · Libérez la sortie sur ce poste s’il est arrêté.'));return;
+    hint(id,L('已分配给机位 ','Déjà affectée au poste ')+fmt(other)+L('。若该机位闲置，先在该机位取消选择。',' · Libérez la sortie sur ce poste s’il est arrêté.'),'taken');return;
    }
    if(!isPrimary||recentV5()){report('v5_running');return}
-   const ok=confirm(describe(id)+'\nWindows · '+outputName(d)+'\n\n'+L('确认手机未开播，其他工作台已停止，当前手机已开启录像。仅这一路发送两声短音。','Téléphone hors direct, autres régies arrêtées. Lancez la vidéo sur ce téléphone. Envoyer deux bips uniquement sur cette sortie ?'));
+   const ok=confirm(describe(id)+'\nWindows · '+outputName(d)+'\n\n'+L('确认手机未开播，其他工作台已停止，当前手机已开启录像。仅这一路发送两声短音。','Hors direct, autres régies arrêtées et sortie libre. Lancez la vidéo sur ce téléphone. Envoyer deux bips ?'));
    if(!ok||seq!==scan)return;
-   if(!requireHandover()||seq!==scan)return;
+   if(!isPrimary||recentV5()||seq!==scan)return;
+   releasedForSound=true;
    if(!s.bound||s.fault){await applySink(id,d.deviceId);tableDesk.refreshDevices()}
    if(seq!==scan)return;
    s=OKAudio.status(id);
