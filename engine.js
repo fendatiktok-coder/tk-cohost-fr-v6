@@ -132,6 +132,7 @@
     try{
       record=await routeInfo(id,sink,label);
       assert(valid());
+      if(restore && label && record.label && sanitizedLabel(label)!==record.label)fail('route_changed');
       checkDuplicate(id,record);
       lease.set(id,record);
       if(record.bound) {
@@ -149,7 +150,15 @@
       if(id!==MON) pick(id).fault='';
       return {...record};
     } catch(e){
-      if(id!==MON && valid()) pick(id).fault=report(e,'route_changed');
+      if(valid()&&(id===MON||!pick(id).line&&!pick(id).opening)){
+        if(id!==MON) pick(id).fault=report(e,'route_changed');
+        const old=bindings.get(id);
+        if(old)old.bound=false;
+        if(!restore){
+          write(id===MON?'cohost_monitor_sink':'cohost_sink_'+id,'');
+          write('cohost_sink_label_'+id,'');
+        }
+      }
       throw e;
     } finally {
       if(lease.get(id)===record) lease.delete(id);
@@ -177,7 +186,7 @@
     let lost=0;
     for(const [id,record] of snapshot){
       if(record!==bindings.get(id) || !record.bound || !record.deviceId || [DEFAULT,SILENT].includes(record.deviceId)) continue;
-      if(outputs.some(x=>x.deviceId===record.deviceId)) continue;
+      if(outputs.some(x=>x.deviceId===record.deviceId&&(!x.groupId||!record.groupId||x.groupId===record.groupId))) continue;
       ++lost;
       record.bound=false;
       if(id===MON) silenceHeadphone();
@@ -696,6 +705,7 @@
     if(record.deviceId!==SILENT && config.allowPhysical && !config.allowPhysical())fail('cancelled');
     const route=await routeInfo(id,record.deviceId,record.label);
     assert(bindings.get(id)===record && record.bound && !lease.has(id),'route_changed');
+    assert(!record.groupId||!route.groupId||record.groupId===route.groupId,'route_changed');
     checkDuplicate(id,route);
     return route;
   }
@@ -765,16 +775,18 @@
       await engage(g);
       assert(active(g));g.ready=true;notify();
       if(mode==='tone'){
-        // A quiet 620 Hz reference burst, never to an active program bus.
-        const osc=g.ctx.createOscillator(),env=g.ctx.createGain(),now=g.ctx.currentTime;
-        osc.frequency.value=620;
-        env.gain.setValueAtTime(0,now);
-        env.gain.linearRampToValueAtTime(0.10,now+0.025);
-        env.gain.setValueAtTime(0.10,now+0.38);
-        env.gain.linearRampToValueAtTime(0,now+0.45);
-        osc.connect(env).connect(g.input);
-        osc.start(now);osc.stop(now+0.48);
-        g.expiry=setTimeout(()=>{ if(active(g))stopPreview(id); },800);
+        const start=g.ctx.currentTime+.045;
+        for(const delay of [0,.52]){
+          const osc=g.ctx.createOscillator(),env=g.ctx.createGain(),now=start+delay;
+          osc.frequency.value=delay?740:620;
+          env.gain.setValueAtTime(0,now);
+          env.gain.linearRampToValueAtTime(.11,now+.025);
+          env.gain.setValueAtTime(.11,now+.28);
+          env.gain.linearRampToValueAtTime(0,now+.34);
+          osc.connect(env).connect(g.input);
+          osc.start(now);osc.stop(now+.36);
+        }
+        g.expiry=setTimeout(()=>{ if(active(g))stopPreview(id); },1250);
       } else {
         if(wantsBed(g)) await cue(g);
         assert(active(g));
@@ -796,6 +808,9 @@
   function status(id) {
     const l=pick(id), g=l.line||l.preview, b=bindings.get(l.id);
     return {
+      sentSignal:!!(g?.ready&&g.speaker&&g.sentAt>0&&performance.now()-g.movedAt<430&&
+        isRoute(g.speaker,g.route)&&!g.speaker.paused&&!g.speaker.muted&&!g.speaker.error&&
+        g.speaker.srcObject===g.destination.stream&&g.destination.stream.active&&g.levels.mix>-60),
       levels:g?{...g.levels}:empty(),progressSec:g?.progressSec||0,durationSec:g?.durationSec||0,
       sinkId:b?.deviceId||'',sinkLabel:b?.label||'',bound:!!b?.bound,
       running:!!l.line?.ready,preview:l.preview?.mode||'',monitoring:headphone?.id===l.id,
