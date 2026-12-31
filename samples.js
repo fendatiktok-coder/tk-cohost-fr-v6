@@ -8,41 +8,66 @@ function parisDate(now=new Date()) {
 function dateOffset(day,base) {return Math.max(1,1+Math.round((Date.parse(day)-Date.parse(base))/86400000));}
 function planTopics(product,day,lane,cycle=1,recent=[]) {
   const roster=product.groups.filter(g=>g.open<=day);
-  if(!roster.length)return [];
-  const fresh=roster.filter(g=>g.open===day && cycle===1);
-  const catalog=roster.filter(g=>!fresh.includes(g));
-  const rotate=(a,k)=>a.length?a.slice(k%a.length).concat(a.slice(0,k%a.length)):[];
-  const offset=Number(product.sku)+day*7+(cycle-1)*11;
-  const older=catalog.filter(g=>g.open<0), newer=catalog.filter(g=>g.open>=0);
-  // Spread additions over the programme. Cycle through themes at different points on each lane.
-  const weave=(a,b)=>{
-    const slots=[];
-    for(const [idx,list] of [a,b].entries()) for(let i=0;i<list.length;i++) slots.push({at:(i+(idx ? .3 : .65))/list.length,g:list[i]});
-    return slots.sort((u,v)=>u.at-v.at).map(s=>s.g);
+  if(roster.length<2)return roster;
+  if(!recent.length&&cycle>1&&cycle<=12){
+    recent=planTopics(product,day,lane,cycle-1).map(g=>g.id);
+  }
+  const count=roster.length, span=Math.min(10,Math.floor(count/3));
+  // Reproducible while preloading, reading the next sentence or resuming.
+  // Only full chapters move. Avoid the last ten, in either direction at the join.
+  const prior=new Set(recent.slice(-span));
+  const edges=new Map();
+  for(let i=1;i<recent.length;i++)edges.set(recent[i-1],recent[i]);
+  let seed=(Math.imul(product.sku+17,1000003)^Math.imul(day+3,2654435761)^Math.imul(lane,7919)^Math.imul(cycle,104729))>>>0;
+  function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
+  const pool=roster.slice(),out=[];
+  for(let i=count-1;i>0;i--){
+    const j=Math.floor(rand()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];
+  }
+  const intros=roster.filter(g=>g.intro&&g.open===0);
+  const start=(5*(day-1)+lane-1+7*(cycle-1))%intros.length;
+  const opener=intros.slice(start).concat(intros.slice(0,start)).find(g=>!prior.has(g.id))||
+    pool.find(g=>g.intro&&!prior.has(g.id))||pool.find(g=>!prior.has(g.id))||pool[0];
+  out.push(...pool.splice(pool.indexOf(opener),1));
+  // Make new topics discoverable, then space them out across the programme.
+  const newCount=pool.filter(g=>g.open===day&&!recent.includes(g.id)).length;
+  let freshAt=1+((lane+day)%4),step=Math.max(1,Math.floor((count-freshAt)/Math.max(1,newCount)));
+  while(pool.length){
+    const prev=out.at(-1),before=out.at(-2);
+    let best=0,low=Infinity;
+    for(let i=0;i<pool.length;i++){
+      const g=pool[i];
+      const stale=out.length<span&&prior.has(g.id);
+      const familiar=edges.get(prev.id)===g.id||edges.get(g.id)===prev.id;
+      const close=g.avoid?.includes(prev.id)||prev.avoid?.includes(g.id)||before?.avoid?.includes(g.id);
+      const due=newCount&&((g.open===day)!==(out.length>=freshAt));
+      const score=(stale?100:0)+(familiar?10:0)+(due?4:0)+(close?1:0);
+      if(score<low){best=i;low=score;if(!low)break;}
+    }
+    const [g]=pool.splice(best,1);
+    if(g.open===day)freshAt+=step;
+    out.push(g);
+  }
+  // At the end the greedy pick can be forced into yesterday's last pair.
+  // Repair within the body, without changing the opening or the buffer.
+  const repeated=i=>{
+    if(i<=0||i>=count)return false;
+    const a=out[i-1].id,b=out[i].id;
+    return edges.get(a)===b||edges.get(b)===a;
   };
-  const deck=weave(rotate(older,offset),rotate(newer,day*3+cycle*5));
-  const sections=[[],[],[]];
-  // Rotate whole chapters, preserving setup, details and conclusions.
-  for(let j=0;j<deck.length;j++)sections[Math.floor(3*j/deck.length)].push(deck[j]);
-  const thirds=rotate(sections,(lane-1+Math.floor((day-1)/2)+(cycle-1))%3);
-  let out=thirds.flatMap((s,i)=>rotate(s,(lane>3?5:0)+i+day+cycle));
-  // Recent topics are moved to the end, never discarded.
-  const back=new Set(recent.slice(-6));
-  out=out.filter(g=>!back.has(g.id)).concat(out.filter(g=>back.has(g.id)));
-  // Use a different opening chapter for each lane and date, including
-  // products with only a handful of chapters that open with the brand.
-  const openings=product.groups.filter(g=>g.open===0&&g.intro);
-  const pick=openings.length>=6?rotate(openings,5*(day-1)+lane-1+7*(cycle-1)).find(g=>!back.has(g.id)):null;
-  const intro=pick?out.indexOf(pick):out.findIndex(g=>g.intro&&!back.has(g.id));
-  if(intro>0)out.unshift(...out.splice(intro,1));
-  if(fresh.length){
-    const at=1+((lane-1+day-1)%3)*3+(lane>3?1:0);
-    for(let k=0;k<fresh.length;k++)out.splice(Math.min(out.length,at+Math.floor(out.length*k/fresh.length)),0,fresh[k]);
+  if(edges.size)for(let i=1;i<count;i++){
+    if(!repeated(i))continue;
+    for(let j=Math.max(1,span);j<count;j++){
+      if(Math.abs(j-i)<2||i<span&&prior.has(out[j].id))continue;
+      [out[i],out[j]]=[out[j],out[i]];
+      if(![i,i+1,j,j+1].some(repeated))break;
+      [out[i],out[j]]=[out[j],out[i]];
+    }
   }
   return out;
 }
 
- const library={"03":{"file":"bbf2b3d14f1a0c618927.json","times":[5302613,5343955,5384748,5425697,5466584,5511344,5551096,5593736],"n":"Nutella Biscuits · Tube","p":"1729970102964427472","w":false,"hint":"Tube de biscuits. Vérifiez le poids et le nombre de pièces. La série longue concerne le format 12 biscuits, 166 g."},"05":{"file":"abe56acbc821a1831769.json","times":[4220286,4220286,4265254,4265254,4310509,4310509,4352781,4352781],"n":"Kinder Bueno Dark · Chocolat noir","p":"1729997230048385744","w":false,"hint":"Cherchez la mention Dark. Vérifiez le nombre de sachets vendus et le total avec les frais de livraison."},"13":{"file":"65bb315451de650074e8.json","times":[5338035,5381882,5422079,5468059,5511381,5552599,5593696,5633675],"n":"Sensodyne · Soin Anti-Caries","p":"1729963157027134160","w":false,"hint":"Sur la boîte orange, lisez « Soin Anti-Caries ». La série longue concerne un tube de 75 ml. Ne pas confondre avec le 14."},"09":{"file":"09b149f433bc3192d6b2.json","times":[172851,172851,172851,172851,172851,172851,172851,172851],"n":"ASSIL · Gingembre, miel et moringa","p":"1729870235753159010","w":true,"hint":"Boisson instantanée. La fiche regroupe plusieurs variantes. Vérifiez la présence des trois ingrédients dans le nom de l’option."},"21":{"file":"25a70239ffb94a60b832.json","times":[169292,169292,169292,169292,169292,169292,169292,169292],"n":"Evoluderm · Lait corps vitamine C · 500 ml","p":"1729870031898187903","w":true,"hint":"Le flacon à pompe est identifié. La disponibilité de la fiche reste à confirmer."},"45a":{"file":"893b844d0416ee7a56aa.json","times":[163876,163876,163876,163876,163876,163876,163876,163876],"n":"Garnier Fructis · 1 · Shampooing","p":"1729707029103614551","w":true,"hint":"Méthode Boucles. Vérifiez si la fiche propose ce produit seul ou dans un lot avant de le présenter."},"45b":{"file":"72f7f8ecc39e1ad27166.json","times":[163217,163217,163217,163217,163217,163217,163217,163217],"n":"Garnier Fructis · 2 · Masque","p":"1729707029103614551","w":true,"hint":"Méthode Boucles. Vérifiez si la fiche propose ce produit seul ou dans un lot avant de le présenter."},"45c":{"file":"0cca5b43cb1071ca8997.json","times":[161505,161505,161505,161505,161505,161505,161505,161505],"n":"Garnier Fructis · 3 · Gelée coiffante","p":"1729707029103614551","w":true,"hint":"Méthode Boucles. Vérifiez si la fiche propose ce produit seul ou dans un lot avant de le présenter."},"45d":{"file":"390584a7a2b969084c3c.json","times":[165089,165089,165089,165089,165089,165089,165089,165089],"n":"Garnier Fructis · 4 · Spray raviveur","p":"1729707029103614551","w":true,"hint":"Méthode Boucles. Vérifiez si la fiche propose ce produit seul ou dans un lot avant de le présenter."},"34":{"file":"2a7a956ece0111173da4.json","times":[4555376,4555376,4599062,4599062,4641977,4641977,4685535,4685535],"n":"Gummy · Cire Casual Look · 150 ml","p":"1729768368283949630","w":false,"hint":""},"35":{"file":"d461538c7619e3f83970.json","times":[4680612,4680612,4680612,4724516,4724516,4775004,4775004,4819106],"n":"RedOne · Cire Olive · 150 ml","p":"1729770171375458878","w":false,"hint":""},"36":{"file":"45f0af7aa00cd05d24b1.json","times":[4709417,4709417,4750437,4750437,4791805,4791805,4833986,4833986],"n":"RedOne · Gel Argan · 400 ml","p":"1729770193142127166","w":false,"hint":""},"19":{"file":"4c23f9d59b8d2a6e709a.json","times":[4476516,4476516,4523489,4523489,4571911,4571911,4622045,4622045],"n":"Tahiti · Grenade et huile de coco · 250 ml","p":"1729962981224585936","w":false,"hint":""},"20":{"file":"081c68bb58950a5494d3.json","times":[4477469,4477469,4477469,4526631,4526631,4579686,4579686,4629798],"n":"Le Petit Marseillais · Fleur d’oranger · 250 ml","p":"1729963015439096528","w":false,"hint":""},"17":{"file":"80118b3527e29188a0bf.json","times":[4311128,4311128,4311128,4363698,4363698,4413403,4413403,4460788],"n":"Sence · Shampooing bébé · 250 ml","p":"1729963334595615440","w":false,"hint":""},"08":{"file":"eb5b35fd756bfb0d0ea1.json","times":[4863965,4863965,4863965,4906942,4906942,4948925,4948925,4992800],"n":"Vanille Bourbon · 10 gousses · 13 à 15 cm","p":"1729721166543100733","w":false,"hint":""},"26":{"file":"6e5469c71720952e09d6.json","times":[4766195,4766195,4813725,4813725,4867519,4867519,4916741,4916741],"n":"Alya · Jacinthe (Hyacinth) · 100 ml","p":"1729957063032085325","w":false,"hint":""},"37":{"file":"08cf8476129b0baf9bc1.json","times":[4538197,4538197,4538197,4584624,4584624,4630628,4630628,4679162],"n":"Peigne colorant · Noir naturel","p":"1729988333624007209","w":false,"hint":""},"42":{"file":"42c92050729c264452a5.json","times":[4524031,4524031,4566913,4566913,4610888,4610888,4655368,4655368],"n":"Sence Barbie · Coffret lèvres · 4 produits","p":"1729989986920143568","w":false,"hint":""},"52":{"file":"ae4705d62d3855e3c601.json","times":[4655920,4694418,4735822,4773458,4815517,4857417,4895907,4934843],"n":"Canson · 12 feuilles blanches · 24 × 32 cm","p":"1729922980837628056","w":false,"hint":""},"02":{"file":"fc7a2f4cbeb290bd1f7c.json","times":[5325801,5367337,5409355,5453013,5492468,5535727,5576180,5616387],"n":"Nutella B-ready · 220 g","p":"1729970092185328336","w":false,"hint":""},"12":{"file":"740f9568074160f62ab7.json","times":[5359322,5397715,5440057,5479868,5521445,5562103,5601104,5641683],"n":"Nutella · Pot familial · 1 kg","p":"1729982838723877492","w":false,"hint":""},"14":{"file":"3a519d8f366e7f466408.json","times":[5332234,5375743,5418700,5460522,5500952,5540403,5582645,5623983],"n":"Sensodyne · Soin Blancheur Triple Action · 75 ml","p":"1729963152493353680","w":false,"hint":""},"48":{"file":"a692ac1fbb32e7f2fb8e.json","times":[1874159,1913711,1956425,1997923,2040163,2081320,2120994,2160397],"n":"Coque transparente · iPhone 16 Pro Max","p":"1729991904227792954","w":false,"hint":"Vérifiez le modèle exact. Cette coque ne correspond pas à une protection pour objectif."}},day=()=>Math.max(0,1+Math.round((Date.parse(parisDate())-Date.parse("2026-12-30"))/86400000));
+ const library={"03":{"file":"bbf2b3d14f1a0c618927.json","times":[5302613,5343955,5384748,5425697,5466584,5511344,5551096,5593736],"n":"Nutella Biscuits · Tube","p":"1729970102964427472","w":false,"hint":"Tube de biscuits. Vérifiez le poids et le nombre de pièces. La série longue concerne le format 12 biscuits, 166 g."},"05":{"file":"ca19fb1b18dd91c8e4e0.json","times":[4714357,4714357,4759325,4759325,4804580,4804580,4846852,4846852],"n":"Kinder Bueno Dark · Chocolat noir","p":"1729997230048385744","w":false,"hint":"Cherchez la mention Dark. Vérifiez le nombre de sachets vendus et le total avec les frais de livraison."},"13":{"file":"65bb315451de650074e8.json","times":[5338035,5381882,5422079,5468059,5511381,5552599,5593696,5633675],"n":"Sensodyne · Soin Anti-Caries","p":"1729963157027134160","w":false,"hint":"Sur la boîte orange, lisez « Soin Anti-Caries ». La série longue concerne un tube de 75 ml. Ne pas confondre avec le 14."},"09":{"file":"09b149f433bc3192d6b2.json","times":[172851,172851,172851,172851,172851,172851,172851,172851],"n":"ASSIL · Gingembre, miel et moringa","p":"1729870235753159010","w":true,"hint":"Boisson instantanée. La fiche regroupe plusieurs variantes. Vérifiez la présence des trois ingrédients dans le nom de l’option."},"21":{"file":"25a70239ffb94a60b832.json","times":[169292,169292,169292,169292,169292,169292,169292,169292],"n":"Evoluderm · Lait corps vitamine C · 500 ml","p":"1729870031898187903","w":true,"hint":"Le flacon à pompe est identifié. La disponibilité de la fiche reste à confirmer."},"45a":{"file":"893b844d0416ee7a56aa.json","times":[163876,163876,163876,163876,163876,163876,163876,163876],"n":"Garnier Fructis · 1 · Shampooing","p":"1729707029103614551","w":true,"hint":"Méthode Boucles. Vérifiez si la fiche propose ce produit seul ou dans un lot avant de le présenter."},"45b":{"file":"72f7f8ecc39e1ad27166.json","times":[163217,163217,163217,163217,163217,163217,163217,163217],"n":"Garnier Fructis · 2 · Masque","p":"1729707029103614551","w":true,"hint":"Méthode Boucles. Vérifiez si la fiche propose ce produit seul ou dans un lot avant de le présenter."},"45c":{"file":"0cca5b43cb1071ca8997.json","times":[161505,161505,161505,161505,161505,161505,161505,161505],"n":"Garnier Fructis · 3 · Gelée coiffante","p":"1729707029103614551","w":true,"hint":"Méthode Boucles. Vérifiez si la fiche propose ce produit seul ou dans un lot avant de le présenter."},"45d":{"file":"390584a7a2b969084c3c.json","times":[165089,165089,165089,165089,165089,165089,165089,165089],"n":"Garnier Fructis · 4 · Spray raviveur","p":"1729707029103614551","w":true,"hint":"Méthode Boucles. Vérifiez si la fiche propose ce produit seul ou dans un lot avant de le présenter."},"34":{"file":"fd824772d51d071210f2.json","times":[5077446,5077446,5121132,5121132,5164047,5164047,5207605,5207605],"n":"Gummy · Cire Casual Look · 150 ml","p":"1729768368283949630","w":false,"hint":""},"35":{"file":"d0a1194487d2831f39a4.json","times":[5204925,5204925,5204925,5248829,5248829,5299317,5299317,5343419],"n":"RedOne · Cire Olive · 150 ml","p":"1729770171375458878","w":false,"hint":""},"36":{"file":"8aec117f6cb9fbc243da.json","times":[5216282,5216282,5257302,5257302,5298670,5298670,5340851,5340851],"n":"RedOne · Gel Argan · 400 ml","p":"1729770193142127166","w":false,"hint":""},"19":{"file":"54f4fd65361470db772a.json","times":[5055054,5055054,5102027,5102027,5150449,5150449,5200583,5200583],"n":"Tahiti · Grenade et huile de coco · 250 ml","p":"1729962981224585936","w":false,"hint":""},"20":{"file":"b1dca65d1a083eb037a1.json","times":[5047319,5047319,5047319,5096481,5096481,5149536,5149536,5199648],"n":"Le Petit Marseillais · Fleur d’oranger · 250 ml","p":"1729963015439096528","w":false,"hint":""},"17":{"file":"e42296336dfa7d4b77ef.json","times":[4835768,4835768,4835768,4888338,4888338,4938043,4938043,4985428],"n":"Sence · Shampooing bébé · 250 ml","p":"1729963334595615440","w":false,"hint":""},"08":{"file":"dfb0ad61271ff2ebec87.json","times":[5372131,5372131,5372131,5415108,5415108,5457091,5457091,5500966],"n":"Vanille Bourbon · 10 gousses · 13 à 15 cm","p":"1729721166543100733","w":false,"hint":""},"26":{"file":"ed1d9826c3d69e33510f.json","times":[5332508,5332508,5380038,5380038,5433832,5433832,5483054,5483054],"n":"Alya · Jacinthe (Hyacinth) · 100 ml","p":"1729957063032085325","w":false,"hint":""},"37":{"file":"a3d9ba1bd3d0655f709c.json","times":[5068055,5068055,5068055,5114482,5114482,5160486,5160486,5209020],"n":"Peigne colorant · Noir naturel","p":"1729988333624007209","w":false,"hint":""},"42":{"file":"a9915073aed9e2dac079.json","times":[5055794,5055794,5098676,5098676,5142651,5142651,5187131,5187131],"n":"Sence Barbie · Coffret lèvres · 4 produits","p":"1729989986920143568","w":false,"hint":""},"52":{"file":"db30b160440d67098db9.json","times":[5193150,5231648,5273052,5310688,5352747,5394647,5433137,5472073],"n":"Canson · 12 feuilles blanches · 24 × 32 cm","p":"1729922980837628056","w":false,"hint":""},"02":{"file":"fc7a2f4cbeb290bd1f7c.json","times":[5325801,5367337,5409355,5453013,5492468,5535727,5576180,5616387],"n":"Nutella B-ready · 220 g","p":"1729970092185328336","w":false,"hint":""},"12":{"file":"740f9568074160f62ab7.json","times":[5359322,5397715,5440057,5479868,5521445,5562103,5601104,5641683],"n":"Nutella · Pot familial · 1 kg","p":"1729982838723877492","w":false,"hint":""},"14":{"file":"3a519d8f366e7f466408.json","times":[5332234,5375743,5418700,5460522,5500952,5540403,5582645,5623983],"n":"Sensodyne · Soin Blancheur Triple Action · 75 ml","p":"1729963152493353680","w":false,"hint":""},"48":{"file":"a692ac1fbb32e7f2fb8e.json","times":[1874159,1913711,1956425,1997923,2040163,2081320,2120994,2160397],"n":"Coque transparente · iPhone 16 Pro Max","p":"1729991904227792954","w":false,"hint":"Vérifiez le modèle exact. Cette coque ne correspond pas à une protection pour objectif."}},day=()=>Math.max(0,1+Math.round((Date.parse(parisDate())-Date.parse("2026-12-30"))/86400000));
  let today=day();
  const duration=ms=>{const seconds=Math.floor(ms/1000),minutes=Math.floor(seconds/60);
    return minutes>=60?Math.floor(minutes/60)+' h '+String(minutes%60).padStart(2,'0')+' min':minutes+' min '+String(seconds%60).padStart(2,'0')+' s'};
@@ -93,7 +118,9 @@ function planTopics(product,day,lane,cycle=1,recent=[]) {
  }
  function prepare(){
   ++generation;ready=false;done=false;
-  const item=media[track];a.src=item.s?'./'+item.s:'./atelier/'+item.f+'.ogg';
+  const item=media[track];
+  const root=item.shared&&location.hostname==='fendatiktok-coder.github.io'&&/^[0-9a-f]{22}$/.test(item.f)?'https://okavol-regie-fr.pages.dev/':'./';
+  a.src=item.s?'./'+item.s:root+'atelier/'+item.f+'.ogg';
   a.preload='none';paint();buttons();
  }
  function loadLesson(n){
@@ -158,7 +185,7 @@ function planTopics(product,day,lane,cycle=1,recent=[]) {
    const response=await fetch('./atelier/'+item.file);if(!response.ok)throw Error();
    const data=await response.json();if(seq!==token||!dialog.open)return;
    const opening=data.filter(d=>d.head);
-   const groups=data.filter(d=>!d.head).map((d,i)=>({...d,open:d.d,id:String(i)}));
+   const groups=data.filter(d=>!d.head).map((d,i)=>({...d,open:d.d,id:d.f||String(i)}));
    let list=planTopics({sku:parseInt(k,10),groups},today,posts);
    if(opening.length)lessons.push({items:opening,m:opening.reduce((n,v)=>n+v.m,0)});
    if(list.length&&list[0].legacy){const ix=list.findIndex(d=>d.f);if(ix>=0)list.unshift(...list.splice(ix,1))}

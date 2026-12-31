@@ -429,7 +429,7 @@ const L=(zh,fr)=>appState.uiLang==='fr'?fr:zh;
 Object.assign(I18N.zh,{
  appTitle:'OKAVOL 法国实拍语音助播台 · 纯线上合成语音版 v6.9',appSub:'纯线上零配置 · 浏览器离线缓存 · 清透人声与自动闪避轻音乐 · 先停 V5 后切换',
  btnStop:'⏸ 播报中',btnFindCable:'🔊 测音（需录像拔线听）',btnGuide:'📖 接线与防违规指南',volLabel:'🔊 音量',
- idleMeta:'纯线上 v7.3 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
+ idleMeta:'纯线上 v7.4 · 就绪',idleFr:'点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',idleZh:'这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
  guideTitle:'现场操作',guideSub:'一次只测试一根线，先录手机回放，再确认开播。',
  engineStatic:'🔵 纯线上高稳版 v6.9（清透人声 · 自动闪避 · 缓存）',statusOffline:'纯线上模式（标题与评论一键复制）',
  dualOptFast:'每 10 句',dualOptMed:'每 20 句',dualOptSlow:'每 40 句',
@@ -439,9 +439,9 @@ Object.assign(I18N.zh,{
 Object.assign(I18N.fr,{
  appTitle:'OKAVOL Console Vocale Produits · Édition En Ligne v6.9',appSub:'Sans serveur local · Cache hors ligne · Voix de synthèse et musique atténuée · Arrêtez la V5 avant de basculer',
  btnStop:'⏸ En cours',btnFindCable:'🔊 Tester ce câble',btnGuide:'📖 Guide câblage & conformité',volLabel:'🔊 Vol.',
- idleMeta:'En ligne v7.3 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
+ idleMeta:'En ligne v7.4 · Prêt',idleFr:'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',idleZh:'Traduction affichée ici en temps réel.',
  guideTitle:'Mode d’emploi',guideSub:'Testez un câble à la fois. Vérifiez l’enregistrement sur le téléphone avant le direct.',
- engineStatic:'🔵 Mode En Ligne Natif v7.3 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
+ engineStatic:'🔵 Mode En Ligne Natif v7.4 (Cache + EQ clair + Mixage)',statusOffline:'Mode en ligne prêt',
  dualOptFast:'10 phrases',dualOptMed:'20 phrases',dualOptSlow:'40 phrases',
  toastUnlocked:'Liste actualisée. Vérifiez chaque sortie.',toastSyncing:'Téléchargement en cours. La version actuelle reste disponible.',toastSyncFail:'Mise à jour impossible. Vérifiez la connexion et l’espace disque. Version actuelle conservée.'
 });
@@ -480,14 +480,14 @@ const issues={
 };
 const explain=err=>(issues[err?.message||err]||issues.playback_failed)[appState.uiLang==='fr'?1:0];
 Object.assign(I18N.fr,{
- appTitle:'OKAVOL · Régie audio 6 postes · V7.3',engineStatic:'6 sorties USB · Voix de synthèse',
+ appTitle:'OKAVOL · Régie audio 6 postes · V7.4',engineStatic:'6 sorties USB · Voix de synthèse',
  appSub:'Un câble par téléphone · Vérifiez les articles et votre autorisation pour la voix IA préenregistrée',
  btnStop:'⏸ Pause',idleBadge:'Prêt',btnGuide:'Guide de câblage',guideSub:'Contrôlez chaque sortie avec un enregistrement sur le téléphone.',
  idleFr:'Choisissez une sortie USB et un article, puis cliquez sur Démarrer.',idleZh:'Le texte de la voix apparaît ici.',
  dualIntervalLabel:'Alternance',modeDual:'Duo sur table',turntableTip:(code,name)=>'Détail à montrer · '+code+' · '+name
 });
 Object.assign(I18N.zh,{
- appTitle:'OKAVOL · 六路法语助播台 · V7.3',engineStatic:'六路 USB · 合成语音',
+ appTitle:'OKAVOL · 六路法语助播台 · V7.4',engineStatic:'六路 USB · 合成语音',
  appSub:'一台手机对应一张声卡 · 核对实物与商品卡 · 确认授权覆盖预录 AI 讲解',
  btnStop:'⏸ 暂停',btnGuide:'接线与使用说明',idleBadge:'准备就绪',guideSub:'逐路核对，通过手机录音确认实际接收效果。',
  idleFr:'选好独立声卡和商品，点击开始口播。',turntableTip:(code,name)=>'请展示商品细节 · '+code+' · '+name
@@ -868,7 +868,7 @@ function markPlayed(p,prod,item){
  if(!plan)return;
  if(item.isInterject&&prod.studio)return;
  const pos=plan.pending.findIndex(x=>x.id===item.id);
- if(pos>=0){plan.pending.splice(pos,1);if(tableDesk.inTable(p.id))tableDesk.remember(p,prod,plan);}
+ if(pos>=0){plan.pending.splice(pos,1);if(prod.studio||tableDesk.inTable(p.id))tableDesk.remember(p,prod,plan,item);}
  plan.recent.push(item.id);
  if(plan.recent.length>12)plan.recent.shift();
 }
@@ -1757,7 +1757,7 @@ async function preflight(){
  add(0,cache.online?'ok':cache.playable?'warn':'error',L('网络','Connexion'),cache.online?L('浏览器在线。','Navigateur connecté.'):L('网络不可用。请确认缓存可离线使用。','Réseau indisponible. Vérifiez le cache local.'));
  add(0,cache.ready?'ok':cache.failed&&!cache.online?'error':'warn',L('缓存与重新打开','Cache et réouverture'),
   cache.done+'/'+cache.total+' · '+(cache.ready?L('可离线重开。','Réouverture hors ligne prête.'):cache.busy?L('下载中，请保持本页打开。','Téléchargement en cours. Gardez cet onglet ouvert.'):L('工具 → 重试缓存；准备完成前别关闭页面。','Outils → relancez le téléchargement. Ne fermez pas l’onglet.')));
- add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V7.3 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
+ add(0,cache.updateAvailable?'warn':'ok',L('版本与话术','Version et scripts'),'V7.4 · '+appState.buildId+' · '+(cache.updateAvailable?L('有新版，打开工具同步。','Nouvelle version. Synchronisez via Outils.'):L('当前加载的清单。','Catalogue chargé.')));
  if(!storage.healthy()||OKAudio.status(1).storageError)add(0,'warn',L('配置保存','Stockage des réglages'),explain('storage'));
  add(0,monitorReady?'ok':'warn',L('独立耳机','Casque dédié'),monitorReady?L('已验证电脑端监听输出。','Sortie de contrôle vérifiée.'):explain('no_monitor'));
  const seen=new Set();
@@ -1875,7 +1875,7 @@ function renderGuideContent(){
   L('台账只记录电脑端非演练口播进度，不含换气、故障和纯音乐；旧版历史保留原口径，并非 TikTok 直播时长。','Le registre ajoute uniquement la voix diffusée sur ordinateur, hors simulation, pauses, incidents et musique seule. L’historique conserve son ancien calcul. Ce n’est pas la durée TikTok.')
  ];
  const visibleItems=tableDesk.enabled()?[L('点样品试听，选实物并核对规格。选品后直接点启动。单卡试音只发两声。','Ouvrez Écouter les échantillons, vérifiez la variante et écoutez au casque avant de brancher les téléphones. Choisissez le produit et cliquez sur Démarrer. Le test USB émet deux bips.'),...items.slice(0,4),items[7],items[9]]:items.slice(3);
- $('guide-body').innerHTML='<ol>'+visibleItems.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+'</ol><p><a href="./ops-guide.html?v=1798685566050&lang='+appState.uiLang+'" target="_blank" rel="noopener">'+L('完整中法指南','Guide complet en français et en chinois')+'</a></p>';
+ $('guide-body').innerHTML='<ol>'+visibleItems.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+'</ol><p><a href="./ops-guide.html?v=1798687217906&lang='+appState.uiLang+'" target="_blank" rel="noopener">'+L('完整中法指南','Guide complet en français et en chinois')+'</a></p>';
  const goals={12:L('12h 长播','12 h'),8:L('8h 进阶','8 h'),6:L('6h 保底','6 h')};
  for(const opt of $('goal-hours-select').options)opt.textContent=goals[opt.value];
  $('btn-snapshot').textContent=L('备份配置和台账','Sauvegarder les réglages et le registre');
@@ -2172,7 +2172,7 @@ const tableDesk=(()=>{
    const groups=new Map();
    let duration=0;
    for(const c of prod.takes){
-    if(!groups.has(c.group))groups.set(c.group,{id:c.group,open:c.open,intro:c.intro,rows:[]});
+    if(!groups.has(c.group))groups.set(c.group,{id:c.group,open:c.open,intro:c.intro,avoid:c.avoid,rows:[]});
     groups.get(c.group).rows.push(c);
     timing[c.id]=[c.voiceMs,c.gapMs];
     duration+=c.voiceMs+c.gapMs;
@@ -2197,26 +2197,46 @@ const tableDesk=(()=>{
    const key=id+':'+(round===1?'opening':'next');
    let known=schedules.get(key);
    if(known?.round===round)return known.rows;
-   const rows=SampleRoom.plan({sku:Number(prod.code.slice(-2)),groups},prod.day,id,round).flatMap(g=>g.rows);
+   const active=players.get(id)?.programmes?.get(prod.code);
+   const prior=round>1?(active||resumeCue(id,prod.code)):null;
+   const history=prior?.round===round-1?[...(prior.trail||[])]:[];
+   // The next line is shown while the final topic may still be playing.
+   if(active?.round===round-1&&active.pending?.length){
+     for(const c of active.pending)if(history.at(-1)!==c.group)history.push(c.group);
+   }
+   const rows=SampleRoom.plan({sku:Number(prod.code.slice(-2)),groups},prod.day,id,round,history).flatMap(g=>g.rows);
    schedules.set(key,{round,rows});return rows;
  }
  // Complete the sentence and its topic, then insert the newly available chapter.
  function addUnheard(rows,fresh){
    if(!rows.length||!fresh.length)return rows;
-   const i=rows.findIndex(r=>r.group!==rows[0].group);
-   return [...rows.slice(0,i<0?rows.length:i),...fresh,...(i<0?[]:rows.slice(i))];
+   const split=list=>{
+    const blocks=[];
+    for(const r of list){
+      if(blocks.at(-1)?.[0].group!==r.group)blocks.push([]);
+      blocks.at(-1).push(r);
+    }
+    return blocks;
+   };
+   const rest=split(rows),add=split(fresh),n=rest.length;
+   add.forEach((block,i)=>rest.splice(1+i+Math.floor(i*n/add.length),0,block));
+   return rest.flat();
  }
  function advanceCue(c,prod){
-   if(!prod?.studio||!(c.day<prod.day))return;
-   if(c.remaining?.length){
+   if(!prod?.studio||!c||c.series!==prod.seriesId)return;
+   if(c.day>=prod.day&&c.revision===74)return;
+   const prop=Array.isArray(c.left)?'left':'remaining';
+   if(c[prop]?.length){
     const pool=new Map(prod.takes.map(r=>[r.id,r]));
-    const rest=c.remaining.map(k=>pool.get(k));
+    const rest=c[prop].map(k=>pool.get(k));
     if(rest.every(Boolean)){
-     c.remaining=addUnheard(rest,prod.takes.filter(r=>r.open>c.day)).map(r=>r.id);
-     c.at=prod.takes.length-c.remaining.length;
+     const already=new Set(c[prop]);
+     const fresh=prod.takes.filter(r=>!already.has(r.id)&&(r.open>(c.day||0)||(!c.revision&&r.id.includes('_atelier_180'))));
+     c[prop]=addUnheard(rest,fresh).map(r=>r.id);
+     c.at=prod.takes.length-c[prop].length;
     }
    }else c.at=prod.takes.length;
-   c.day=prod.day;
+   c.day=prod.day;c.revision=74;
  }
  function newDay(){
    const day=SampleRoom.day();
@@ -2235,7 +2255,7 @@ const tableDesk=(()=>{
      if(fresh.length&&saved?.code===prod.code&&saved.left?.length){
       const pool=new Map(prod.takes.map(r=>[r.id,r]));
       const rest=saved.left.map(k=>pool.get(k));
-      if(rest.every(Boolean))saved.left=addUnheard(rest,fresh).map(c=>c.id);
+      if(rest.every(Boolean)){saved.left=addUnheard(rest,fresh).map(c=>c.id);saved.day=day;}
      }
     }
    }
@@ -2268,15 +2288,20 @@ const tableDesk=(()=>{
   }
   return cueMemo.get(storageKey);
  }
- function remember(p,prod,plan){
+ function remember(p,prod,plan,played){
+  if(prod.studio&&played?.group){
+   const history=plan.trail??=[];
+   if(history.at(-1)!==played.group)history.push(played.group);
+   if(history.length>roleCache.get(prod).groups.length)history.shift();
+  }
   const rows=byRole(prod,p.id);
   if(!rows.length||!plan.round||OKAudio.status(p.id).simulation)return;
   const point={series:prod.seriesId,time:Date.now(),round:plan.round,at:rows.length-plan.pending.length};
-  if(prod.studio)point.day=prod.day;
+  if(prod.studio)Object.assign(point,{revision:74,day:prod.day,trail:plan.trail});
   if((plan.reordered||prod.studio)&&plan.pending.length)point.remaining=plan.pending.map(c=>c.id);
   const t=at(p.id);
   if(t.trip&&t.pick===prod.code){
-   t.trip.cue={code:prod.code,series:prod.seriesId,round:plan.round,left:plan.pending.map(c=>c.id)};
+   t.trip.cue={code:prod.code,series:prod.seriesId,day:prod.day,revision:74,round:plan.round,left:plan.pending.map(c=>c.id)};
    snapshot(deskOf(t));
   }
   const k=cursorKey(p.id,prod.code);
@@ -2308,8 +2333,8 @@ const tableDesk=(()=>{
   return next.flat();
  }
  function source(t,prod){
-  const live=t.code?ensurePlayer(t.id).programmes?.get(prod.code):null;
-  if(!live&&t.trip&&t.code&&t.pick===prod.code)return visitSource(t,prod);
+  const live=prod.studio||t.code?ensurePlayer(t.id).programmes?.get(prod.code):null;
+  if(!live&&t.trip&&t.code&&t.pick===prod.code&&(!prod.studio||t.trip.cue?.code===prod.code))return visitSource(t,prod);
   const last=live?null:resumeCue(t.id,prod.code);
   if(live?.pending.length)return {round:live.round,rows:live.pending};
   const len=byRole(prod,t.id).length;
@@ -2327,7 +2352,8 @@ const tableDesk=(()=>{
   let state=p.programmes.get(prod.code);
   if(!state||!state.pending.length){
    const order=source(at(p.id),prod);
-   state={round:order.round,reordered:order.reordered,pending:order.rows.map(c=>({...c,gapMs:timing[c.id][1]})),recent:state?.recent||[]};
+   const prior=prod.studio?(state||resumeCue(p.id,prod.code)):null;
+   state={round:order.round,trail:prior?.round===order.round&&Array.isArray(prior.trail)?prior.trail.slice():[],reordered:order.reordered,pending:order.rows.map(c=>({...c,gapMs:timing[c.id][1]})),recent:state?.recent||[]};
    p.programmes.set(prod.code,state);
   }
   prefetch();
@@ -2594,6 +2620,7 @@ async function alternate(id,prod,failed){
  // Recovery within this tab restores only the still unplayed part of this visit.
  function visitSource(t,prod){
   const rows=byRole(prod,t.id),saved=t.trip.cue;
+  if(saved?.code===prod.code)advanceCue(saved,prod);
   if(saved?.code===prod.code&&saved.series===prod.seriesId&&saved.left?.length){
    const lookup=new Map(rows.map(c=>[c.id,c])),rest=saved.left.map(k=>lookup.get(k));
    if(rest.every(Boolean)&&new Set(rest).size===rest.length)return {round:saved.round,rows:rest,reordered:true};
