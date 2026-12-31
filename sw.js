@@ -4,7 +4,8 @@ const base=self.registration.scope;
 const prefix='okavol-v6@'+base+':';
 const headKey=base+'__okavol__/head';
 const isDoc=k=>k==='index.html'||k==='ops-guide.html';
-const allowed=k=>isDoc(k)||k==='manifest.json'||k==='music/catalog.json'||
+const chapter=k=>/^atelier\/[0-9a-f]{22}\.ogg$/.test(k);
+const allowed=k=>chapter(k)||isDoc(k)||k==='manifest.json'||k==='music/catalog.json'||
   /^[^/]+\.(js|css)$/.test(k)||/^(music|audio)\/[^/]+\.(mp3|m4a|ogg|wav|jpg|png)$/i.test(k);
 async function cached(k) {
   const h=await (await (await caches.open(prefix+'meta')).match(headKey))?.json();
@@ -33,7 +34,7 @@ async function serve(req,k) {
     const r=await cached(k);
     if(r) {
       const range=req.headers.get('range');
-      if(range && /^(music|audio)\//.test(k)) {
+      if(range && (chapter(k)||/^(music|audio)\//.test(k))) {
         const buf=await r.arrayBuffer(), match=/^bytes=(\d+)-(\d*)$/.exec(range);
         if(!match) return new Response(null,{status:416});
         const start=Number(match[1]),end=Math.min(buf.byteLength-1,match[2]?Number(match[2]):buf.byteLength-1);

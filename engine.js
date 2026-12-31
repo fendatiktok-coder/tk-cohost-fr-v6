@@ -629,9 +629,12 @@
         }
         if(g.clip===c)g.clip=null;
         if(!reason) g.progressSec=g.durationSec;
+        if(reason==='invalid_audio'||reason==='silence')g.chapter=null;
         resolve({ok:!reason,progressSec:g.progressSec,reason});
       }
-      fetchVoice(g,url,ac.signal).then(buf=>{
+      const cut=options.cutMs;
+      const recording=cut&&g.chapter?.url===url ? Promise.resolve(g.chapter.audio) : fetchVoice(g,url,ac.signal);
+      recording.then(buf=>{
         if(c.done||!active(g)||g.clip!==c) return finish('cancelled');
         if(options.beforeStart?.()===false)return finish('parked');
         const src=c.src=g.ctx.createBufferSource();
@@ -648,9 +651,14 @@
           }
           finish();
         };
-        g.durationSec=buf.duration;
+        const offset=cut?cut[0]/1000:0,duration=cut?cut[1]/1000:buf.duration;
+        assert(Number.isFinite(offset)&&offset>=0&&duration>0&&offset+duration<=buf.duration+.01,'invalid_audio');
+        // Only one decoded chapter per output. The same graph, watchdog and
+        // post-mix meter process the actual sentence, including on resume.
+        g.chapter=cut?{url,audio:buf}:null;
+        g.durationSec=duration;
         c.start=c.lastSignal=g.ctx.currentTime;
-        src.start();
+        if(cut)src.start(0,offset,duration);else src.start();
       }).catch(e=>finish(report(e,'playback_failed')));
     });
   }
@@ -759,7 +767,7 @@
     };
     notify();
   }
-  async function preview(id,mode,url){
+  async function preview(id,mode,url,cutMs){
     const l=pick(id);
     assert(['voice','music','mix','tone'].includes(mode),'invalid_audio');
     if(mode==='tone') assert(!l.line&&!l.opening,'busy');
@@ -793,7 +801,7 @@
         if(mode==='music'){
           g.expiry=setTimeout(()=>{ if(active(g))stopPreview(id); },30000);
         } else {
-          const result=await runClip(g,url);
+          const result=await runClip(g,url,{cutMs});
           if(!result.ok) fail(result.reason);
           if(active(g)) stopPreview(l.id);
         }
