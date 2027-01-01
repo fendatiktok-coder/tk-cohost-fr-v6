@@ -1875,7 +1875,7 @@ function renderGuideContent(){
   L('台账只记录电脑端非演练口播进度，不含换气、故障和纯音乐；旧版历史保留原口径，并非 TikTok 直播时长。','Le registre ajoute uniquement la voix diffusée sur ordinateur, hors simulation, pauses, incidents et musique seule. L’historique conserve son ancien calcul. Ce n’est pas la durée TikTok.')
  ];
  const visibleItems=tableDesk.enabled()?[L('点样品试听，选实物并核对规格。选品后直接点启动。单卡试音只发两声。','Ouvrez Écouter les échantillons, vérifiez la variante et écoutez au casque avant de brancher les téléphones. Choisissez le produit et cliquez sur Démarrer. Le test USB émet deux bips.'),...items.slice(0,4),items[7],items[9]]:items.slice(3);
- $('guide-body').innerHTML='<ol>'+visibleItems.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+'</ol><p><a href="./ops-guide.html?v=1798697828361&lang='+appState.uiLang+'" target="_blank" rel="noopener">'+L('完整中法指南','Guide complet en français et en chinois')+'</a></p>';
+ $('guide-body').innerHTML='<ol>'+visibleItems.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+'</ol><p><a href="./ops-guide.html?v=1798771061561&lang='+appState.uiLang+'" target="_blank" rel="noopener">'+L('完整中法指南','Guide complet en français et en chinois')+'</a></p>';
  const goals={12:L('12h 长播','12 h'),8:L('8h 进阶','8 h'),6:L('6h 保底','6 h')};
  for(const opt of $('goal-hours-select').options)opt.textContent=goals[opt.value];
  $('btn-snapshot').textContent=L('备份配置和台账','Sauvegarder les réglages et le registre');
